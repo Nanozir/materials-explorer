@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materials Explorer</title>
-<meta name="claude:search" content="An encyclopedia of everyday materials and objects: metals, plastics, electronics parts and building materials, shown as a tray of drawn sample swatches. Search for anything, such as a reflector or a resistor, to see what it is made of, why that material is used, analogies, property meters and sources. Like a materials sample library or a museum specimen drawer.">
+<meta name="claude:search" content="An encyclopedia of everyday materials and objects: metals, plastics, electronics parts and building materials, shown as a tray of drawn sample swatches. Search for anything, such as a reflector or a resistor, to see what it is made of, why that material is used, analogies, property meters, sources and short animated explainer videos. Like a materials sample library or a museum specimen drawer.">
 <meta name="author" content="NanPan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,25 @@ dl.facts dd{margin:0;font-weight:600}
 .src{font-size:14.5px;padding-left:18px;margin:0;display:grid;gap:6px}
 .src a{overflow-wrap:anywhere}
 .note{color:var(--mut);font-size:14px}
+.vid{border-radius:20px;overflow:hidden;background:#17191d;border:1px solid var(--line);color:#eef0f2}
+.stage{position:relative;aspect-ratio:16/9}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:"Public Sans",system-ui,sans-serif}
+.stage svg text{fill:#eef0f2;font-size:19px;paint-order:stroke;stroke:#17191d;stroke-width:4px;stroke-linejoin:round}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px 12px 16px;min-height:52px;background:#ef9560;color:#16181b;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.bigplay[hidden]{display:none}
+.vcap{margin:0;padding:12px 16px 2px;font-size:17px;font-weight:600;line-height:1.4;min-height:3.4em}
+.vctl{display:flex;align-items:center;gap:12px;padding:6px 12px 12px}
+.vpp{width:44px;height:44px;border-radius:50%;border:0;background:#ef9560;color:#16181b;display:grid;place-items:center;cursor:pointer;flex:none}
+.vch{display:flex;gap:5px;flex:1}
+.vch button{height:44px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;min-width:12px}
+.vch button{position:relative;background:linear-gradient(#3a3d42,#3a3d42) center/100% 6px no-repeat;border-radius:3px}
+.vch i{display:block;height:6px;border-radius:3px;background:#ef9560;width:0}
+.vtime{color:#a3a9b0;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vb{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;background:#17191d;color:#fff;border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;font-weight:700}
+.tile{position:relative}
+.dhead.hasv{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.dhead.hasv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vcap{font-size:16px}.vtime{display:none}}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:860px){.top,.dhead,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tag{padding:10px 10px 0}.tag b{font-size:15px}.tag small{display:none}.why{margin:8px 10px 0}table{font-size:14px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mut);font-weight:600}}
@@ -117,7 +136,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
 </div></header>
 <main class="band trayband" id="main"><div class="wrap"><p class="status" id="status" aria-live="polite">Loading the sample drawer…</p><div id="view"></div></div></main>
-<footer class="band"><div class="wrap">Materials Explorer by NanPan. Facts are checked against the sources listed on each page. Coming next: animated explainer videos, a take-it-apart explorer, quizzes and a compare tool.</div></footer>
+<footer class="band"><div class="wrap">Materials Explorer by NanPan. Facts are checked against the sources listed on each page. Samples marked Video have an animated explainer; more are on the way, then a take-it-apart explorer, quizzes and a compare tool.</div></footer>
+<script src="videos.js"></script>
 <script>
 {
 const CATS=[["Metals","#8b96a1"],["Plastics & Polymers","#27a3c4"],["Electronics","#2f8a52"],["Everyday & Construction","#c9934e"]];
@@ -206,7 +226,8 @@ const pool=()=>DATA.filter(e=>cat==="All"||e.category===cat);
 
 /* ---------- views ---------- */
 const view=document.getElementById("view"),q=document.getElementById("q"),status=document.getElementById("status");let fromHome=false,lastId="";
-function tile(e,why){return `<button class="tile" data-id="${esc(e.id)}">${draw(e.id).replace("<svg ",'<svg aria-hidden="true" ')}<span class="tag"><span class="cat"><span class="dot" style="background:${catColor(e.category)}"></span>${esc(e.category)}</span><b>${esc(e.name)}</b><small>${esc(e.tagline)}</small></span>${why?`<span class="why">${esc(why)}</span>`:""}</button>`}
+const hasV=id=>!!(window.MXV&&MXV.has(id));
+function tile(e,why){return `<button class="tile" data-id="${esc(e.id)}">${hasV(e.id)?`<span class="vb"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Video</span>`:""}${draw(e.id).replace("<svg ",'<svg aria-hidden="true" ')}<span class="tag"><span class="cat"><span class="dot" style="background:${catColor(e.category)}"></span>${esc(e.category)}</span><b>${esc(e.name)}</b><small>${esc(e.tagline)}</small></span>${why?`<span class="why">${esc(why)}</span>`:""}</button>`}
 function home(){
   const r=search(q.value),v=r.all?"":q.value.trim();let st;const allc=cat!=="All"?` in ${esc(cat)} · <button type="button" id="allc">search all categories</button>`:"";
   if(!v)st=`<b>${r.list.length}</b> samples${cat==="All"?"":" in "+esc(cat)}. Tap one to read its tag.`;
@@ -221,7 +242,7 @@ function detail(e){
   const facts=[["Density",p.density_g_cm3!=null?p.density_g_cm3+" g/cm³":null],["Melts at",p.meltingPoint_C!=null?"about "+p.meltingPoint_C+" °C":null],["Conducts electricity",p.conductsElectricity],["Magnetic",p.magnetic],["Recyclable",p.recyclable]].filter(f=>f[1]!=null);
   status.hidden=true;
   view.innerHTML=`<a class="back" href="#">← All samples</a>
-  <div class="dhead"><div class="dpic">${draw(e.id).replace('viewBox="0 0 160 100"','viewBox="0 -4 160 108"')}</div><div>
+  <div class="dhead${hasV(e.id)?" hasv":""}">${hasV(e.id)?`<div id="vbox"></div>`:`<div class="dpic">${draw(e.id).replace('viewBox="0 0 160 100"','viewBox="0 -4 160 108"')}</div>`}<div>
     <span class="cat"><span class="dot" style="background:${catColor(e.category)}"></span>${esc(e.category)} · ${isObj?"object":"material"}</span>
     <h1 tabindex="-1" style="margin-top:8px;outline:none">${esc(e.name)}</h1><p class="tagline">${esc(e.tagline)}</p>
     ${(e.aka||[]).length?`<p class="aka">Also called: ${esc(e.aka.join(", "))}</p>`:""}
@@ -241,6 +262,7 @@ function detail(e){
     ${(e.related||[]).filter(r=>BY[r]).length?`<h3>Related samples</h3><div class="rel" style="margin-bottom:24px">${e.related.filter(r=>BY[r]).slice(0,4).map(r=>tile(BY[r])).join("")}</div>`:""}
     <h3>Sources</h3><ol class="src">${(e.sources||[]).map(s=>`<li><a href="${/^https?:\/\//.test(s.url)?esc(s.url):"#"}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol>
   </aside></div>`;
+  if(hasV(e.id))MXV.mount(document.getElementById("vbox"),e.id);
 }
 function route(){
   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(x){id=""}
