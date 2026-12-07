@@ -27,7 +27,7 @@ MXV.define("microchip", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
  { d: 6.5, cap: "A microchip starts as ultra-pure silicon. Each square on this wafer becomes one chip.", svg: PLATE(P + "microchip-1.jpg", "1 1.1 -30 10",
    CO(1, 290, 212, 350, 120, 400, "One square = one chip (a die)", 1.6) + CO(2, 150, 105, 110, 50, 130, "Ultra-pure silicon wafer", 3.2)) + LT("Microchip", "EL-16 · silicon · copper · epoxy", .5, "5.8") },
  { d: 1.8, cap: "Inside the black box.", svg: CHAP("01", "Inside the black box") },
- { d: 9, cap: "Cut the black package in half: epoxy plastic surrounds a tiny silicon die, wired to a copper lead frame.", svg: PAPER("FIG. 1 · SECTION A–A", "EL-16") +
+ { d: 9, cap: "Cut the black package in half: epoxy plastic surrounds a tiny silicon die, wired to a copper-alloy lead frame.", svg: PAPER("FIG. 1 · SECTION A–A", "EL-16") +
    `<path d="M150 120H490V210H150Z" fill="none" stroke="${INKP}" stroke-width="1.5" ${IN(.3, "draw", 'data-d="1"')}/>
    <path d="M215 182H138L122 228H92V238H129L145 192H215ZM425 182H502L518 228H548V238H511L495 192H425Z" fill="none" stroke="${INKP}" stroke-width="1.5" ${IN(.3, "draw", 'data-d="1"')}/>
    <g ${IN(1.3, "wipe", 'data-d="1.6"')}>
@@ -48,16 +48,19 @@ MXV.define("microchip", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
    atom(1, 1, "P", 2.4) + flash(AX(1), AY(1), 2.4, 22) +
    `<path id="mcorb" d="M${AX(1) + 23} ${AY(1)}A23 23 0 1 1 ${AX(1) - 23} ${AY(1)}A23 23 0 1 1 ${AX(1) + 23} ${AY(1)}" fill="none"/>` + dots("#mcorb", 1, 1.6, ORG, 4.5, 'data-in="2.8"') +
    atom(4, 2, "B", 4.4) + flash(AX(4), AY(4), 4.4, 22) +
-   `<circle cx="${AX(4) + 30}" cy="${AY(4)}" r="6" fill="${PAPER_C}" stroke="${ORG}" stroke-width="2" stroke-dasharray="3 2" ${IN(4.8, "grow", 'data-blink="1.2"')}/>` +
+   `<circle cx="${AX(4) + 30}" cy="${AY(2)}" r="6" fill="${PAPER_C}" stroke="${ORG}" stroke-width="2" stroke-dasharray="3 2" ${IN(4.8, "grow", 'data-blink="1.2"')}/>` +
    `<g ${IN(2.9, "up")}>${PT(430, 146, "Phosphorus (P)", 'font-size="18" font-weight="700"')}<text x="430" y="164" fill="${INKP}" ${MONO} font-size="11">brings a spare electron</text>${PT(430, 188, "→ n-type", `font-size="18" fill="${ORG}"`)}</g>` +
    `<g ${IN(4.9, "up")}>${PT(430, 230, "Boron (B)", 'font-size="18" font-weight="700"')}<text x="430" y="248" fill="${INKP}" ${MONO} font-size="11">leaves a 'hole'</text>${PT(430, 272, "→ p-type", `font-size="18"`)}</g>` },
- { d: 7.5, cap: "Where n-type and p-type regions meet, current can be switched on and off. That is a transistor.", svg: PAPER("FIG. 3 · ONE TRANSISTOR", "EL-16") +
+ { d: 7.5, cap: "Where n-type and p-type regions meet, current can be switched. A voltage on the gate turns this transistor on.", svg: PAPER("FIG. 3 · ONE TRANSISTOR", "EL-16") +
    PT(320, 72, "1 transistor = 1 tiny switch", `text-anchor="middle" font-size="22" font-weight="700" ${IN(.3, "up")}`) +
    `<rect x="70" y="170" width="260" height="92" fill="${BLUE}" fill-opacity=".12" stroke="${INKP}" stroke-width="1.5"/>
    <rect x="84" y="170" width="80" height="36" fill="${ORG}" fill-opacity=".28" stroke="${INKP}" stroke-width="1.5"/><rect x="236" y="170" width="80" height="36" fill="${ORG}" fill-opacity=".28" stroke="${INKP}" stroke-width="1.5"/>
    <g ${MONO} font-size="12" fill="${INKP}" text-anchor="middle"><text x="124" y="192">n-type</text><text x="276" y="192">n-type</text><text x="200" y="250">p-type</text></g>
-   <path d="M124 170V130M276 170V130" stroke="${INKP}" stroke-width="2"/>
-   <path id="mcch" d="M124 132V196C150 232 250 232 276 196V132" fill="none" stroke="${ORG}" stroke-width="1.5" stroke-dasharray="3 4" ${IN(3.2)}/>` + dots("#mcch", 5, 2.2, ORG, 4, 'data-in="3.3"') +
+   <path d="M124 170V130M276 170V130M200 146V130" stroke="${INKP}" stroke-width="2"/>
+   <rect x="164" y="162" width="72" height="8" fill="${PAPER_C}" stroke="${INKP}" stroke-width="1"/><rect x="164" y="162" width="72" height="8" fill="url(#hGlass)"/>
+   <rect x="164" y="146" width="72" height="16" fill="${PAPER_C}" stroke="${INKP}" stroke-width="1.5"/><rect x="164" y="146" width="72" height="16" fill="url(#hMetal)"/><rect x="164" y="146" width="72" height="16" fill="${ORG}" opacity=".7" ${IN(2.9, "fade", 'data-d=".2"')}/>
+   <text x="208" y="128" fill="${INKP}" ${MONO} font-size="11">gate</text>
+   <path id="mcch" d="M124 132V176H276V132" fill="none" stroke="${ORG}" stroke-width="1.5" stroke-dasharray="3 4" ${IN(3.2)}/>` + dots("#mcch", 5, 2.2, ORG, 4, 'data-in="3.3"') +
    `<text x="365" y="210" text-anchor="middle" fill="${INKP}" ${COND} font-size="34">=</text>
    <path d="M400 200H460M520 200H600" stroke="${INKP}" stroke-width="2.5"/><circle cx="460" cy="200" r="4" fill="${INKP}"/><circle cx="520" cy="200" r="4" fill="${INKP}"/>
    <path d="M460 200L512 168" stroke="${INKP}" stroke-width="3" stroke-linecap="round" data-out="3"/>

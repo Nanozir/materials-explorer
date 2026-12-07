@@ -305,16 +305,6 @@
   "source_url": "https://unsplash.com/photos/3KNVHi2UbVA"
  },
  {
-  "file": "img/v/capacitor-3.jpg",
-  "entry": "capacitor",
-  "shows": "Row of capacitors standing on a yellow cloth: blue ceramic disc capacitor at left, clear trimmer component centre-left, black boxed film capacitor (printed ratings and maker marks) centre-right with a small red film capacitor on top; blurred dark/yellow background across the top.",
-  "title": "Two small electronic components on a wooden surface",
-  "creator": "Siavash Pahlavan",
-  "license": "Unsplash License",
-  "license_url": "https://unsplash.com/license",
-  "source_url": "https://unsplash.com/photos/792RHtJQZVM"
- },
- {
   "file": "img/v/microchip-1.jpg",
   "entry": "microchip",
   "shows": "Oblique macro of a silicon wafer: grid of iridescent purple/green dies separated by scribe lines, sharp in the lower-left and centre, defocused toward top-right.",
@@ -333,15 +323,5 @@
   "license": "Unsplash License",
   "license_url": "https://unsplash.com/license",
   "source_url": "https://unsplash.com/photos/7hR3FrFs4Q0"
- },
- {
-  "file": "img/v/microchip-3.jpg",
-  "entry": "microchip",
-  "shows": "Processor package tilted above its socket, centre-left: green substrate with gold contact pads and a block of tiny SMD capacitors in the middle; blurred motherboard socket and metal latch on the right.",
-  "title": "Central Processor Of A Computer",
-  "creator": "Sergei Starostin",
-  "license": "Pexels License",
-  "license_url": "https://www.pexels.com/license/",
-  "source_url": "https://www.pexels.com/photo/central-processor-of-a-computer-6636463/"
  }
 ]

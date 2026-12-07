@@ -44,7 +44,7 @@ MXV.define("capacitor", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
   { d: 6, cap: "These cans are aluminium electrolytics. They store far more charge for the price, so power supplies use them for smoothing.", svg: PLATE(P + "capacitor-2.jpg", "1.08 1 12 -6",
     CO(1, 400, 222, 330, 130, 300, "Aluminium electrolytics", 1) + CO(2, 222, 318, 190, 222, 170, "Printed value", 2.4)) },
 
-  { d: 9, cap: "Inside the can, two aluminium foils are rolled up with paper soaked in liquid. A thin oxide skin is the insulator.", svg: PAPER("FIG. 2 · ELECTROLYTIC, ROLL AND DETAIL", NO) +
+  { d: 9, cap: "Inside the can, two aluminium foils are rolled up with paper soaked in liquid. A thin oxide skin on the etched foil is the insulator.", svg: PAPER("FIG. 2 · ELECTROLYTIC, ROLL AND DETAIL", NO) +
     `<circle cx="130" cy="176" r="104" fill="none" stroke="url(#hMetal)" stroke-width="8"/><circle cx="130" cy="176" r="108" fill="none" stroke="${INKP}" stroke-width="1.5"/><circle cx="130" cy="176" r="100" fill="none" stroke="${INKP}" stroke-width="1"/>
     <path d="${spiral(10, 10, 8, 130, 176)}" fill="none" stroke="${INKP}" stroke-width="2" ${IN(.2, "draw", 'data-d="1.6"')}/>
     <path d="${spiral(15, 10, 7.6, 130, 176)}" fill="none" stroke="#7d848b" stroke-width="2" ${IN(.5, "draw", 'data-d="1.6"')}/>` +
@@ -55,8 +55,8 @@ MXV.define("capacitor", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
       <path d="${oxide}" fill="none" stroke="${ORG}" stroke-width="2.5"/>
       <rect x="280" y="204" width="160" height="26" fill="${PAPER_C}"/><rect x="280" y="204" width="160" height="26" fill="url(#hMetal)" stroke="${INKP}" stroke-width="1"/>
       <rect x="280" y="70" width="160" height="200" fill="none" stroke="${BLUE}" stroke-width="1.5"/></g>` +
-    CO(1, 395, 98, 452, 80, 470, "Etched Al foil", 3, "6.4", true) + CO(2, 425, 124, 452, 134, 470, "Oxide = insulator", 4.1, "", true) +
-    CO(3, 425, 165, 452, 180, 470, "Paper + electrolyte", 5.2, "", true) + CO(4, 425, 217, 452, 232, 470, "Second foil", 6.7, "", true) },
+    CO(1, 395, 98, 452, 80, 470, "Etched anode foil", 3, "6.4", true) + CO(2, 425, 124, 452, 134, 470, "Oxide = insulator", 4.1, "", true) +
+    CO(3, 425, 165, 452, 180, 470, "Paper + electrolyte", 5.2, "", true) + CO(4, 425, 217, 452, 232, 470, "Cathode foil", 6.7, "", true) },
 
   { d: 7.5, cap: "The tiny ceramic chips in phones stack hundreds of ceramic layers, with nickel electrodes in between.", svg: PAPER("FIG. 3 · SECTION OF AN MLCC", NO) +
     `<rect x="160" y="110" width="320" height="120" fill="none" stroke="${INKP}" stroke-width="1.5" ${IN(.2, "draw", 'data-d=".8"')}/>
@@ -68,7 +68,7 @@ MXV.define("capacitor", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
     <text x="40" y="306" fill="${INKP}" ${MONO} font-size="11" ${IN(5.8)}>About 1,000 of these sit in a high-end smartphone.</text>` },
 
   { d: 7.5, cap: "Like a water tower: it fills when there's spare supply, then tops up the pressure when everyone opens their taps.", svg: PAPER("FIG. 4 · WATER ANALOGY", NO) +
-    `<path d="M100 150L84 290M180 150L196 290M92 220H188" stroke="${INKP}" stroke-width="2" fill="none"/>
+    `<path d="M100 142L84 290M180 142L196 290M92 220H188" stroke="${INKP}" stroke-width="2" fill="none"/>
     <path d="M40 290H600" stroke="${INKP}" stroke-width="1" stroke-dasharray="6 4"/>
     <path id="win" d="M30 92H94" fill="none" stroke="${INKP}" stroke-width="4"/><path id="wout" d="M140 140V310H540V290" fill="none"/><path d="M140 140V310H540" fill="none" stroke="${INKP}" stroke-width="4"/>
     ${bands}<rect x="92" y="76" width="96" height="66" fill="none" stroke="${INKP}" stroke-width="2"/>` +
