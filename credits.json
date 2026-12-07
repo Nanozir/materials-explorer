@@ -323,5 +323,45 @@
   "license": "Unsplash License",
   "license_url": "https://unsplash.com/license",
   "source_url": "https://unsplash.com/photos/7hR3FrFs4Q0"
+ },
+ {
+  "file": "img/v/led-1.jpg",
+  "entry": "led",
+  "shows": "Seven unlit blue 5 mm through-hole LEDs with long legs scattered in the centre-left on a dark grey matte background; lots of empty space on the right and edges.",
+  "title": "A bunch of blue through-hole LEDs",
+  "creator": "Vishnu Mohanan",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/NM9WGCvgeW0"
+ },
+ {
+  "file": "img/v/led-2.jpg",
+  "entry": "led",
+  "shows": "Lit RGB LED strip curling across the frame: sharp middle band shows individual square SMD LED chips (red, green, blue) and printed contacts; glowing defocused LEDs above and below, dark background.",
+  "title": "RGB Led Lights",
+  "creator": "Zishan khan",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/NHnW3cmrCeo"
+ },
+ {
+  "file": "img/v/lithium-ion-battery-1.jpg",
+  "entry": "lithium-ion-battery",
+  "shows": "Purple 18650 lithium-ion cells on a wooden slice against a yellow background: one cell lying horizontally bottom-centre/right with '18650 3.7V' printed, one diagonal upper-right showing its flat end, base of an upright cell at top-left.",
+  "title": "Colorful Batteries on Wooden Slice",
+  "creator": "Tanha Tamanna Syed",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/colorful-batteries-on-wooden-slice-35673093/"
+ },
+ {
+  "file": "img/v/lithium-ion-battery-2.jpg",
+  "entry": "lithium-ion-battery",
+  "shows": "Opened smartphone lying diagonally on a dark blue surface: flat black pouch lithium-ion battery centre-left/bottom, logic board and flex cables to the right; dark empty space at top.",
+  "title": "Disassembled smartphone showing internal electronic components and battery",
+  "creator": "Sandeep",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/ZqiH5PHGUVI"
  }
 ]
