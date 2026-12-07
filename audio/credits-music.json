@@ -1,0 +1,32 @@
+[
+  {
+    "file": "audio/music/bed-1.mp3",
+    "title": "Numinous Shine",
+    "creator": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100129",
+    "attribution": "\"Numinous Shine\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
+    "notes": "Warm, bright slow-moving synth pad (published feel: Bright, Uplifting, Relaxed; 'Non-threatening light synths moving slowly'). No beat, no vocals. Excerpt 0:08-1:18 of the 4:18 original (skips the quiet fade-in intro), 70 s; 1.5 s fade-in, 3 s fade-out; two-pass loudnorm to -20 LUFS integrated (TP -2), measured -20.3 LUFS, LRA 2.8 LU; stereo 44.1 kHz MP3 112 kbps CBR, metadata and cover art stripped."
+  },
+  {
+    "file": "audio/music/bed-2.mp3",
+    "title": "Floating Cities",
+    "creator": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600018",
+    "attribution": "\"Floating Cities\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
+    "notes": "Ambient electronic with soft pads, a light synth pulse and quiet hi-hat ticks, 120 bpm (published feel: Somber, Relaxed, Mystical, Calming; intended for futuristic montage with no dialogue). No vocals. Excerpt 0:00-1:12 of the 3:04 original (short sparse intro, pulse enters ~0:08), 72 s; 1.5 s fade-in, 3 s fade-out; two-pass loudnorm to -20 LUFS integrated (TP -2), measured -20.3 LUFS, LRA 2.9 LU; stereo 44.1 kHz MP3 112 kbps CBR, metadata and cover art stripped."
+  },
+  {
+    "file": "audio/music/bed-3.mp3",
+    "title": "Mirage",
+    "creator": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100877",
+    "attribution": "\"Mirage\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
+    "notes": "Minimal, glassy synth drone with soft waterphone-like struck tones every few seconds, no beat (published feel: Calming, Eerie, Mysterious, Relaxed; 'Super chill'). No vocals. Excerpt 1:30-2:42 of the 4:00 original (steadiest section), 72 s; 1.5 s fade-in, 3 s fade-out; two-pass loudnorm to -20 LUFS integrated (TP -2), measured -20.3 LUFS, LRA 2.5 LU; stereo 44.1 kHz MP3 112 kbps CBR, metadata and cover art stripped."
+  }
+]
