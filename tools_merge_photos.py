@@ -32,4 +32,4 @@ for f in ("audio/credits-audio.json", "audio/credits-music.json"):
     if os.path.exists(f):
         audio += [c for c in json.load(open(f)) if os.path.exists(c["file"])]
 json.dump(main + video + audio, open("credits.json", "w"), ensure_ascii=False, indent=1)
-print(sum(1 for e in data if "photo" in e), "entries with photos;", len(main) + len(video), "credits")
+print(sum(1 for e in data if "photo" in e), "entries with photos;", len(main) + len(video) + len(audio), "credits")

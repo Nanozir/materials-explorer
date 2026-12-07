@@ -1,0 +1,122 @@
+[
+ {
+  "file": "audio/sfx/wipe.mp3",
+  "use": "wipe",
+  "title": "Whoosh stereo light (transition)",
+  "creator": "xkeril",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/xkeril/sounds/701104/",
+  "notes": "From the Freesound HQ preview. Leading silence cut at the swell onset, kept 0.55 s, 80 Hz high-pass, 10 ms fade-in, 220 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/marker.mp3",
+  "use": "marker",
+  "title": "select_002.ogg (Interface Sounds pack)",
+  "creator": "Kenney (kenney.nl)",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://kenney.nl/assets/interface-sounds",
+  "notes": "Short tonal tick (~40 ms). Trimmed leading and trailing silence, 10 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/draw.mp3",
+  "use": "draw",
+  "title": "Pencil stroke sharp",
+  "creator": "Trtle.T",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/Trtle.T/sounds/809936/",
+  "notes": "From the Freesound HQ preview. First 0.75 s of the stroke, 150 Hz high-pass, 15 ms fade-in, 180 ms fade-out, downmixed to mono, peak normalised to -3 dBFS (about +13 dB gain), 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/type.mp3",
+  "use": "type",
+  "title": "key-clack1",
+  "creator": "chris112233",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/chris112233/sounds/738440/",
+  "notes": "From the Freesound HQ preview. Kept only the key-press transient (45 ms, release dropped) so it fits the 40 ms-per-character typing, 120 Hz high-pass, 20 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/laser.mp3",
+  "use": "laser",
+  "title": "ELECTRIC_ZAP_001.wav",
+  "creator": "JoelAudio",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/JoelAudio/sounds/136542/",
+  "notes": "From the Freesound HQ preview. Whole 0.75 s zap, 4 ms fade-in, 120 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/flash.mp3",
+  "use": "flash",
+  "title": "UI Hover Glass Ping",
+  "creator": "Qvantor",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/Qvantor/sounds/878247/",
+  "notes": "From the Freesound HQ preview. Trimmed to 0.33 s, 80 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/hum.mp3",
+  "use": "hum",
+  "title": "50Hz  electrical mains hum",
+  "creator": "chungus43A",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/chungus43A/sounds/733736/",
+  "notes": "From the Freesound HQ preview. Seamless 2.000 s loop (88200 samples, exactly 100 cycles of 50 Hz) cut from 1.0 s in, with a 250 ms equal-power crossfade folded across the loop point. Mono. Peak set to -12 dBFS (about -20 LUFS) rather than -3 dBFS, because it is a continuous bed and would otherwise be about 10 LU louder than the other effects. MP3 encoder delay is stored in the LAME header; if a browser leaves a gap, loop it with Web Audio (AudioBufferSourceNode.loop)."
+ },
+ {
+  "file": "audio/sfx/chapter.mp3",
+  "use": "chapter",
+  "title": "impactSoft_heavy_000.ogg (Impact Sounds pack)",
+  "creator": "Kenney (kenney.nl)",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "notes": "Soft low thud (energy mostly below 120 Hz). Trimmed to 0.51 s, 30 Hz high-pass, 200 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/click.mp3",
+  "use": "click",
+  "title": "click_002.ogg (Interface Sounds pack)",
+  "creator": "Kenney (kenney.nl)",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://kenney.nl/assets/interface-sounds",
+  "notes": "Tiny soft tick (~12 ms). Trimmed leading and trailing silence, 4 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/correct.mp3",
+  "use": "correct",
+  "title": "confirmation_001.ogg (Interface Sounds pack)",
+  "creator": "Kenney (kenney.nl)",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://kenney.nl/assets/interface-sounds",
+  "notes": "Quick mellow rising four-note arpeggio (about 390, 580, 780, 1160 Hz), 0.29 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/wrong.mp3",
+  "use": "wrong",
+  "title": "question_004.ogg (Interface Sounds pack)",
+  "creator": "Kenney (kenney.nl)",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://kenney.nl/assets/interface-sounds",
+  "notes": "Soft two-note falling figure (about 495 Hz down to 322 Hz), 0.33 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ },
+ {
+  "file": "audio/sfx/slide.mp3",
+  "use": "slide",
+  "title": "UI Hover Micro Swish",
+  "creator": "Qvantor",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_url": "https://freesound.org/people/Qvantor/sounds/878248/",
+  "notes": "From the Freesound HQ preview. Trimmed to 0.18 s, 40 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+ }
+]
