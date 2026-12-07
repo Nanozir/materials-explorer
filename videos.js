@@ -28,7 +28,7 @@ const DEFS = `<defs><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offse
   <pattern id="hGlass" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="${BLUE}" stroke-width=".7"/></pattern></defs>`;
 const PAPER = (fig, no) => `<rect width="640" height="360" fill="${PAPER_C}"/><rect width="640" height="360" fill="url(#grid16)"/>
   <g ${MONO} font-size="10" fill="${INKP}">${(() => { const tb = `${fig} · NOT TO SCALE · ${no}`, w = Math.round(tb.length * 6.05 + 16); return `<rect x="${624 - w}" y="326" width="${w}" height="22" fill="${PAPER_C}" stroke="${INKP}"/><text x="${632 - w}" y="341">${xml(tb)}</text>`; })()}</g>`;
-const PT = (x, y, s, a = "") => `<text x="${x}" y="${y}" fill="${INKP}" ${COND} ${a}>${xml(s)}</text>`;
+const PT = (x, y, s, a = "") => `<text x="${x}" y="${y}" ${a} ${/\bfill=/.test(a) ? "" : `fill="${INKP}"`} ${COND}>${xml(s)}</text>`; /* a fill in attrs wins */
 const W = (s, px) => Math.round(s.length * px + 18);
 /* lower third: name + datasheet line */
 const LT = (name, sub, t = .8, out = "") => { const w = Math.max(W(name.toUpperCase(), 11.2), W(sub, 7.1));
