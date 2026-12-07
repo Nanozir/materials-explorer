@@ -20,5 +20,10 @@ for e in data:
     else:
         e.pop("photo", None)
 json.dump(data, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
+# only credit video plates of films that exist (built into videos.js or in films/)
+import re, glob
+film_ids = set(re.findall(r'^V\.([\w]+) = ', open("videos.js").read(), re.M)) | {os.path.basename(f)[:-3] for f in glob.glob("films/*.js")}
+film_ids = {i.replace("_", "-") for i in film_ids}
+video = [c for c in video if c["entry"] in film_ids]
 json.dump(main + video, open("credits.json", "w"), ensure_ascii=False, indent=1)
 print(sum(1 for e in data if "photo" in e), "entries with photos;", len(main) + len(video), "credits")

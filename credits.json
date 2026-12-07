@@ -283,5 +283,65 @@
   "license": "Unsplash License",
   "license_url": "https://unsplash.com/license",
   "source_url": "https://unsplash.com/photos/xpm8Wn15OyU"
+ },
+ {
+  "file": "img/v/capacitor-1.jpg",
+  "entry": "capacitor",
+  "shows": "Three dark aluminium electrolytic capacitors (cross-scored vent tops, silver polarity stripe) standing on a tan PCB, left and centre; small blue ceramic disc capacitor centre-right; plain board area bottom-right.",
+  "title": "Close-up of Electronic Capacitors on Circuit Board",
+  "creator": "Ivan Chumak",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/close-up-of-electronic-capacitors-on-circuit-board-40068133/"
+ },
+ {
+  "file": "img/v/capacitor-2.jpg",
+  "entry": "capacitor",
+  "shows": "Cluster of black/blue cylindrical electrolytic capacitors with printed ratings (10uF, 105°C) in the lower half, sharp at centre-bottom; blurred blue background across the upper half.",
+  "title": "Close-up of electronic capacitors on a circuit board",
+  "creator": "unavailable parts",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/3KNVHi2UbVA"
+ },
+ {
+  "file": "img/v/capacitor-3.jpg",
+  "entry": "capacitor",
+  "shows": "Row of capacitors standing on a yellow cloth: blue ceramic disc capacitor at left, clear trimmer component centre-left, black boxed film capacitor (printed ratings and maker marks) centre-right with a small red film capacitor on top; blurred dark/yellow background across the top.",
+  "title": "Two small electronic components on a wooden surface",
+  "creator": "Siavash Pahlavan",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/792RHtJQZVM"
+ },
+ {
+  "file": "img/v/microchip-1.jpg",
+  "entry": "microchip",
+  "shows": "Oblique macro of a silicon wafer: grid of iridescent purple/green dies separated by scribe lines, sharp in the lower-left and centre, defocused toward top-right.",
+  "title": "A silicon wafer with a grid of iridescent microchip dies",
+  "creator": "Laura Ockel",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/qOx9KsvpqcM"
+ },
+ {
+  "file": "img/v/microchip-2.jpg",
+  "entry": "microchip",
+  "shows": "Close-up of a patterned wafer: diagonal grid of chips showing gold/orange circuit blocks and tiny coloured details, filling the whole frame (texture-like, no empty space).",
+  "title": "A close up of a pattern of small squares (semiconductor wafer)",
+  "creator": "Maxence Pira",
+  "license": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_url": "https://unsplash.com/photos/7hR3FrFs4Q0"
+ },
+ {
+  "file": "img/v/microchip-3.jpg",
+  "entry": "microchip",
+  "shows": "Processor package tilted above its socket, centre-left: green substrate with gold contact pads and a block of tiny SMD capacitors in the middle; blurred motherboard socket and metal latch on the right.",
+  "title": "Central Processor Of A Computer",
+  "creator": "Sergei Starostin",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/central-processor-of-a-computer-6636463/"
  }
 ]
