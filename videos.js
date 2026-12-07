@@ -207,5 +207,9 @@ function mount(box, id, opts = {}) {
   box._seek = s => { started = true; big.hidden = true; t = Math.max(0, Math.min(total - .001, s)); render(); };
   render();
 }
-window.MXV = { title: id => V[id] ? V[id].title : "", has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length };
+window.MXV = { title: id => V[id] ? V[id].title : "", has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length,
+  /* films in films/<id>.js call MXV.define(id, kit => ({ title, poster, scenes })) */
+  define: (id, make) => { V[id] = make(KIT); },
+};
+const KIT = { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots, cubes, IN, xml, P, INK, PAPER_C, ORG, BLUE, INKP, COND, MONO };
 })();

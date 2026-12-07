@@ -1,0 +1,24 @@
+"""Attach photos and credits to data.json, build thumbnails and credits.json. By NanPan."""
+import json, os
+from PIL import Image
+root = os.path.dirname(os.path.abspath(__file__))
+os.chdir(root)
+data = json.load(open("data.json"))
+main = json.load(open("img/credits-main.json")) if os.path.exists("img/credits-main.json") else []
+video = json.load(open("img/credits-video.json")) if os.path.exists("img/credits-video.json") else []
+os.makedirs("img/t", exist_ok=True)
+by = {c["entry"]: c for c in main}
+for e in data:
+    c = by.get(e["id"])
+    if c and os.path.exists(c["file"]):
+        t = f"img/t/{e['id']}.jpg"
+        im = Image.open(c["file"]).convert("RGB")
+        im.thumbnail((480, 320)); im.save(t, "JPEG", quality=78, progressive=True)
+        e["photo"] = {k: c.get(k, "") for k in ("file", "title", "creator", "license", "license_url", "source_url")}
+        e["photo"]["thumb"] = t
+        e["photo"]["alt"] = c.get("alt") or c.get("shows") or e["name"]
+    else:
+        e.pop("photo", None)
+json.dump(data, open("data.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(main + video, open("credits.json", "w"), ensure_ascii=False, indent=1)
+print(sum(1 for e in data if "photo" in e), "entries with photos;", len(main) + len(video), "credits")
