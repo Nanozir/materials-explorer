@@ -1,0 +1,381 @@
+[
+  {
+    "id": "acrylic",
+    "name": "Acrylic (PMMA, \"Plexiglas\")",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["PMMA", "polymethyl methacrylate", "acrylic glass", "Plexiglas", "Perspex", "Lucite", "Acrylite", "Altuglas", "organic glass", "#7 (Other)"],
+    "tagline": "The crystal-clear plastic that stands in for glass at half the weight.",
+    "summary": "Acrylic is a hard, glass-clear plastic made of long chains of a molecule called methyl methacrylate. It lets through about 92% of visible light (a little more than ordinary window glass) and weighs about half as much as glass of the same size. Common misconception: 'Plexiglass' isn't a kind of glass at all. Plexiglas (one 's') is a brand name for this plastic.",
+    "madeOf": "Long chains of methyl methacrylate, a liquid made mostly from chemicals refined out of crude oil and natural gas (propylene and acetone). Thousands of these small molecules link end to end into a polymer. It contains only carbon, hydrogen and oxygen.",
+    "parts": [],
+    "whyUsed": [
+      "Very clear, letting through about 92% of light, so it works for display cases, picture frames, aquariums and shop signs.",
+      "About half the weight of glass, and a broken sheet cracks into big, blunt pieces instead of sharp shards, so it's used for sneeze guards, skylights and windows where people are close by.",
+      "Light entering the edge of a sheet bounces along inside it and glows out the far edges, which makes edge-lit signs, light guides and some optical fibres possible.",
+      "Stands up to sunlight and weather for years without going yellow, so it's used in car tail-light lenses and outdoor signs.",
+      "Easy to cut, drill, laser-cut, glue and bend when warm, so hobbyists and sign makers love it."
+    ],
+    "usedIn": ["Picture frames and display cases", "Shop and illuminated signs", "Car tail-light and indicator lenses", "Aquarium walls", "Sneeze guards and counter screens", "Skylights", "Aircraft windows", "Intraocular lenses implanted during cataract surgery", "Bathtubs and shower trays", "Dentures and bone cement"],
+    "analogy": "Think of acrylic as glass's lightweight stunt double. It looks almost identical on camera and weighs half as much, and when it takes a hard hit it cracks into a few big pieces instead of exploding into a shower of sharp splinters.",
+    "funFact": "During the Battle of Britain in 1940, shards of a shattered Perspex (acrylic) cockpit canopy lodged in pilot Gordon Cleaver's eyes. Eye surgeon Harold Ridley noticed that the eyes didn't reject the plastic. That observation led him to implant the first artificial acrylic lens in 1949, and replacing the lens is now a routine part of cataract surgery.",
+    "howMade": "Methyl methacrylate is made from oil-derived chemicals (propylene and acetone). The liquid is then polymerized, meaning its small molecules are linked into long chains with the help of an initiator. Sheets are often 'cast' by pouring the liquid between two glass plates and letting it harden, or made by pushing melted acrylic through a slot-shaped die (extrusion). Pellets of acrylic are injection-molded into parts like car light lenses.",
+    "props": {
+      "density_g_cm3": 1.19,
+      "meltingPoint_C": 105,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 2,
+      "strength": 2,
+      "weight": 2,
+      "notes": "Acrylic is amorphous and has no sharp melting point. 105 °C is its glass-transition (softening) temperature; commercial grades soften at about 85 to 125 °C. Density 1.17 to 1.20 g/cm³, about half that of glass (2.5). Recycling code #7 'Other', which is rarely collected at the curb, though specialist plants can break it back down into monomer. Strength: much tougher than plate glass but far more brittle than polycarbonate."
+    },
+    "searchKeywords": ["plexiglass", "plexi glass", "plexiglas", "perspex", "lucite", "acrylic sheet", "acrylic glass", "pmma", "clear plastic sheet", "picture frame", "display case", "sneeze guard", "fish tank", "aquarium", "tail light", "taillight", "sign", "light guide", "acryllic", "acrylik"],
+    "related": ["polycarbonate", "glass", "pet", "reflector", "led"],
+    "quiz": [
+      {"q": "Is 'Plexiglass' actually a type of glass?", "choices": ["Yes, it's toughened glass", "No, it's a brand name for acrylic plastic", "Yes, it's glass with plastic mixed in", "No, it's a kind of rubber"], "answer": 1, "explain": "Plexiglas is a trademark for acrylic (PMMA), a plastic that contains no glass at all."},
+      {"q": "Compared with a glass sheet of the same size, an acrylic sheet weighs about...", "choices": ["Twice as much", "The same", "Half as much", "One tenth as much"], "answer": 2, "explain": "Acrylic's density is about 1.19 g/cm³, roughly half of glass's 2.5 g/cm³."},
+      {"q": "What medical device was inspired by acrylic splinters in WWII pilots' eyes?", "choices": ["Contact lenses for sports", "Artificial lenses for cataract surgery", "Hearing aids", "Dental braces"], "answer": 1, "explain": "Harold Ridley saw that eyes tolerated acrylic and implanted the first artificial lens in 1949."}
+    ],
+    "storyboard": [
+      {"scene": "A pane of window glass and an identical-looking clear sheet sit side by side on a balance scale; the scale tips down on the glass side.", "caption": "Looks like glass, but weighs about half as much."},
+      {"scene": "Zoom into the clear sheet: tangled chains of beads (each bead labeled 'MMA') appear, jumbled and randomly arranged like a bowl of noodles.", "caption": "Inside: long, tangled chains of methyl methacrylate."},
+      {"scene": "A beam of light (yellow arrow) passes straight through the sheet with only a little lost, labeled '92%'.", "caption": "It lets through about 92% of light, slightly more than window glass."},
+      {"scene": "A light enters the edge of a sheet, zig-zags inside by bouncing off the surfaces, and makes engraved letters on the sheet glow.", "caption": "Light can travel along inside it, which is how glowing edge-lit signs work."},
+      {"scene": "A ball hits a glass pane (shatters into many sharp shards) and an acrylic pane (cracks into a few big blunt pieces).", "caption": "When it breaks, it cracks into big pieces instead of sharp splinters."},
+      {"scene": "Montage icons: picture frame, aquarium, car tail light, shop sign, eye with a tiny lens.", "caption": "From tail lights to lenses inside human eyes."}
+    ],
+    "sources": [
+      {"title": "Polymethyl methacrylate (PMMA) – Britannica", "url": "https://www.britannica.com/science/polymethyl-methacrylate"},
+      {"title": "The Long Road to 'Organic Glass' – ACS Chemistry Chronicles", "url": "https://pubsapp.acs.org/subscribe/journals/tcaw/09/i12/html/12chemch.html"},
+      {"title": "Acrylic vs Glass – ACRYLITE knowledge base", "url": "https://www.acrylite.co/resources/knowledge-base/article/properties?category=acrylic-vs-glass"},
+      {"title": "Polymethyl methacrylate – MFA CAMEO materials database", "url": "https://cameo.mfa.org/wiki/Polymethyl_methacrylate"},
+      {"title": "Harold Ridley – American Academy of Ophthalmology", "url": "https://aao.org/biographies-detail/harold-ridley-md"}
+    ]
+  },
+  {
+    "id": "polycarbonate",
+    "name": "Polycarbonate",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["PC", "Lexan", "Makrolon", "Tuffak", "bulletproof plastic", "#7 (Other)"],
+    "tagline": "The clear plastic that bends and dents instead of shattering.",
+    "summary": "Polycarbonate is a tough, transparent plastic known for taking hard hits without breaking. Clear panels of it can be dented by a hammer that would shatter glass, which is why it's used for safety glasses, riot shields and helmet visors. It looks a lot like acrylic, but it's much tougher and scratches more easily.",
+    "madeOf": "Long chains built from bisphenol A (BPA), a chemical made from benzene and acetone (both from oil), joined by carbonate links. The traditional recipe reacts BPA with phosgene; a newer route uses diphenyl carbonate instead. The ring-shaped benzene units in the chain make it stiff but still able to flex.",
+    "parts": [],
+    "whyUsed": [
+      "Extremely impact-resistant: suppliers often quote it as about 250 times tougher than glass, so it goes into safety goggles, riot shields, machine guards and 'bulletproof' layered windows.",
+      "Transparent (about 86-90% light transmission) and easy to mold precisely, so it's used for eyeglass lenses, car headlight covers and CDs/DVDs.",
+      "Handles heat better than most clear plastics (it softens around 147 °C), so it's used for light fixtures and electrical housings.",
+      "Light and shatter-resistant, so it's used for sports helmets, phone and laptop cases, and greenhouse roofing panels.",
+      "A good electrical insulator, so it's used for plugs, sockets and electronic enclosures."
+    ],
+    "usedIn": ["Safety glasses and goggles", "Eyeglass lenses", "Car headlight lenses", "CDs, DVDs and Blu-ray discs", "Riot shields and helmet visors", "Greenhouse and carport roofing sheets", "Phone and laptop cases", "Large reusable water-cooler bottles", "Hockey and football helmet visors", "Bus-shelter and bank-counter glazing"],
+    "analogy": "If acrylic is a crispy cracker, polycarbonate is a tortilla. Hit a cracker and it snaps; hit a tortilla and it just bends and dents. Polycarbonate's chains can stretch and slide a little under a sudden blow, so they soak up energy instead of cracking.",
+    "funFact": "When Neil Armstrong and Buzz Aldrin walked on the Moon in 1969, the clear 'fishbowl' pressure helmets they wore were made of polycarbonate (GE's Lexan). The gold sun visor that fitted over the top was a different plastic, polysulfone.",
+    "howMade": "Bisphenol A is reacted with phosgene (or with diphenyl carbonate in a solvent-free process) so the molecules link into long chains, giving a clear molten resin. The resin is cut into pellets, which factories melt and either injection-mold into shapes like lenses and discs or extrude into flat and multi-wall sheets. Outdoor sheets get a UV-protective coating because plain polycarbonate yellows in sunlight.",
+    "props": {
+      "density_g_cm3": 1.2,
+      "meltingPoint_C": 147,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 3,
+      "strength": 3,
+      "weight": 2,
+      "notes": "Polycarbonate is amorphous, so 147 °C is its glass-transition temperature. It softens gradually above this and flows above about 155 °C. Density 1.20 to 1.22 g/cm³. Recycling code #7 'Other', which is not usually accepted at the curb. Strength 3 reflects outstanding impact toughness, although its stiffness and tensile strength are similar to acrylic."
+    },
+    "searchKeywords": ["lexan", "makrolon", "polycarb", "poly carbonate", "polycarbonite", "safety glasses", "goggles", "riot shield", "bulletproof glass", "bullet resistant", "headlight", "cd", "dvd", "blu-ray", "visor", "greenhouse panel", "eyeglass lens", "bpa", "water cooler bottle"],
+    "related": ["acrylic", "pet", "glass", "led", "nylon"],
+    "quiz": [
+      {"q": "What is polycarbonate's standout property?", "choices": ["It conducts electricity", "It is extremely impact-resistant", "It dissolves in water", "It is magnetic"], "answer": 1, "explain": "Polycarbonate can take hard knocks that would shatter glass or acrylic, so it's used in safety gear."},
+      {"q": "Which everyday item is typically made of polycarbonate?", "choices": ["A CD or DVD", "A plastic shopping bag", "A rubber band", "A milk jug"], "answer": 0, "explain": "Optical discs are injection-molded from clear, precise polycarbonate."},
+      {"q": "Compared with acrylic, polycarbonate is...", "choices": ["More scratch-resistant but more brittle", "Tougher but scratches more easily", "Heavier than glass", "Exactly the same material"], "answer": 1, "explain": "Polycarbonate is much tougher, but its softer surface scuffs more easily than acrylic's."}
+    ],
+    "storyboard": [
+      {"scene": "Three clear panels labeled 'Glass', 'Acrylic', 'Polycarbonate' stand in a row; a hammer swings at each. Glass shatters, acrylic cracks, polycarbonate dents and stays in one piece.", "caption": "The clear plastic that takes a hit."},
+      {"scene": "Zoom into the polycarbonate: long chains with hexagon (benzene ring) beads linked by small 'carbonate' connectors, labeled.", "caption": "Long chains with stiff rings and flexible links."},
+      {"scene": "Animation of the chains under a hammer blow: chains stretch and slide slightly like springs, absorbing a red 'energy' burst.", "caption": "The chains flex and soak up the energy instead of cracking."},
+      {"scene": "A spinning CD with a laser beam passing through the clear layer to a shiny data layer beneath.", "caption": "Clear and precise enough for CDs and DVDs."},
+      {"scene": "Montage: safety goggles, riot shield, car headlight, astronaut bubble helmet on the Moon.", "caption": "From safety goggles to Moon-walk helmets."}
+    ],
+    "sources": [
+      {"title": "Polycarbonate (PC) – Britannica", "url": "https://www.britannica.com/science/polycarbonate"},
+      {"title": "Polycarbonate – an overview – UL Prospector", "url": "https://ulprospector.ul.com/11442/pe-polycarbonate-an-overview/"},
+      {"title": "Polycarbonate – MFA CAMEO materials database", "url": "https://cameo.mfa.org/wiki/Polycarbonate"},
+      {"title": "Happy Birthday: LEXAN Resin Turns 50 – GE News", "url": "https://www.ge.com/news/press-releases/happy-birthday-lexan-resin-turns-50-50-yearsafter-its-discovery-ges-amazing-lexan"},
+      {"title": "Space Suit Extravehicular Hazards Protection Development – NASA NTRS", "url": "https://ntrs.nasa.gov/api/citations/19880003545/downloads/19880003545.pdf"}
+    ]
+  },
+  {
+    "id": "pet",
+    "name": "PET (polyethylene terephthalate)",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["PET", "PETE", "polyester", "polyethylene terephthalate", "rPET", "Dacron", "Terylene", "Mylar", "#1"],
+    "tagline": "The #1 plastic: soda bottles by day, fleece jackets by night.",
+    "summary": "PET is a strong, lightweight, usually clear plastic that's the material of almost every single-use water and soda bottle. Spun into threads, the same material is called 'polyester', which is in a huge share of the world's clothing. Despite its name, PET is not a type of polyethylene. It's a completely different plastic from the polyester family.",
+    "madeOf": "Two building blocks joined into long chains: ethylene glycol (a liquid made from ethylene, which comes from oil or natural gas) and terephthalic acid (a powder made from xylene, also from oil). Each link releases a little water as the chain grows.",
+    "parts": [],
+    "whyUsed": [
+      "Strong and shatterproof yet very light, so a thin bottle can hold fizzy drinks under pressure and costs much less to ship than glass.",
+      "A good barrier to gas and moisture, so it keeps carbon dioxide in sodas and stops food from drying out.",
+      "Clear, food-safe and doesn't react with what's inside, so it's used for water, juice, peanut butter and salad-dressing containers.",
+      "Can be spun into strong, wrinkle-resistant fibres, which is why it's the 'polyester' in clothing, pillow stuffing and carpets.",
+      "The most widely recycled plastic, so used bottles can become new bottles, fleece jackets or carpet."
+    ],
+    "usedIn": ["Water and soda bottles", "Peanut butter and food jars", "Salad clamshell containers", "Polyester clothing and sportswear", "Fleece jackets", "Pillow and duvet stuffing", "Carpets", "Mylar film (e.g. foil emergency blankets)", "Seat belts", "Tire reinforcing cords"],
+    "analogy": "A PET bottle is like a woven basket. During blow-molding the plastic is stretched both lengthwise and around, so its long molecules line up in two directions like basket strands. That criss-cross order lets a wall thinner than a credit card hold the pressure of a fizzy drink.",
+    "funFact": "The PET soda bottle was invented by DuPont engineer Nathaniel Wyeth, brother of the famous painter Andrew Wyeth, and patented in 1973. He was told plastic bottles would burst with carbonated drinks. So the story goes, he filled a detergent bottle with ginger ale and left it in the fridge, and by morning it had swelled so much that it was wedged between the shelves. That set him on the path to stretched PET bottles.",
+    "howMade": "Ethylene glycol and terephthalic acid are heated together with catalysts so they link into long chains, giving a thick molten plastic. It's extruded into strands, cooled and chopped into pellets. To make bottles, pellets are molded into small test-tube-shaped 'preforms', which are later reheated and blown up like balloons inside a bottle-shaped mold. For fibres, the melt is pushed through tiny holes and stretched into threads.",
+    "props": {
+      "density_g_cm3": 1.38,
+      "meltingPoint_C": 260,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 2,
+      "notes": "PET is semi-crystalline: it melts at about 250 to 260 °C, but it starts to soften much lower, at its glass transition (about 67 to 81 °C). That's why ordinary PET bottles aren't used for hot foods. Density about 1.38 g/cm³, so it sinks in water. Recycling code #1, the most widely recycled plastic, though actual recycling rates vary a lot by country."
+    },
+    "searchKeywords": ["water bottle", "soda bottle", "pop bottle", "plastic bottle", "drink bottle", "pete", "polyester", "polyster", "fleece", "rpet", "mylar", "dacron", "terylene", "number 1 plastic", "recycling code 1", "polyethylene terephthalate", "peanut butter jar", "clamshell"],
+    "related": ["polyethylene", "nylon", "polycarbonate", "pvc", "glass"],
+    "quiz": [
+      {"q": "What is PET usually called when it's spun into clothing fibres?", "choices": ["Nylon", "Polyester", "Rayon", "Acrylic"], "answer": 1, "explain": "PET is the most common polyester; the bottle plastic and the fabric fibre are the same material."},
+      {"q": "What recycling number is printed on PET bottles?", "choices": ["#1", "#2", "#3", "#7"], "answer": 0, "explain": "PET carries resin identification code #1, and it is the most widely recycled plastic."},
+      {"q": "Is PET a kind of polyethylene?", "choices": ["Yes, it's high-density polyethylene", "Yes, it's low-density polyethylene", "No, it's a polyester, a different plastic", "No, it's a type of rubber"], "answer": 2, "explain": "Despite the similar name, PET is a polyester made from ethylene glycol and terephthalic acid."}
+    ],
+    "storyboard": [
+      {"scene": "A clear soda bottle spins slowly; a recycling triangle with '1' on its base pops up and glows.", "caption": "Meet PET, plastic #1."},
+      {"scene": "Two different building blocks, a small 'ethylene glycol' bead and a hexagon-ring 'terephthalic acid' bead, click together alternately into a long chain, puffing out tiny water droplets.", "caption": "Two building blocks link into long chains."},
+      {"scene": "A small test-tube-shaped preform heats up (turns orange) and inflates inside a bottle-shaped mold; arrows show stretching both up and around.", "caption": "A tiny preform is heated and blown up like a balloon."},
+      {"scene": "Zoom into the bottle wall: chains line up in a criss-cross basket-weave pattern; CO2 bubbles bounce off the wall.", "caption": "Stretching lines up the chains, making a thin wall strong enough to hold the fizz."},
+      {"scene": "Bottles drop into a shredder, become flakes, then threads, then a fleece jacket and a new bottle.", "caption": "Recycled PET becomes new bottles, fleece and carpet."}
+    ],
+    "sources": [
+      {"title": "Polyethylene terephthalate (PET or PETE) – Britannica", "url": "https://www.britannica.com/science/polyethylene-terephthalate"},
+      {"title": "Polyethylene terephthalate – Magnificent molecules, RSC Education", "url": "https://edu.rsc.org/magnificent-molecules/polyethylene-terephthalate/2500258.article"},
+      {"title": "About PET – PETRA (PET Resin Association)", "url": "https://petresin.org/about-pet"},
+      {"title": "PET Bottle-to-Bottle Recycling for the Beverage Industry: A Review – PMC", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9231234/"},
+      {"title": "Nathaniel Wyeth – Lemelson-MIT", "url": "https://lemelson.mit.edu/resources/nathaniel-wyeth"}
+    ]
+  },
+  {
+    "id": "polyethylene",
+    "name": "Polyethylene (HDPE / LDPE)",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["PE", "polythene", "HDPE", "LDPE", "LLDPE", "UHMWPE", "Alkathene", "Tyvek", "#2 (HDPE)", "#4 (LDPE)"],
+    "tagline": "The world's most common plastic, from milk jugs to shopping bags.",
+    "summary": "Polyethylene is the most widely used plastic in the world. It's light, waxy-feeling, cheap and waterproof. It's made only of carbon and hydrogen, from the same chain as candle wax but much, much longer. It mainly comes in two versions: stiff high-density polyethylene (HDPE, #2) for milk jugs and buckets, and soft, stretchy low-density polyethylene (LDPE, #4) for bags and cling film.",
+    "madeOf": "Very long chains of ethylene, a simple gas (C2H4) made by 'cracking' natural gas liquids or oil. Each chain is just a carbon backbone with hydrogen atoms attached. How much the chains branch decides whether you get soft LDPE or stiff HDPE.",
+    "parts": [],
+    "whyUsed": [
+      "Waterproof and chemically inert, so it's safe for milk jugs, food containers, chopping boards and bottles for harsh cleaning chemicals.",
+      "Cheap and very easy to mold, blow or stretch into film, which makes it the go-to for bags, wraps and packaging.",
+      "Light enough to float on water, and tough rather than brittle, which suits buckets, toys, crates and kayaks.",
+      "An excellent electrical insulator, so it was first used to coat radar cables in WWII and still insulates wires and cables.",
+      "Flexible versions (LDPE) seal with heat and stretch, so they're used for squeeze bottles, freezer bags and cling film."
+    ],
+    "usedIn": ["Milk jugs and juice bottles (HDPE)", "Shampoo and detergent bottles (HDPE)", "Shopping and garbage bags", "Cling film and bread bags (LDPE)", "Squeeze bottles for ketchup or honey (LDPE)", "Buckets, crates and toys", "Water and gas pipes", "Chopping boards", "Bubble wrap", "Wire and cable insulation"],
+    "analogy": "Picture polyethylene chains as long sticks. In LDPE every stick has lots of side twigs, so the sticks can't pack tightly, like a loose pile of brushwood, and the result is soft and floppy, good for bags. In HDPE the sticks are almost twig-free, so they stack neatly like a bundle of dry spaghetti, and the result is denser and stiffer, good for milk jugs.",
+    "funFact": "Usable polyethylene was discovered by accident in 1933 at ICI in England. During a high-pressure experiment, a little oxygen leaked into the equipment, and the chemists found a waxy white solid. It turned out to be a superb electrical insulator, and during World War II it was used to insulate the cables of Britain's radar sets.",
+    "howMade": "Ethylene gas is joined into long chains in giant reactors. LDPE is made at very high pressure and temperature, which creates lots of side branches. HDPE is made at much lower pressure using special catalysts (Ziegler-Natta or Phillips type), which keep the chains straight. The resulting pellets are blow-molded into bottles, blown into thin film for bags, or injection-molded into lids, crates and toys.",
+    "props": {
+      "density_g_cm3": 0.94,
+      "meltingPoint_C": 130,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 1,
+      "notes": "Density ranges from about 0.91 to 0.93 g/cm³ (LDPE) to 0.94 to 0.97 g/cm³ (HDPE), always below water's 1.0, so it floats. Melting point is about 130 °C for HDPE and about 110 °C for LDPE. HDPE (#2) is one of the easiest plastics to recycle. LDPE bags and film (#4) usually aren't taken at the curb, but many stores have drop-off bins for them. Strength: HDPE is about twice as strong as LDPE; special UHMWPE fibres are among the strongest fibres made."
+    },
+    "searchKeywords": ["polythene", "poly ethylene", "polyethelene", "polyethyline", "hdpe", "ldpe", "lldpe", "plastic bag", "shopping bag", "grocery bag", "garbage bag", "bin bag", "cling film", "plastic wrap", "milk jug", "milk bottle", "bucket", "bubble wrap", "tupperware", "number 2 plastic", "number 4 plastic", "tyvek", "cutting board"],
+    "related": ["pet", "pvc", "nylon", "rubber", "carbon-fiber"],
+    "quiz": [
+      {"q": "Which is stiffer: HDPE or LDPE?", "choices": ["LDPE, because it's branched", "HDPE, because its straight chains pack tightly", "They're identical", "Neither; both are liquids"], "answer": 1, "explain": "HDPE's mostly unbranched chains pack closely, making it denser and stiffer than branched LDPE."},
+      {"q": "What happens if you drop a polyethylene bottle cap in water?", "choices": ["It sinks fast", "It floats", "It dissolves", "It melts"], "answer": 1, "explain": "Polyethylene's density (about 0.91 to 0.97 g/cm³) is less than water's, so it floats."},
+      {"q": "What was polyethylene's first major use, during WWII?", "choices": ["Parachutes", "Insulating radar cables", "Car tires", "Soda bottles"], "answer": 1, "explain": "Its excellent electrical insulation made it vital for radar cables."}
+    ],
+    "storyboard": [
+      {"scene": "A tiny ethylene molecule (two black carbon balls, four white hydrogen balls) bounces around; many join hands into a long zig-zag chain.", "caption": "Thousands of tiny ethylene molecules join into one long chain."},
+      {"scene": "Split screen: left, chains with many side twigs in a loose tangle labeled 'LDPE'; right, straight chains stacked neatly labeled 'HDPE'.", "caption": "Branchy chains make soft LDPE; straight chains make stiff HDPE."},
+      {"scene": "Left side morphs into a plastic bag and cling film; right side morphs into a milk jug and bucket, each showing recycling triangle 4 and 2.", "caption": "LDPE (#4) for bags and film, HDPE (#2) for jugs and buckets."},
+      {"scene": "A bottle cap and a pebble drop into a glass of water; the cap floats, the pebble sinks.", "caption": "Lighter than water, so it floats."},
+      {"scene": "1930s lab: a pressure vessel with a small leak (wisps labeled 'O2'), then a waxy white lump appears; cut to a WWII radar dish with a glowing cable.", "caption": "Found by accident in 1933, then kept secret to insulate radar cables."}
+    ],
+    "sources": [
+      {"title": "Polyethylene (PE) – Britannica", "url": "https://www.britannica.com/science/polyethylene"},
+      {"title": "Polyethylene – MFA CAMEO materials database", "url": "https://cameo.mfa.org/wiki/Polyethylene"},
+      {"title": "How Do Recycling Facilities Sort Different Kinds of Plastic? – NIST", "url": "https://www.nist.gov/how-do-you-measure-it/how-do-recycling-facilities-sort-different-kinds-plastic"},
+      {"title": "Dermot Manning and colleagues at ICI – Plastic Fantastic – The Chemical Engineer", "url": "https://www.thechemicalengineer.com/features/cewctw-dermot-manning-and-colleagues-at-ici-plastic-fantastic"},
+      {"title": "Plastic by the Numbers – Plastic Action Centre", "url": "https://plasticactioncentre.ca/directory/plastic-by-the-numbers"}
+    ]
+  },
+  {
+    "id": "pvc",
+    "name": "PVC",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["polyvinyl chloride", "vinyl", "uPVC", "PVC-U", "rigid PVC", "flexible PVC", "Koroseal", "#3"],
+    "tagline": "Half salt, half oil: the plastic of pipes, windows and cables.",
+    "summary": "PVC is a hugely versatile plastic that can be either rock-hard or soft and bendy depending on what's mixed into it. Rigid PVC makes water pipes and window frames; add 'plasticizers' and it becomes the soft vinyl of garden hoses, cable coatings and flooring. When a label says 'vinyl' (vinyl siding, vinyl flooring, vinyl records), it almost always means PVC.",
+    "madeOf": "Long chains of vinyl chloride, a gas made from ethylene (from oil or natural gas) and chlorine (from ordinary salt, sodium chloride). About 57% of pure PVC's weight is chlorine, which means it uses less oil than most plastics. Real PVC products also contain additives: heat stabilizers, and in soft PVC, plasticizers that can make up to half the material.",
+    "parts": [],
+    "whyUsed": [
+      "Rigid, strong and resistant to water, rot and many chemicals, so it's used for drinking-water and sewer pipes that can last 50+ years.",
+      "Its high chlorine content makes it naturally flame-resistant and a good electrical insulator, so it coats electrical cables and makes conduit and plug parts.",
+      "Weather-resistant and low-maintenance, so it's used for window frames, gutters, siding and fencing.",
+      "Can be made soft and flexible with plasticizers, which gives garden hoses, flooring, shower curtains and medical blood and IV bags.",
+      "Cheap and easy to shape by extrusion and molding, so it's one of the most-used building plastics."
+    ],
+    "usedIn": ["Water, drain and sewer pipes", "Window and door frames (uPVC)", "Electrical cable insulation", "Vinyl flooring", "Garden hoses", "Medical blood bags and IV tubing", "Vinyl records", "Credit cards", "Shower curtains and inflatable pool toys", "Siding, gutters and fencing"],
+    "analogy": "PVC is like dough that can be baked two ways. On its own, its chains grip each other tightly and set hard like a cracker, which is what pipes and window frames are made of. Knead in plasticizer 'oil' and the chains can slide past one another, giving soft, bendy dough for hoses and cable coatings.",
+    "funFact": "Flexible vinyl was a happy accident. In 1926 chemist Waldo Semon at B.F. Goodrich was trying to make a glue to stick rubber to metal. Instead he found that heating PVC with certain liquids turned the stiff, hard-to-use plastic into a soft, rubbery material. That was the breakthrough that turned PVC into one of the world's top-selling plastics.",
+    "howMade": "Salt water is split by electricity to make chlorine, which is combined with ethylene to make vinyl chloride gas. The vinyl chloride is polymerized, usually as droplets suspended in water, into a fine white powder. Factories blend the powder with stabilizers, pigments and sometimes plasticizers, then extrude it into pipes and profiles or mold, calender or coat it into sheets, films and cable jackets.",
+    "props": {
+      "density_g_cm3": 1.4,
+      "meltingPoint_C": 80,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 2,
+      "notes": "PVC is mostly amorphous, so the 80 °C is the glass-transition (softening) temperature of rigid PVC; sources give about 70 to 90 °C. It starts to break down before it fully melts. Density is about 1.38 to 1.45 g/cm³ for rigid PVC and lower for flexible grades. Recycling code #3: clean, sorted building waste such as window frames and pipes is recycled, but household PVC is rarely accepted at the curb."
+    },
+    "searchKeywords": ["vinyl", "polyvinyl chloride", "poly vinyl chloride", "p.v.c", "upvc", "pvc pipe", "plumbing pipe", "drain pipe", "window frame", "vinyl siding", "vinyl flooring", "lino", "vinyl record", "lp record", "garden hose", "cable insulation", "credit card", "shower curtain", "number 3 plastic", "pcv"],
+    "related": ["polyethylene", "rubber", "copper", "pet", "concrete"],
+    "quiz": [
+      {"q": "Roughly how much of pure PVC's weight comes from chlorine (derived from salt)?", "choices": ["About 5%", "About 25%", "About 57%", "About 90%"], "answer": 2, "explain": "Chlorine makes up about 57% of PVC's weight; the rest comes from oil or gas via ethylene."},
+      {"q": "What turns rigid PVC into soft, bendy PVC?", "choices": ["Freezing it", "Adding plasticizers", "Adding iron", "Stretching it"], "answer": 1, "explain": "Plasticizers slip between the chains so they can slide, making PVC flexible."},
+      {"q": "When a product label says 'vinyl', what plastic does it usually mean?", "choices": ["PET", "Nylon", "PVC", "Polycarbonate"], "answer": 2, "explain": "Vinyl siding, flooring and records are made from PVC-based compounds."}
+    ],
+    "storyboard": [
+      {"scene": "A salt shaker and an oil drop (or gas flame) slide toward each other; a pie chart labeled '57% chlorine from salt / 43% from oil or gas' appears.", "caption": "PVC is made from salt plus oil or gas."},
+      {"scene": "Vinyl chloride molecules (carbon chain with a green 'Cl' ball) join into a long chain with green chlorine balls sticking out along it.", "caption": "Chains of vinyl chloride, studded with chlorine."},
+      {"scene": "Split screen: left, chains tightly stuck together form a white pipe; right, small round 'plasticizer' beads slip between the chains and the material bends into a garden hose.", "caption": "Alone it's rigid; add plasticizer and it bends."},
+      {"scene": "A cutaway house: PVC water pipes in the walls, window frames, floor, and cables glowing with electricity inside their PVC coating.", "caption": "Hidden all through your home: pipes, windows, floors and wires."},
+      {"scene": "A vinyl record spins on a turntable while a credit card slides past.", "caption": "Yes, vinyl records and credit cards too."}
+    ],
+    "sources": [
+      {"title": "PVC (polyvinyl chloride) – Britannica", "url": "https://www.britannica.com/science/polyvinyl-chloride"},
+      {"title": "Polyvinyl chloride (PVC) – Plastics Europe", "url": "https://plasticseurope.org/plastics-explained/a-large-family/polyvinyl-chloride-pvc"},
+      {"title": "About PVC – European Council of Vinyl Manufacturers (pvc.org)", "url": "https://pvc.org/about-pvc"},
+      {"title": "A Brief Review of Poly(Vinyl Chloride) (PVC) Recycling – PMC", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9332854/"},
+      {"title": "Waldo Semon – Lemelson-MIT", "url": "https://lemelson.mit.edu/resources/waldo-semon"}
+    ]
+  },
+  {
+    "id": "nylon",
+    "name": "Nylon",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["polyamide", "PA", "PA6", "PA66", "nylon 6", "nylon 6,6", "Perlon", "Cordura", "#7 (Other)"],
+    "tagline": "The first fully synthetic fibre: silky, strong and surprisingly tough.",
+    "summary": "Nylon is a family of strong, tough, slightly slippery plastics called polyamides, first made at DuPont in 1935. It can be spun into silky threads for stockings, ropes and parachutes, or molded into hard-wearing parts like gears, zip ties and cable clips. It was the world's first commercially successful fully synthetic fibre.",
+    "madeOf": "Long chains joined by 'amide' links, the same kind of bond that holds proteins like silk and wool together. The most common type, nylon 6,6, is made from two chemicals with six carbon atoms each (adipic acid and hexamethylenediamine). Nylon 6 is made from a single ring-shaped chemical called caprolactam. All of these are made mostly from oil- or gas-derived benzene.",
+    "parts": [],
+    "whyUsed": [
+      "Very strong for its weight and stretchy without snapping, so it's used for ropes, climbing lines, seat belts, parachutes and fishing line.",
+      "Hard-wearing and abrasion-resistant, so it's used for carpets, backpacks, luggage and toothbrush bristles.",
+      "Tough, slippery and self-lubricating as a molded plastic, so it's used for gears, bearings, zip ties and cable clips.",
+      "Withstands heat (melts around 260 °C for nylon 6,6) and oil, so glass-reinforced nylon is used for car engine-bay parts and power-tool housings.",
+      "Can be spun into very fine, smooth, silky threads, which is why it replaced silk in stockings, tights and swimwear."
+    ],
+    "usedIn": ["Stockings, tights and swimwear", "Ropes, climbing ropes and fishing line", "Toothbrush bristles", "Zip ties (cable ties)", "Backpacks, luggage and tents", "Carpets", "Gears and plastic bearings", "Guitar strings", "Car air-intake manifolds and engine covers", "Airbags and seat belts"],
+    "analogy": "Nylon chains are like a crowd of people holding hands. Each chain grips its neighbours through little 'hand-holds' (hydrogen bonds) all along its length, so when you pull a nylon thread the whole crowd shares the load. That's why a thin fishing line can hold a big fish.",
+    "funFact": "Nylon stockings caused real riots. After nylon production had gone almost entirely to parachutes and other WWII supplies, the stockings came back in shops in late 1945 and demand far outstripped supply. In Pittsburgh in 1946, about 40,000 people queued for over a mile to compete for 13,000 pairs.",
+    "howMade": "For nylon 6,6, adipic acid and hexamethylenediamine are first mixed into a 'nylon salt', then heated under pressure so they link into long chains and give off water. For nylon 6, ring-shaped caprolactam molecules are heated with a little water so they pop open and join up. The molten nylon is either pushed through tiny holes (spinnerets) and stretched into fibres, or made into pellets for injection-molding parts.",
+    "props": {
+      "density_g_cm3": 1.14,
+      "meltingPoint_C": 260,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 3,
+      "strength": 3,
+      "weight": 2,
+      "notes": "Melting point is about 260 °C for nylon 6,6 (sources give 255 to 268 °C) and about 220 °C for nylon 6. Density about 1.13 to 1.15 g/cm³. Nylon absorbs some moisture from the air, which makes it slightly softer and changes its size a little. Usually recycling code #7 'Other' and not collected at the curb, although some specialist programs recycle nylon carpet and fishing nets."
+    },
+    "searchKeywords": ["nylons", "polyamide", "nilon", "nylong", "pa66", "pa6", "stockings", "tights", "pantyhose", "rope", "fishing line", "toothbrush bristles", "zip tie", "cable tie", "parachute", "backpack", "tent", "carpet", "gear", "guitar string", "cordura", "velcro"],
+    "related": ["pet", "polyethylene", "polycarbonate", "rubber", "carbon-fiber"],
+    "quiz": [
+      {"q": "What natural material did nylon famously replace in stockings and parachutes?", "choices": ["Cotton", "Silk", "Wool", "Leather"], "answer": 1, "explain": "Nylon was a strong, cheap substitute for silk, which mostly came from Japan before WWII."},
+      {"q": "What does the '6,6' in 'nylon 6,6' refer to?", "choices": ["It was invented in 1966", "Both ingredients have six carbon atoms", "It melts at 66 °C", "It's the sixth version"], "answer": 1, "explain": "Adipic acid and hexamethylenediamine each contain six carbon atoms."},
+      {"q": "Which of these is a common molded nylon product?", "choices": ["Window glass", "Zip ties", "Milk jugs", "Pencil lead"], "answer": 1, "explain": "Cable/zip ties are typically molded from tough nylon 6,6."}
+    ],
+    "storyboard": [
+      {"scene": "1930s DuPont lab: a glass rod pulls a long glistening thread out of a beaker of molten goo; label '1935'.", "caption": "1935: chemists pull a brand-new fibre out of a beaker."},
+      {"scene": "Two six-carbon molecules (labeled '6' and '6') snap together alternately into a chain; tiny water drops pop off at each join.", "caption": "Two six-carbon ingredients link up, which is where 'nylon 6,6' comes from."},
+      {"scene": "Several parallel chains with little dotted 'hand-hold' lines between them; a hand tugs the bundle and all chains share the pull.", "caption": "Neighbouring chains hold hands, so pulling one pulls them all."},
+      {"scene": "Newsreel-style frame: a long queue of shoppers, a sign reading 'NYLONS', then a parachute opening in the sky.", "caption": "From stocking queues to wartime parachutes."},
+      {"scene": "Montage: toothbrush bristles, zip tie clicking shut, climbing rope, a gear turning.", "caption": "Today: bristles, zip ties, ropes and gears."}
+    ],
+    "sources": [
+      {"title": "Nylon – Britannica", "url": "https://www.britannica.com/science/nylon"},
+      {"title": "Wallace Carothers and the Development of Nylon – ACS National Historic Chemical Landmark", "url": "https://www.acs.org/education/whatischemistry/landmarks/carotherspolymers.html"},
+      {"title": "Nylon: A Revolution in Textiles – Science History Institute", "url": "https://www.sciencehistory.org/stories/magazine/nylon-a-revolution-in-textiles"},
+      {"title": "The Difference between Nylon 6 and Nylon 66 – UL Prospector", "url": "https://ulprospector.ul.com/8404/pe-difference-between-nylon-6-and-nylon-66"},
+      {"title": "Nylon 6,6 – MFA CAMEO materials database", "url": "https://cameo.mfa.org/wiki/Nylon_6%2C6"}
+    ]
+  },
+  {
+    "id": "rubber",
+    "name": "Rubber (natural & synthetic)",
+    "kind": "material",
+    "category": "Plastics & Polymers",
+    "aka": ["natural rubber", "NR", "latex", "India rubber", "caoutchouc", "polyisoprene", "synthetic rubber", "SBR", "styrene-butadiene rubber", "neoprene", "silicone rubber", "elastomer", "vulcanized rubber"],
+    "tagline": "The stretchy stuff that always snaps back.",
+    "summary": "Rubber is any material that can be stretched a long way and then spring back to its original shape; scientists call these materials 'elastomers'. Natural rubber comes from the milky sap (latex) of the rubber tree, while synthetic rubbers are made from oil and gas. Today the world uses roughly equal amounts of each, and about 70% of natural rubber goes into tires.",
+    "madeOf": "Natural rubber is long, coiled chains of isoprene, a small hydrocarbon molecule made by the Hevea brasiliensis tree, which is native to Brazil and now grown mostly in Southeast Asia. The latex that flows from cuts in the bark is about 30% rubber. Synthetic rubbers such as SBR (styrene-butadiene), polybutadiene and neoprene are built from oil- and gas-derived chemicals. Finished rubber products also contain sulfur 'cross-links' plus fillers like carbon black, which is what makes tires black.",
+    "parts": [],
+    "whyUsed": [
+      "Stretches several times its length and snaps back, so it's used for rubber bands, balloons, bungee cords and elastic.",
+      "Grips surfaces and absorbs shocks and vibration, so it's used for tires, shoe soles, engine mounts and doormats.",
+      "Waterproof and squeezes to fill gaps, so it's used for seals, O-rings, gaskets, hoses and wetsuits (neoprene).",
+      "Natural rubber builds up less heat under heavy loads, so aircraft tires are almost entirely natural rubber and truck tires use a lot of it.",
+      "Doesn't conduct electricity and makes a thin, stretchy, germ-proof barrier, so it's used for electrical gloves, cable sheaths, medical gloves and condoms."
+    ],
+    "usedIn": ["Car, bike and aircraft tires", "Rubber bands and balloons", "Shoe soles and rubber boots", "Erasers", "Medical and kitchen gloves", "Hoses and pipe seals", "O-rings and door/window seals", "Wetsuits and laptop sleeves (neoprene)", "Hot-water bottles", "Conveyor belts and engine mounts"],
+    "analogy": "Raw rubber is like a bowl of cooked spaghetti: pull it and the strands just slide apart. Vulcanizing adds sulfur 'staples' that pin the strands together here and there. Now when you stretch it, the strands uncoil but can't slide away, so they spring back, like a trampoline net instead of a pile of loose string.",
+    "funFact": "Rubber got its English name from erasers. In 1770 the English chemist Joseph Priestley noticed that a lump of the strange South American tree gum would 'rub out' pencil marks, and the name 'rubber' stuck.",
+    "howMade": "Natural rubber: workers cut a thin slanting groove in the bark of the rubber tree ('tapping'), latex drips into a cup, and it's thickened with acid, washed, dried and pressed into blocks. Synthetic rubber: oil-derived monomers like butadiene and styrene are linked into chains in large reactors. Either way, factories then mix the rubber with sulfur, carbon black and other ingredients, shape it and heat it ('vulcanization', discovered by Charles Goodyear in 1839) so the chains cross-link into a tough, springy material.",
+    "props": {
+      "density_g_cm3": 0.92,
+      "meltingPoint_C": null,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "sometimes",
+      "relativeCost": 2,
+      "strength": 1,
+      "weight": 1,
+      "notes": "Rubber has no real melting point. Raw natural rubber turns glassy-hard below its glass transition (about -70 °C), and vulcanized rubber chars and decomposes rather than melting. 0.92 g/cm³ is for pure natural rubber; tire compounds with carbon black and other fillers are denser (often about 1.1 to 1.2). Vulcanization can't be reversed, so rubber can't simply be melted down and remolded. Old tires are widely collected, though, and ground into 'crumb rubber' for playground surfaces, sports fields and asphalt, or burned for fuel. Strength 1 means soft rather than weak: rubber is very tough and tear-resistant, but it isn't rigid."
+    },
+    "searchKeywords": ["latex", "natural rubber", "synthetic rubber", "rubber tree", "tyre", "tire", "tyres", "tires", "rubber band", "elastic band", "eraser", "rubber eraser", "balloon", "gloves", "neoprene", "wetsuit", "silicone", "o-ring", "gasket", "seal", "hose", "sbr", "vulcanized", "vulcanised", "elastomer", "rubbur", "ruber"],
+    "related": ["polyethylene", "nylon", "pvc", "carbon-steel", "pencil"],
+    "quiz": [
+      {"q": "What does vulcanization (heating rubber with sulfur) do?", "choices": ["Melts it into a liquid", "Links the chains together so it springs back and stops being sticky", "Turns it into metal", "Makes it dissolve in water"], "answer": 1, "explain": "Sulfur cross-links tie the chains together, making rubber elastic, durable and less sticky in heat."},
+      {"q": "Where does natural rubber come from?", "choices": ["Crude oil", "The milky sap (latex) of a tree", "Seaweed", "Volcanic rock"], "answer": 1, "explain": "Natural rubber is harvested as latex from the bark of the Hevea brasiliensis tree."},
+      {"q": "How did rubber get its English name?", "choices": ["From the town of Rubbery", "Because it could rub out pencil marks", "From a Latin word for red", "After its inventor, Mr Rubber"], "answer": 1, "explain": "Joseph Priestley named it in 1770 after noticing it could rub out pencil marks."}
+    ],
+    "storyboard": [
+      {"scene": "A rubber tree with a diagonal groove cut into its bark; white latex trickles down into a small cup.", "caption": "Natural rubber starts as milky sap from the rubber tree."},
+      {"scene": "Zoom into the latex: long coiled chains of isoprene beads, tangled like a bowl of spaghetti.", "caption": "Inside: long, coiled chains of isoprene."},
+      {"scene": "Hands pull the tangle: the chains slide apart and the blob stays stretched out, labeled 'raw rubber: sticky, stays stretched'.", "caption": "Raw rubber just slides apart, and it's sticky."},
+      {"scene": "Yellow 'S' (sulfur) staples snap between the chains as a flame icon heats them; now when stretched, the chains uncoil and spring back.", "caption": "Heat plus sulfur (vulcanization) staples the chains so they bounce back."},
+      {"scene": "A factory pipe labeled 'oil' feeds into a reactor making synthetic rubber; it merges with natural rubber into a black tire, a rubber band and an eraser.", "caption": "Natural and synthetic rubber end up in tires, bands and erasers."}
+    ],
+    "sources": [
+      {"title": "Rubber – Britannica", "url": "https://www.britannica.com/science/rubber-chemical-compound"},
+      {"title": "Natural and synthetic rubber – Britannica Kids (Students)", "url": "https://kids.britannica.com/students/article/natural-and-synthetic-rubber/276807"},
+      {"title": "U.S. Synthetic Rubber Program – ACS National Historic Chemical Landmark", "url": "https://www.acs.org/education/whatischemistry/landmarks/syntheticrubber.html"},
+      {"title": "What are tyres made from (natural rubber) – British Tyre Manufacturers' Association", "url": "https://btmauk.com/about/what-are-tyres-made-from"},
+      {"title": "Diene Polymers: Natural and Synthetic Rubbers – OpenStax Organic Chemistry", "url": "https://openstax.org/books/organic-chemistry/pages/14-6-diene-polymers-natural-and-synthetic-rubbers"}
+    ]
+  }
+]

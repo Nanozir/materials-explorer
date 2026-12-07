@@ -1,0 +1,412 @@
+[
+  {
+    "id": "carbon-steel",
+    "name": "Carbon steel (regular steel)",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["steel", "mild steel", "plain carbon steel", "low-carbon steel", "high-carbon steel", "Fe + C", "A36", "1018", "1045"],
+    "tagline": "Iron plus a pinch of carbon: the backbone of the modern world.",
+    "summary": "Carbon steel is iron with a small amount of carbon mixed in, usually well under 2%. That tiny bit of carbon makes soft iron much harder and stronger. It is the most widely used metal on Earth, found in everything from skyscraper frames to paper clips.",
+    "madeOf": "Mostly iron (about 98-99%+) with roughly 0.05-2% carbon, plus up to about 1-1.65% manganese and traces of silicon, phosphorus and sulfur. Low-carbon or 'mild' steel has under about 0.3% carbon; medium-carbon about 0.3-0.6%; high-carbon about 0.6-1%. Above about 2% carbon it is called cast iron instead.",
+    "parts": [],
+    "whyUsed": [
+      "Strong and tough for the price, so it is used for building frames, bridges, rebar in concrete and car bodies.",
+      "Cheapest strong metal per kilogram, which is why it is used for huge things like ships, rails and storage tanks.",
+      "Easy to cut, bend, weld and stamp into shape, so factories turn it into car panels, appliance cases, nails and screws.",
+      "More carbon makes it harder, so high-carbon steel holds a sharp edge in knives, chisels and springs.",
+      "Magnetic, so it is easy to pull out of rubbish with big magnets and recycle, and it is used in motors and fridge doors that hold magnets."
+    ],
+    "usedIn": ["building frames and steel beams", "rebar inside concrete", "car bodies and frames", "bridges and railway tracks", "food cans ('tin cans' are mostly steel)", "nails, screws, bolts and paper clips", "kitchen knives and woodworking tools", "washing machines and fridge cases", "woks and some frying pans", "springs and wire"],
+    "analogy": "Think of iron as a stack of smooth marbles that slide past each other easily (soft). Carbon atoms are like a few grains of sand sprinkled in the gaps: they jam the marbles so they cannot slide, making the whole stack much harder to bend.",
+    "funFact": "The Eiffel Tower is not made of steel. It is built from 'puddled' (wrought) iron, a nearly carbon-free iron, because Gustave Eiffel trusted it more than the steel of the 1880s.",
+    "howMade": "About 70% of steel starts in a blast furnace, where iron ore is heated with coke (made from coal) and limestone to pull the oxygen out, giving molten iron with too much carbon. Oxygen is then blown through it in a basic oxygen furnace to burn off extra carbon, turning it into steel. Most of the rest is made by melting scrap steel in an electric arc furnace, then the liquid steel is cast and rolled into sheets, bars and beams.",
+    "props": {
+      "density_g_cm3": 7.85,
+      "meltingPoint_C": 1450,
+      "conductsElectricity": "yes",
+      "magnetic": "yes",
+      "recyclable": "easily",
+      "relativeCost": 1,
+      "strength": 4,
+      "weight": 4
+    },
+    "searchKeywords": ["steel", "mild steel", "regular steel", "iron", "rebar", "steel beam", "girder", "tin can", "food can", "nail", "screw", "paper clip", "car body", "rust", "rusty", "carbon steel knife", "wok", "steal", "stell"],
+    "related": ["stainless-steel", "aluminium", "titanium", "concrete", "carbon-fiber"],
+    "quiz": [
+      {
+        "q": "What is the main ingredient added to iron to make carbon steel?",
+        "choices": ["Carbon", "Chromium", "Copper", "Zinc"],
+        "answer": 0,
+        "explain": "A small amount of carbon (usually under 2%) jams iron's atoms in place and makes it much stronger."
+      },
+      {
+        "q": "Why is steel one of the easiest materials to sort out of rubbish for recycling?",
+        "choices": ["It floats on water", "It is magnetic", "It glows under UV light", "It is the heaviest item"],
+        "answer": 1,
+        "explain": "Steel sticks to magnets, so recycling plants can lift it out of mixed waste with big electromagnets."
+      },
+      {
+        "q": "What is the Eiffel Tower actually made of?",
+        "choices": ["Stainless steel", "Aluminium", "Wrought (puddled) iron", "Carbon steel"],
+        "answer": 2,
+        "explain": "Eiffel used puddled iron, a nearly pure iron, rather than the steel of his day."
+      }
+    ],
+    "storyboard": [
+      {"scene": "A grey lump labelled 'IRON' sits alone. Zoom into it: a neat grid of large grey circles (atoms). An arrow pushes the top row and the rows slide easily.", "caption": "Pure iron is fairly soft: its atoms slide past each other."},
+      {"scene": "A few small black dots labelled 'C' drop into the gaps of the grid. The arrow pushes again; the rows jam and a 'blocked' icon flashes.", "caption": "Add a pinch of carbon and the atoms get stuck. Now it's steel!"},
+      {"scene": "A blast furnace outline with orange glow: rocks labelled 'iron ore' and 'coke' fall in the top, a glowing stream pours out the bottom into a converter where an oxygen jet blows in.", "caption": "Iron ore + coal-based coke + heat, then oxygen to burn off extra carbon."},
+      {"scene": "Glowing slab passes through spinning rollers, turning into a thin sheet, an I-beam and a coil of wire.", "caption": "Liquid steel is cast and rolled into sheets, beams and wire."},
+      {"scene": "Quick icons pop up around the screen: skyscraper frame, car, bridge, food can, nail, knife.", "caption": "The world's go-to metal: strong, cheap and everywhere."},
+      {"scene": "A pile of scrap with a big magnet crane lifting the steel pieces out, then arrows looping back to the furnace.", "caption": "It's magnetic, so it's easy to collect and recycle again and again."}
+    ],
+    "sources": [
+      {"title": "Steel - Britannica", "url": "https://www.britannica.com/technology/steel"},
+      {"title": "What is steel? - World Steel Association", "url": "https://worldsteel.org/about-steel/what-is-steel"},
+      {"title": "Classification of Carbon and Low-Alloy Steels - Total Materia", "url": "https://www.totalmateria.com/en-us/articles/classification-carbon-and-low-alloy-steels"},
+      {"title": "What is the Eiffel Tower made of? - Official Eiffel Tower site", "url": "http://www.toureiffel.paris/en/news/130-years/what-eiffel-tower-made"},
+      {"title": "Steel Production - American Iron and Steel Institute", "url": "https://www.steel.org/steel-technology/steel-production"}
+    ]
+  },
+  {
+    "id": "stainless-steel",
+    "name": "Stainless steel",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["inox", "18/8", "18/10", "304 stainless", "316 stainless", "marine-grade stainless", "surgical steel", "rustless steel", "corrosion-resistant steel"],
+    "tagline": "Steel with a self-healing invisible shield against rust.",
+    "summary": "Stainless steel is steel that contains at least 10.5% chromium. The chromium reacts with oxygen in the air to form an invisible, ultra-thin skin that stops rust and repairs itself when scratched. That is why sinks, cutlery and hospital tools stay shiny for decades.",
+    "madeOf": "Iron with at least 10.5% chromium and low carbon (max 1.2%). The most common type, 304 ('18/8'), is about 18% chromium and 8% nickel. 316 ('marine grade') adds about 2% molybdenum for extra resistance to salt. Cheaper 'ferritic' types such as 430 have about 17% chromium and no nickel.",
+    "parts": [],
+    "whyUsed": [
+      "Resists rust and stains thanks to its self-repairing chromium oxide layer, so it is used for sinks, cutlery and outdoor railings.",
+      "Easy to clean and does not react with food or acids like lemon juice and vinegar, making it ideal for pans, kitchen counters and dairy equipment.",
+      "Strong and tough, even at very low temperatures, so it is used for tanks, pipes and medical tools.",
+      "Can be polished to a bright, lasting shine, so it is used for appliances, watches and building cladding.",
+      "Fully recyclable, and new stainless steel is made largely from old scrap."
+    ],
+    "usedIn": ["kitchen sinks", "knives, forks and spoons", "saucepans and pots", "fridge and dishwasher fronts", "reusable water bottles", "watch cases and bands", "surgical instruments", "handrails and outdoor railings", "boat fittings (316 grade)", "brewery and dairy tanks"],
+    "analogy": "Stainless steel is like a person who grows a new layer of invisible sunscreen the instant they get scratched. The chromium in it constantly re-forms a protective skin, so rust never gets a foothold.",
+    "funFact": "The protective film that keeps stainless steel from rusting is only about 1-5 nanometres thick, tens of thousands of times thinner than a human hair, yet it reforms by itself within moments of being scratched as long as there is oxygen around.",
+    "howMade": "Recycled stainless steel scrap is melted in an electric arc furnace together with chromium and nickel alloys (such as ferrochrome). The molten metal then goes into a converter where argon and oxygen are blown through it (the AOD process) to remove excess carbon without losing the chromium. It is then cast into slabs and rolled into sheets, bars and tubes.",
+    "props": {
+      "density_g_cm3": 8.0,
+      "meltingPoint_C": 1425,
+      "conductsElectricity": "yes",
+      "magnetic": "some",
+      "recyclable": "easily",
+      "relativeCost": 2,
+      "strength": 4,
+      "weight": 4
+    },
+    "searchKeywords": ["stainless", "stainless steal", "stainles steel", "inox", "18/8", "18/10", "304", "316", "marine grade", "surgical steel", "kitchen sink", "cutlery", "silverware", "flatware", "water bottle", "fridge door", "why doesn't stainless steel rust", "is stainless steel magnetic"],
+    "related": ["carbon-steel", "titanium", "aluminium", "copper"],
+    "quiz": [
+      {
+        "q": "What element must stainless steel contain at least 10.5% of?",
+        "choices": ["Nickel", "Chromium", "Carbon", "Aluminium"],
+        "answer": 1,
+        "explain": "Chromium forms the thin, self-healing oxide layer that blocks rust."
+      },
+      {
+        "q": "A fridge magnet will not stick to your stainless steel fridge door. Why?",
+        "choices": ["It is not real steel", "It is coated in plastic", "Common 'austenitic' grades like 304 are essentially non-magnetic", "Magnets only stick to aluminium"],
+        "answer": 2,
+        "explain": "Nickel-containing grades like 304 have an atomic arrangement that is barely magnetic, while ferritic grades like 430 do attract magnets."
+      },
+      {
+        "q": "Who is usually credited with creating the first 'rustless' steel in 1913?",
+        "choices": ["Henry Bessemer", "Harry Brearley", "Thomas Edison", "Marie Curie"],
+        "answer": 1,
+        "explain": "Harry Brearley of Sheffield cast a 12.8% chromium steel in August 1913, though other researchers had studied chromium steels earlier."
+      }
+    ],
+    "storyboard": [
+      {"scene": "Two shiny steel spoons side by side, one labelled 'regular steel', one 'stainless'. Water droplets fall; the regular spoon gets orange rust blotches, the stainless one stays shiny.", "caption": "Same metal family, very different reaction to water."},
+      {"scene": "Zoom into the stainless surface: grey iron atoms with green 'Cr' atoms mixed in. Oxygen (blue dots) floats down and forms a thin glowing green film on top.", "caption": "Chromium + oxygen = an invisible protective skin."},
+      {"scene": "A knife scrapes the surface, cutting the green film. Oxygen dots rush in and the film zips closed again with a sparkle.", "caption": "Scratch it, and the shield heals itself."},
+      {"scene": "A magnet hovers over two sinks labelled '304 (with nickel)' and '430 (no nickel)'. It sticks to 430 only.", "caption": "Some stainless steels are magnetic, some are not; it depends on the recipe."},
+      {"scene": "Icons pop in: sink, cutlery, saucepan, water bottle, surgical scalpel, boat railing.", "caption": "Clean, tough and rust-resistant: perfect for kitchens and hospitals."}
+    ],
+    "sources": [
+      {"title": "Stainless steel - Britannica", "url": "http://www.britannica.com/technology/stainless-steel"},
+      {"title": "When is stainless steel passive or active - British Stainless Steel Association", "url": "https://bssa.org.uk/bssa_articles/when-is-stainless-steel-passive-or-active-formation-of-the-passive-layer/"},
+      {"title": "Magnetic Properties of Stainless Steels - BSSA (PDF)", "url": "https://bssa.org.uk/wp-content/uploads/2021/07/SSAS2.81-Magnetic-Properties-of-stainless-steels.pdf"},
+      {"title": "Stainless steel research guide - Sheffield City Council", "url": "https://www.sheffield.gov.uk/libraries-archives/access-archives-local-studies-library/research-guides/stainless-steel"},
+      {"title": "Why don't magnets work on some stainless steels? - Scientific American", "url": "https://www.scientificamerican.com/article/why-dont-magnets-work-on"}
+    ]
+  },
+  {
+    "id": "aluminium",
+    "name": "Aluminium",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["aluminum", "Al", "aluminium alloy", "alloy (as in alloy wheels)", "6061", "3004", "tin foil (actually aluminium foil)"],
+    "tagline": "The lightweight, rust-proof metal in your cans, foil and planes.",
+    "summary": "Aluminium is a silvery, very light metal, about one third the weight of steel. It is the most common metal in Earth's crust, but it is always locked up in rocks, so it takes a lot of electricity to extract. A thin natural oxide skin protects it from corrosion, which is why it does not rust like iron.",
+    "madeOf": "A pure chemical element (symbol Al). Everyday aluminium is usually an alloy with small amounts (typically a few percent or less) of magnesium, manganese, silicon, copper or zinc to make it stronger. For example, drink can bodies use alloy 3004 (aluminium with manganese and magnesium).",
+    "parts": [],
+    "whyUsed": [
+      "Very light (density 2.7 g/cm3, about a third of steel), so it is used in aircraft, car parts, bikes and laptops to save weight.",
+      "Forms a protective oxide skin that stops rusting, so it is used for window frames, boats and outdoor furniture.",
+      "Can be rolled extremely thin and blocks light, moisture and smells, making it ideal for foil and food packaging.",
+      "Conducts electricity and heat well, so it is used in overhead power lines, heat sinks and cooking pans.",
+      "Recycling it uses only about 5% of the energy needed to make new aluminium, so drink cans are recycled again and again."
+    ],
+    "usedIn": ["drink cans", "kitchen foil (often called 'tin foil')", "aircraft bodies", "window and door frames", "laptop and phone cases", "car wheels ('alloy wheels') and engine parts", "bicycle frames", "overhead power lines", "baking trays and pans", "ladders"],
+    "analogy": "Aluminium is like an apple that browns instantly when you cut it, except the brown layer is a hard, clear shield. That instant 'skin' seals the metal so the rest of it stays protected underneath.",
+    "funFact": "When the Washington Monument was finished in 1884, it was topped with a small pyramid of aluminium because the metal then cost about the same as silver. Just two years later, the Hall-Heroult process made aluminium cheap enough to wrap sandwiches in.",
+    "howMade": "Aluminium starts as bauxite, a reddish rock dug from the ground. The Bayer process dissolves it in hot caustic soda to produce alumina (aluminium oxide), a white powder like sugar. In the Hall-Heroult process, alumina is dissolved in molten salt and a huge electric current splits off the oxygen, leaving liquid aluminium; this uses so much electricity that smelters are often built near hydroelectric dams.",
+    "props": {
+      "density_g_cm3": 2.7,
+      "meltingPoint_C": 660,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 2,
+      "strength": 3,
+      "weight": 2
+    },
+    "searchKeywords": ["aluminum", "aluminium", "alumium", "aluminim", "tin foil", "tinfoil", "kitchen foil", "soda can", "pop can", "beer can", "drink can", "coke can", "alloy wheels", "airplane metal", "window frame", "MacBook", "laptop case", "bauxite", "Al"],
+    "related": ["carbon-steel", "stainless-steel", "titanium", "copper", "reflector", "carbon-fiber"],
+    "quiz": [
+      {
+        "q": "What is household 'tin foil' actually made of today?",
+        "choices": ["Tin", "Aluminium", "Steel", "Plastic"],
+        "answer": 1,
+        "explain": "Real tin foil was replaced by aluminium foil from about 1910 onward; only the old name stuck."
+      },
+      {
+        "q": "Recycling an aluminium can saves roughly how much of the energy needed to make new aluminium?",
+        "choices": ["10%", "40%", "70%", "95%"],
+        "answer": 3,
+        "explain": "Remelting scrap needs only about 5% of the energy of extracting aluminium from bauxite."
+      },
+      {
+        "q": "Aluminium is the most abundant metal in Earth's crust. Why was it once so expensive?",
+        "choices": ["It is radioactive", "It never occurs as pure metal and is hard to separate from oxygen", "It only exists on the Moon", "It melts at room temperature"],
+        "answer": 1,
+        "explain": "Aluminium clings tightly to oxygen in rocks, and a cheap electrical method to free it was only invented in 1886."
+      }
+    ],
+    "storyboard": [
+      {"scene": "A reddish rock labelled 'bauxite' sits on a scale opposite a shiny drink can. Text bubble: '4 tonnes of bauxite -> 1 tonne of aluminium'.", "caption": "It starts as a red rock called bauxite."},
+      {"scene": "The rock is crushed and dissolved in a tank; white powder labelled 'alumina' piles up like sugar.", "caption": "Chemistry turns it into white alumina powder."},
+      {"scene": "A big vat with a lightning bolt icon: electricity flows, little 'O' bubbles escape upward, silver liquid pools at the bottom.", "caption": "A huge electric current pulls the oxygen off. Out comes aluminium."},
+      {"scene": "A side-by-side cube comparison: a steel cube and an aluminium cube of the same size on a balance; the steel side drops, showing aluminium is about 1/3 the weight.", "caption": "Same size, about a third of the weight of steel."},
+      {"scene": "Zoom onto the aluminium surface: a thin clear layer appears labelled 'oxide shield'. Raindrops bounce off.", "caption": "A natural see-through skin keeps it from rusting."},
+      {"scene": "A can goes into a recycling bin, loops around an arrow, and reappears as a new can on a shop shelf with a '~60 days' label.", "caption": "Recycle it and it can be back as a new can in about two months."}
+    ],
+    "sources": [
+      {"title": "Aluminium recycling saves 95% of the energy - International Aluminium Institute", "url": "https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production"},
+      {"title": "The Point of the Matter (Washington Monument aluminium cap) - U.S. National Park Service", "url": "https://www.nps.gov/articles/000/wamocap.htm"},
+      {"title": "Hall Process Production and Commercialization of Aluminum - American Chemical Society", "url": "https://www.acs.org/education/whatischemistry/landmarks/aluminumprocess.html"},
+      {"title": "Aluminium - Geoscience Australia", "url": "https://www.ga.gov.au/education/minerals-energy/australian-mineral-facts/aluminium"},
+      {"title": "History of alufoil - European Aluminium Foil Association", "url": "http://www.alufoil.org/history"}
+    ]
+  },
+  {
+    "id": "copper",
+    "name": "Copper",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["Cu", "cuprum", "red metal", "copper wire", "OFC (oxygen-free copper)"],
+    "tagline": "The reddish metal that carries electricity into almost everything.",
+    "summary": "Copper is a soft, reddish-orange metal that conducts electricity and heat better than any other common metal; only silver does slightly better. It bends easily into wires and pipes and resists corrosion. Over time in air it can turn brown and then green, as you can see on the Statue of Liberty.",
+    "madeOf": "A pure chemical element (symbol Cu, from the Latin 'cuprum', 'metal of Cyprus'). Electrical copper is about 99.9% pure. Copper is also the main ingredient of brass (copper + zinc) and bronze (copper + tin).",
+    "parts": [],
+    "whyUsed": [
+      "Best electrical conductor among affordable metals, so it is used for wiring in homes, motors, chargers and circuit boards.",
+      "Excellent heat conductor, so it is used in pan bottoms, heat exchangers, air conditioners and computer cooling.",
+      "Very ductile (can be drawn into thin wire without breaking), which makes fine wires and flexible cables possible.",
+      "Resists corrosion and is easy to join by soldering, so it is used for water pipes and roofing.",
+      "Kills many germs on contact; certain copper alloys are registered with the U.S. EPA as antimicrobial touch surfaces for door handles and hospital rails."
+    ],
+    "usedIn": ["electrical wiring in walls", "phone chargers and cables", "electric motors and transformers", "printed circuit boards", "water and heating pipes", "copper-bottomed pans", "air conditioner and fridge coils", "roofs and gutters (which turn green)", "electric car motors and batteries", "coins (as part of alloys)"],
+    "analogy": "Copper wire is like a wide, smooth motorway for electrons: they flow through with very little traffic jam. Other metals are more like bumpy country roads where electrons lose energy as heat.",
+    "funFact": "The Statue of Liberty was originally a shiny copper-brown. Its famous green colour is a patina that formed naturally over decades as the copper reacted with the air, and that green layer actually protects the thin copper skin (about as thick as two pennies) underneath.",
+    "howMade": "Copper ore is mined, crushed and mixed with water and chemicals so that copper minerals float off in a froth (flotation), giving a concentrate of about 20-30% copper. This is smelted in furnaces to drive off iron and sulfur, then cast into slabs. Finally, electrorefining dissolves these slabs in an acid bath and electricity plates out copper that is 99.99% pure.",
+    "props": {
+      "density_g_cm3": 8.96,
+      "meltingPoint_C": 1085,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 3,
+      "strength": 2,
+      "weight": 5
+    },
+    "searchKeywords": ["copper", "coper", "copper wire", "electrical wire", "cable", "copper pipe", "plumbing", "penny", "pennies", "Statue of Liberty", "green patina", "verdigris", "copper pan", "Cu", "electric motor", "circuit board"],
+    "related": ["brass", "aluminium", "pcb", "microchip", "resistor", "lithium-ion-battery", "pvc"],
+    "quiz": [
+      {
+        "q": "Which metal is the only one that conducts electricity slightly better than copper?",
+        "choices": ["Gold", "Aluminium", "Silver", "Iron"],
+        "answer": 2,
+        "explain": "Silver is the best conductor, but copper is nearly as good and far cheaper."
+      },
+      {
+        "q": "Why is the Statue of Liberty green?",
+        "choices": ["It was painted green", "Its copper skin reacted with the air to form a green patina", "It is made of green glass", "Algae grows on it"],
+        "answer": 1,
+        "explain": "Copper slowly oxidises and forms a green coating that protects the metal underneath."
+      },
+      {
+        "q": "What are modern U.S. pennies (since 1982) mostly made of?",
+        "choices": ["Solid copper", "Zinc with a thin copper coating", "Bronze", "Steel"],
+        "answer": 1,
+        "explain": "Since 1982 the cent has been 97.5% zinc and only 2.5% copper plating."
+      }
+    ],
+    "storyboard": [
+      {"scene": "A shiny reddish-orange copper wire coils across the screen. Tiny yellow dots (electrons) zoom along it smoothly.", "caption": "Copper: a superhighway for electricity."},
+      {"scene": "Split screen: copper wire with electrons flowing fast vs a grey 'other metal' wire with electrons bumping and red heat squiggles.", "caption": "Less resistance means less energy wasted as heat."},
+      {"scene": "A cutaway house wall reveals copper wires running to sockets and lamps, plus copper pipes to a tap.", "caption": "It's hidden in your walls: wiring and water pipes."},
+      {"scene": "Timeline animation of the Statue of Liberty: shiny brown, then darker brown, then green. A zoom shows the thin green layer on top of copper.", "caption": "Over the years, copper grows a protective green coat."},
+      {"scene": "A rock labelled 'ore' is crushed, bubbles float green-grey froth off the top, then a glowing furnace, then pure copper plates forming on an electrode in a tank.", "caption": "Mined, floated, smelted and electrically refined to 99.99% pure."}
+    ],
+    "sources": [
+      {"title": "Copper - Britannica", "url": "https://www.britannica.com/science/copper"},
+      {"title": "Copper - Los Alamos National Laboratory Periodic Table", "url": "https://www.lanl.gov/science-engineering/periodic-table/element/copper"},
+      {"title": "Copper Is... - Copper Development Association", "url": "https://copper.org/resources/copper-101/copper-is"},
+      {"title": "EPA Registers Copper Surfaces for Residual Use Against Coronavirus - US EPA", "url": "https://www.epa.gov/newsreleases/epa-registers-copper-surfaces-residual-use-against-coronavirus"},
+      {"title": "Coin Specifications - U.S. Mint", "url": "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/coin-specifications"}
+    ]
+  },
+  {
+    "id": "brass",
+    "name": "Brass",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["copper-zinc alloy", "Cu-Zn", "yellow brass", "cartridge brass", "red brass", "naval brass", "Muntz metal", "C26000", "C36000 (free-cutting brass)"],
+    "tagline": "Golden copper-zinc mix for keys, trumpets and taps.",
+    "summary": "Brass is an alloy (a metal mixture) made mostly of copper with some zinc. It looks like gold, is easy to cut and shape, slides smoothly against other metals and resists corrosion. Changing the amount of zinc changes its colour and hardness.",
+    "madeOf": "Copper (roughly 55-95%) plus zinc (roughly 5-45%). A very common recipe is about 67-70% copper and 30-33% zinc. Small amounts of lead may be added to make it easier to machine, tin for seawater resistance ('naval brass'), or aluminium for strength.",
+    "parts": [],
+    "whyUsed": [
+      "Very easy to machine and cast into precise shapes, so it is used for keys, lock parts, screws and plumbing fittings.",
+      "Low friction and good wear resistance, so it is used in locks, hinges, zips, gears and valves.",
+      "Resists corrosion in water and air, which makes it good for taps, hose couplings and pipe fittings.",
+      "Bendable into long tubes that ring nicely, so it is the standard material for trumpets, trombones and tubas.",
+      "Does not spark easily when struck and is not magnetic, so it is used for tools and fittings near flammable gases."
+    ],
+    "usedIn": ["house keys", "door handles and knobs", "padlocks and lock cylinders", "taps and plumbing fittings", "trumpets, trombones and saxophones", "bullet and shotgun cartridge cases", "zip teeth", "garden hose connectors", "decorative hardware and lamps", "electrical plug pins"],
+    "analogy": "Brass is like mixing orange juice (copper) with lemonade (zinc): change the ratio and you change the colour and 'feel'. More copper gives a reddish, softer brass; more zinc gives a paler, harder, more golden-yellow one.",
+    "funFact": "The saxophone is usually made of brass, yet it is classed as a woodwind instrument. Instruments are grouped by how they make sound, not what they are made of: the sax uses a vibrating reed, while 'brass' instruments use the player's buzzing lips.",
+    "howMade": "Copper and zinc (often largely from recycled brass scrap) are melted together in a furnace and cast into bars, slabs or billets. These are then rolled into sheet, extruded into rods and tubes, or drawn into wire, and machined into finished parts. Brass is not magnetic, so scrap brass is easy to separate from steel with a magnet for recycling.",
+    "props": {
+      "density_g_cm3": 8.5,
+      "meltingPoint_C": 920,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 3,
+      "strength": 3,
+      "weight": 5
+    },
+    "searchKeywords": ["brass", "bras", "brass key", "key", "door knob", "doorknob", "tap", "faucet", "plumbing fitting", "trumpet", "trombone", "saxophone", "bullet casing", "shell casing", "zipper", "zip", "padlock", "brass vs bronze", "gold-colored metal"],
+    "related": ["copper", "stainless-steel", "carbon-steel"],
+    "quiz": [
+      {
+        "q": "Brass is mainly a mix of which two metals?",
+        "choices": ["Copper and tin", "Copper and zinc", "Iron and carbon", "Aluminium and magnesium"],
+        "answer": 1,
+        "explain": "Brass is copper + zinc; copper + tin is bronze."
+      },
+      {
+        "q": "Why is brass popular for keys and locks?",
+        "choices": ["It is magnetic", "It is the lightest metal", "It is easy to machine precisely and has low friction", "It glows in the dark"],
+        "answer": 2,
+        "explain": "Brass cuts cleanly into precise shapes and its parts slide smoothly against each other."
+      },
+      {
+        "q": "The saxophone is made of brass. Which instrument family is it in?",
+        "choices": ["Brass", "Woodwind", "Percussion", "Strings"],
+        "answer": 1,
+        "explain": "It uses a reed to make sound, so it is a woodwind despite its metal body."
+      }
+    ],
+    "storyboard": [
+      {"scene": "Two blobs drop into a glowing pot: a reddish one labelled 'copper' and a bluish-grey one labelled 'zinc'. They swirl together into a golden liquid.", "caption": "Copper + zinc = brass."},
+      {"scene": "A slider labelled 'zinc %' moves from 5% to 40%; a bar of brass changes colour from reddish to bright gold to pale yellow.", "caption": "More zinc changes the colour and hardness."},
+      {"scene": "A brass rod spins in a lathe; neat curls of metal peel away to reveal a key shape.", "caption": "It machines beautifully, perfect for keys and lock parts."},
+      {"scene": "A key slides into a lock; gears and pins move smoothly with a 'low friction' label.", "caption": "Brass parts slide smoothly and resist wear."},
+      {"scene": "A trumpet and a saxophone appear. Sound waves come out of both; labels pop up: 'brass instrument (lips buzz)' and 'woodwind (reed)'.", "caption": "Both are brass, but the sax is a woodwind!"}
+    ],
+    "sources": [
+      {"title": "Brass - Britannica", "url": "https://www.britannica.com/technology/brass-alloy"},
+      {"title": "Brasses - Copper Development Association", "url": "https://copper.org/resource-library/brasses/"},
+      {"title": "Publication 117: The Brasses - Copper Development Association (PDF via National Bronze)", "url": "https://www.nationalbronze.com/pub-117---the-brasses_whole_web-pdf.pdf"},
+      {"title": "What Is Brass Made Of? Difference Between Brass and Bronze - Science Notes", "url": "https://sciencenotes.org/what-is-brass-made-of-difference-between-brass-and-bronze"},
+      {"title": "Why is a saxophone considered a woodwind? - Britannica", "url": "http://www.britannica.com/art/Why-is-a-saxophone-considered-a-woodwind-even-though-it-is-usually-made-of-metal"}
+    ]
+  },
+  {
+    "id": "titanium",
+    "name": "Titanium",
+    "kind": "material",
+    "category": "Metals",
+    "aka": ["Ti", "Grade 2 titanium", "Grade 5 titanium", "Ti-6Al-4V", "Ti64", "commercially pure titanium (CP-Ti)"],
+    "tagline": "Strong, light and body-friendly: the metal of jets and implants.",
+    "summary": "Titanium is a silvery-grey metal that is roughly as strong as many steels but only a little over half the weight. It barely corrodes, even in seawater, and the human body tolerates it so well that bone can grow right onto it. It is expensive mainly because it is hard to extract from its ore.",
+    "madeOf": "A chemical element (symbol Ti). Used either as 'commercially pure' titanium (about 99% Ti) or as alloys; the most common alloy, Ti-6Al-4V ('Grade 5'), is about 90% titanium, 6% aluminium and 4% vanadium.",
+    "parts": [],
+    "whyUsed": [
+      "Very high strength for its weight, so it is used in jet engines, aircraft frames, racing bikes and high-end sports gear.",
+      "Forms a tough protective oxide layer that resists corrosion, even from seawater and body fluids, so it is used in ships, chemical plants and watches.",
+      "Biocompatible: bone can grow directly onto it (osseointegration), making it the go-to metal for dental implants and hip and knee replacements.",
+      "Not magnetic and nickel-free, so it is safe near MRI scanners and good for people with nickel allergies (glasses frames, jewellery).",
+      "Handles high temperatures well, which is why it is used in aircraft engines and exhaust parts."
+    ],
+    "usedIn": ["dental implants", "hip and knee replacements", "aircraft and jet engine parts", "glasses frames", "watch cases", "premium bicycle frames", "golf club heads", "high-end phone and laptop frames", "camping cookware", "pacemaker cases"],
+    "analogy": "Titanium is like a featherweight boxer who punches like a heavyweight: it brings steel-like strength while weighing a lot less, and it shrugs off rust like it is wearing a raincoat.",
+    "funFact": "Most titanium mined never becomes metal at all: about 95% is turned into titanium dioxide, a brilliant white powder used to make paint, paper and plastics white.",
+    "howMade": "Titanium ores (ilmenite and rutile) are mixed with carbon and chlorine gas at high temperature to make liquid titanium tetrachloride. In the Kroll process this is reacted with molten magnesium inside a sealed, argon-filled vessel, leaving a porous 'titanium sponge'. The sponge is then melted (often with alloying metals) in a vacuum furnace and formed into bars and sheets; the slow, batch nature of this process is why titanium is costly.",
+    "props": {
+      "density_g_cm3": 4.5,
+      "meltingPoint_C": 1668,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 4,
+      "strength": 5,
+      "weight": 3
+    },
+    "searchKeywords": ["titanium", "titanum", "titainium", "titanium implant", "dental implant", "hip replacement", "knee replacement", "titanium glasses", "titanium watch", "titanium bike", "titanium ring", "jet engine", "aerospace metal", "titanium dioxide", "white paint pigment", "Ti", "grade 5"],
+    "related": ["aluminium", "stainless-steel", "carbon-steel", "carbon-fiber", "ceramic"],
+    "quiz": [
+      {
+        "q": "Why is titanium used for dental implants and hip replacements?",
+        "choices": ["It is the cheapest metal", "It is magnetic", "The body tolerates it and bone can bond directly to it", "It dissolves slowly to release vitamins"],
+        "answer": 2,
+        "explain": "Titanium is highly biocompatible and supports osseointegration, where bone grows onto the implant."
+      },
+      {
+        "q": "Most of the titanium mined each year ends up as...",
+        "choices": ["Aircraft parts", "Titanium dioxide white pigment", "Jewellery", "Coins"],
+        "answer": 1,
+        "explain": "About 95% of titanium minerals go into titanium dioxide, the white pigment in paint, paper and plastics."
+      },
+      {
+        "q": "Titanium is the 9th most abundant element in Earth's crust. Why is it still expensive?",
+        "choices": ["It is radioactive", "It is very hard to separate from oxygen, needing the slow Kroll process", "It only comes from meteorites", "It evaporates when mined"],
+        "answer": 1,
+        "explain": "Titanium bonds tightly with oxygen, so it must go through a slow, energy-hungry batch process to become metal."
+      }
+    ],
+    "storyboard": [
+      {"scene": "A balance scale: on one side a steel bar, on the other a titanium bar of equal strength (both with a muscle icon). The titanium side floats higher.", "caption": "Strong like steel, but a lot lighter."},
+      {"scene": "Seawater waves splash a titanium plate and a steel plate. The steel gets rust spots; a clear shield glows on the titanium and it stays clean.", "caption": "A tough oxide skin shrugs off corrosion, even in salt water."},
+      {"scene": "Cross-section of a jawbone with a titanium screw implant. Animated bone cells (small circles) grow up and lock onto the screw threads.", "caption": "Bone can grow right onto it: perfect for implants."},
+      {"scene": "Factory flow: black sand labelled 'ilmenite/rutile' + chlorine gas becomes a liquid, then reacts with magnesium in a sealed tank to form a sponge-like lump labelled 'titanium sponge'.", "caption": "The Kroll process: slow and costly, which is why titanium is pricey."},
+      {"scene": "Icons appear in a ring: jet engine, glasses frame, watch, racing bike, hip joint, and a paint bucket with white paint labelled 'TiO2'.", "caption": "From jets to implants and, as white pigment, even your paint."}
+    ],
+    "sources": [
+      {"title": "Titanium - Britannica", "url": "https://www.britannica.com/science/titanium"},
+      {"title": "Titanium Statistics and Information - U.S. Geological Survey", "url": "https://www.usgs.gov/centers/national-minerals-information-center/titanium-statistics-and-information"},
+      {"title": "Titanium 2022 Minerals Yearbook - USGS (PDF)", "url": "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-titanium.pdf"},
+      {"title": "Medical Technology - International Titanium Association", "url": "https://titanium.org/page/MedicalTechnology"},
+      {"title": "Titanium Alloys for Dental Implants: A Review - MDPI", "url": "https://www.mdpi.com/2673-1592/2/2/11"}
+    ]
+  }
+]

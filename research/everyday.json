@@ -1,0 +1,401 @@
+[
+  {
+    "id": "reflector",
+    "name": "Bike & car reflectors",
+    "kind": "object",
+    "category": "Everyday & Construction",
+    "aka": ["reflex reflector", "retroreflector", "corner-cube reflector", "cube-corner reflector", "prismatic reflector", "cat's eye", "reflective tape", "hi-vis strip"],
+    "tagline": "Thousands of tiny plastic corners that fling headlight beams straight back.",
+    "summary": "A bike or car reflector has no bulb and no battery. Its back face is molded into hundreds of tiny 'corner-cube' prisms, and each one sends light back toward where it came from, so a driver sees your reflector glow in their own headlights. Reflective tape, road signs and road paint do the same job using microscopic prisms or tiny glass beads.",
+    "madeOf": "Mostly clear or tinted acrylic plastic (PMMA), molded so the smooth front is a window and the back is a honeycomb of tiny prisms. A plastic back cover seals air in behind the prisms, and a plastic bracket and screw hold it on. Some reflectors use polycarbonate with a UV-protective coating instead. Reflective tape and road paint use glass beads or micro-prisms in a plastic film or paint.",
+    "parts": [
+      {"part": "Front lens face", "material": "Acrylic (PMMA), usually; sometimes UV-coated polycarbonate", "why": "Acrylic lets through about 92% of light and resists sunlight: it stays clear for years instead of going hazy or yellow. US vehicle-lighting rules allow reflex reflectors very little UV haze, so acrylic is the usual pick and polycarbonate must be coated."},
+      {"part": "Corner-cube prism array (the molded back face)", "material": "The same acrylic, molded from a precise nickel master mold", "why": "Each tiny prism has three faces at right angles, like the inside corner of a box. Light bounces off all three and is sent back toward its source, using total internal reflection, so no mirror coating is needed."},
+      {"part": "Sealed back cover", "material": "Plastic (often ABS or acrylic), welded or glued on", "why": "The prisms only reflect if there is air behind them. The cover keeps out water and dirt that would let light leak through instead of bouncing back."},
+      {"part": "Colour", "material": "Red, amber or clear dye mixed into the plastic", "why": "Colour tells drivers what they are looking at: red for the rear, white for the front, amber for the sides and pedals. Clear (white) reflectors are the brightest. Red ones send back only about a quarter as much light."},
+      {"part": "Mounting bracket and screw", "material": "Tough plastic and a steel screw", "why": "Cheap, light and strong enough to clamp onto a seat post, handlebar or bumper, and to aim the reflector correctly."},
+      {"part": "Glass beads (in reflective tape and road paint)", "material": "Tiny glass spheres, often made from recycled window glass, with a mirror backing or set in paint", "why": "Each bead works like a mini cat's eye. It bends light to a point at its back and sends it back out the way it came. Beads look the same from almost any angle."}
+    ],
+    "whyUsed": [
+      "Retroreflection sends light back toward the headlights, and so toward the driver's eyes, not off in some random direction. That makes a small reflector look very bright at night.",
+      "It needs no power, bulb or battery, so it works forever, costs very little, and is required on new bikes and vehicles.",
+      "Clear acrylic is easy to mold into precise micro-prisms and stays clear in sunlight for years.",
+      "Many tiny prisms instead of one big one keep the reflector thin, light and bright across its whole face.",
+      "Glass beads are cheap enough to sprinkle by the tonne onto road paint, so every lane line can glow in headlights."
+    ],
+    "usedIn": [
+      "bicycle rear, front, pedal and wheel reflectors",
+      "car and truck rear reflectors built into tail lights",
+      "road signs (prismatic or beaded reflective sheeting)",
+      "white and yellow lane lines on roads (glass beads in the paint)",
+      "cat's-eye road studs",
+      "high-visibility vests and jackets",
+      "strips on running shoes, backpacks and pet collars",
+      "warning triangles for broken-down cars",
+      "reflector arrays left on the Moon by Apollo astronauts"
+    ],
+    "analogy": "Picture rolling a ball into the inside corner of a box where the floor meets two walls. Whichever way it goes in, after bouncing off all three surfaces it rolls straight back toward you. A corner-cube reflector does the same thing to light, thousands of times over.",
+    "funFact": "Apollo 11 and Apollo 14 astronauts left panels of 100 corner-cube reflectors on the Moon, and Apollo 15 left 300. Scientists still fire lasers at them from Earth and time the echo to measure the Earth-Moon distance very precisely.",
+    "howMade": "Toolmakers build an extremely precise master mold covered in tiny cube-corner shapes, often electroformed in nickel. Molten acrylic is injection-molded against it, then a back cover is welded on to seal air behind the prisms. Reflective tape is made by setting glass beads or micro-prisms into plastic film with an adhesive back. Road crews drop glass beads onto lane paint while it is still wet.",
+    "props": {
+      "density_g_cm3": 1.18,
+      "meltingPoint_C": 160,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "sometimes",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 1,
+      "notes": "Values are for acrylic (PMMA), the usual lens plastic. Acrylic has no crystals, so it doesn't melt sharply. It softens from about 105 °C, and 160 °C is a commonly quoted reference melting value. Acrylic can be recycled, but small mixed-plastic reflectors are rarely collected."
+    },
+    "searchKeywords": ["reflector", "reflecter", "reflexes", "reflex reflector", "retroreflector", "retro reflector", "retro-reflective", "cats eye", "cat's eye", "catseye", "bike reflector", "bicycle reflector", "car reflector", "reflective tape", "hi vis", "high visibility", "corner cube", "prism", "road paint", "road sign", "glass beads", "acrylic", "PMMA"],
+    "related": ["acrylic", "polycarbonate", "glass", "led", "carbon-fiber"],
+    "quiz": [
+      {"q": "Why does a bike reflector look so bright to a driver at night?", "choices": ["It stores sunlight and glows", "Its tiny corner-shaped prisms send headlight beams back toward the car", "It has a hidden battery-powered light", "It scatters light in every direction"], "answer": 1, "explain": "Corner-cube prisms send light back toward its source, so the headlight beam comes back toward the driver."},
+      {"q": "What plastic is most often used for reflector lenses because it stays clear in sunlight?", "choices": ["Polyethylene", "PVC", "Acrylic (PMMA)", "Nylon"], "answer": 2, "explain": "Acrylic is very clear and resists UV yellowing and haze. Polycarbonate is tougher but needs a UV-protective coating to be used for reflectors."},
+      {"q": "What makes road lane lines shine in your headlights?", "choices": ["Tiny glass beads in the paint", "Metal flakes", "Glow-in-the-dark powder", "Wet paint"], "answer": 0, "explain": "Glass beads sprinkled into the paint act like millions of tiny cat's eyes."}
+    ],
+    "storyboard": [
+      {"scene": "Night road. A car on the left with yellow headlight cones; a cyclist on the right with a small red reflector. A dashed light ray travels from the headlight to the reflector and a bright ray returns straight to the driver's eye.", "caption": "No battery, no bulb, but it glows in your headlights."},
+      {"scene": "Contrast panel: a flat mirror tilted at an angle. The incoming ray bounces off sideways and misses the car (red X).", "caption": "A normal mirror bounces light away at an angle."},
+      {"scene": "Zoom into the back of the reflector: a honeycomb of tiny pyramids. One cube corner is highlighted in 3D with three faces at right angles.", "caption": "The back is covered in tiny corner-cube prisms."},
+      {"scene": "Inside one prism, a ray enters, bounces off face 1, face 2 and face 3 (each bounce lights up), then exits parallel to where it came in, heading back to the car.", "caption": "Three bounces send the light straight back."},
+      {"scene": "Split screen: a glass bead in road paint bends a ray, reflects it off its back and sends it back; next to it a road line lights up as a car passes.", "caption": "Road paint uses tiny glass beads to do the same trick."},
+      {"scene": "Wide shot: Earth fires a green laser at the Moon, where a small panel of corner cubes sends a pulse back.", "caption": "Astronauts even left corner-cube reflectors on the Moon."}
+    ],
+    "sources": [
+      {"title": "Bicycling at night: What reflectors do (John S. Allen, bikexprt.com)", "url": "https://www.bikexprt.com/bicycle/reflectors/reflwrk.htm"},
+      {"title": "Learn Sheeting: Chapter 2, Technologies (Avery Dennison Reflective Solutions)", "url": "https://reflectives.averydennison.com/en/home/learn/learn-sheeting/2-technologies.html"},
+      {"title": "Plastic Material in Automotive Lenses (Cal Coast ITL)", "url": "https://calcoast-itl.com/assets/Plastic%20Material%20In%20Automotive%20Lenses.pdf"},
+      {"title": "Pavement Marking Handbook: Glass Beads (Texas DOT)", "url": "https://www.txdot.gov/content/txdotoms/us/en/manuals/trf/pmh/material_selection/glass_beads-i1021584.html"},
+      {"title": "The Apollo experiment that keeps on giving (NASA JPL)", "url": "https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/"}
+    ]
+  },
+  {
+    "id": "glass",
+    "name": "Glass",
+    "kind": "material",
+    "category": "Everyday & Construction",
+    "aka": ["soda-lime glass", "window glass", "float glass", "borosilicate glass", "Pyrex", "tempered glass", "toughened glass", "safety glass", "laminated glass", "cullet"],
+    "tagline": "Melted sand that froze before it could crystallize.",
+    "summary": "Glass is a hard, see-through solid whose atoms are jumbled up rather than lined up in neat crystal rows. Most everyday glass is soda-lime glass, made mostly from sand with soda and lime added. Despite a popular myth, glass is not a slowly flowing liquid. At room temperature it is a true solid.",
+    "madeOf": "Everyday soda-lime glass is roughly 70-74% silica (from sand), 12-16% soda (sodium oxide, from soda ash), and 5-12% lime (calcium oxide, from limestone), with a little magnesia and alumina. Factories also add crushed recycled glass, called cullet. Borosilicate glass swaps much of the soda for boron oxide (at least 5%, often about 13%), which makes it far less likely to crack when the temperature changes suddenly.",
+    "parts": [],
+    "whyUsed": [
+      "Transparent and hard to scratch, so it is used for windows, screens and eyeglass lenses.",
+      "Almost completely unreactive: it doesn't flavour or contaminate food, so it is used for jars, bottles and lab beakers.",
+      "Tempered glass is about 4-5 times stronger than ordinary glass and breaks into small, blunt chunks, so it is used for car side windows, shower doors and oven doors.",
+      "Laminated glass has a plastic (PVB) layer sandwiched inside that holds the pieces together when it breaks, so it is used for windshields and shop fronts.",
+      "Borosilicate expands only about a third as much as soda-lime glass when heated, so it survives hot-to-cold shocks in lab glassware and some bakeware."
+    ],
+    "usedIn": [
+      "windows and glass doors",
+      "bottles and food jars",
+      "drinking glasses",
+      "car windshields (laminated)",
+      "car side and rear windows (tempered)",
+      "shower screens and oven doors (tempered)",
+      "lab beakers and measuring jugs (borosilicate)",
+      "phone and tablet screens (specially strengthened glass)",
+      "fiberglass insulation",
+      "mirrors (glass with a thin metal coating on the back)"
+    ],
+    "analogy": "In a crystal, atoms stand in neat rows like soldiers on parade. In glass, they are like a crowded dance floor frozen the instant the music stopped: everyone is jumbled up, but nobody can move any more.",
+    "funFact": "Old church windows that are thicker at the bottom did not sag over the centuries. That is how the glass was made and fitted. Scientists estimate that ordinary glass at room temperature would change shape by less than a nanometre in a billion years.",
+    "howMade": "Sand, soda ash, limestone and recycled glass are melted together at around 1,500 °C into a glowing liquid. For flat window glass, the melt is floated on a bath of molten tin so both sides come out perfectly smooth and flat. It is then cooled slowly (annealed) so it doesn't crack. Tempered glass is reheated and blasted with cold air so its surface is locked in compression. Laminated glass is two sheets bonded to a plastic film with heat and pressure.",
+    "props": {
+      "density_g_cm3": 2.5,
+      "meltingPoint_C": null,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "easily",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 2,
+      "notes": "Glass has no single melting point. Soda-lime glass softens at about 715-730 °C, and furnaces melt the raw materials at about 1,500 °C. It is strong when squeezed but brittle: tiny surface scratches let cracks run. Bottles and jars can be recycled again and again without losing quality. Window glass, Pyrex-type ovenware and ceramics should not go in the bottle bank, because they melt differently and contaminate it."
+    },
+    "searchKeywords": ["glass", "glas", "window", "windshield", "windscreen", "pyrex", "borosilicate", "soda lime", "sodalime", "tempered", "toughened", "laminated", "safety glass", "bottle", "jar", "is glass a liquid", "float glass", "silica", "sand"],
+    "related": ["ceramic", "acrylic", "polycarbonate", "reflector", "pet", "carbon-fiber"],
+    "quiz": [
+      {"q": "What is the main ingredient of ordinary window and bottle glass?", "choices": ["Clay", "Sand (silica)", "Salt", "Plastic"], "answer": 1, "explain": "Soda-lime glass is roughly 70-74% silica, which comes from sand."},
+      {"q": "Why are old church windows sometimes thicker at the bottom?", "choices": ["Glass slowly flows downward like honey", "Gravity crushes the top", "It is how the uneven panes were made and fitted, not flow", "Rain wears away the top"], "answer": 2, "explain": "Glass is a solid at room temperature. The uneven thickness comes from old glassmaking methods."},
+      {"q": "Which glass is used for car windshields because it holds together when cracked?", "choices": ["Laminated glass", "Borosilicate glass", "Lead crystal", "Fused silica"], "answer": 0, "explain": "A plastic (PVB) layer sandwiched between two glass sheets holds the broken pieces in place."}
+    ],
+    "storyboard": [
+      {"scene": "Three piles labelled SAND, SODA ASH, LIMESTONE slide into a furnace that glows orange; a thermometer reads ~1500 °C.", "caption": "Sand, soda and lime melt into a glowing liquid."},
+      {"scene": "Zoom into atoms: left panel shows a neat crystal grid (labelled CRYSTAL); right panel shows the same atoms in a jumbled network (labelled GLASS), frozen in place.", "caption": "Cooled fast, the atoms freeze in a jumble, not neat rows."},
+      {"scene": "Molten glass ribbon pours onto a shiny bath of molten tin and spreads flat, then slides off as a smooth sheet.", "caption": "Window glass is floated flat on molten tin."},
+      {"scene": "Side by side: a tempered pane shatters into small blunt cubes; a laminated windshield cracks into a spiderweb but stays in one piece, with the hidden plastic layer peeled back and labelled PVB.", "caption": "Tempered glass crumbles safely; laminated glass holds together."},
+      {"scene": "An old cathedral window with a thick-at-the-bottom pane; a myth stamp 'Glass flows?' gets crossed out; a clock spins through a billion years and the pane barely changes.", "caption": "Myth busted: glass is a solid, not a slow liquid."}
+    ],
+    "sources": [
+      {"title": "Soda-lime glass (Encyclopaedia Britannica)", "url": "https://www.britannica.com/technology/soda-lime-glass"},
+      {"title": "Physical and Mechanical Properties of Typical Soda Lime Float Glass (National Glass Association, FM05-12)", "url": "https://www.glass.org/sites/default/files/2023-07/FM05-12_2023_Physical_Mechanical_Properties_Typical_Soda_Lime_Float_Glass.pdf"},
+      {"title": "Glass: Neither a solid nor a liquid (The Conversation)", "url": "https://theconversation.com/glass-neither-a-solid-nor-a-liquid-this-common-yet-complicated-material-is-still-surprising-scientists-204667"},
+      {"title": "Laminated and Tempered Glass, Technical Bulletin (NIH Office of Research Facilities)", "url": "https://www.orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/17TB/Laminated%20and%20Tempered%20Glass%20April%202017-%20Technical%20Bulletin_508.pdf"},
+      {"title": "What is today's glass generally made of? (Corning Museum of Glass)", "url": "https://libanswers.cmog.org/faq/144163"}
+    ]
+  },
+  {
+    "id": "ceramic",
+    "name": "Ceramics & porcelain",
+    "kind": "material",
+    "category": "Everyday & Construction",
+    "aka": ["ceramic", "porcelain", "china", "bone china", "pottery", "stoneware", "earthenware", "terracotta", "vitreous china", "alumina", "technical ceramics"],
+    "tagline": "Mud plus fire equals stone you can drink from.",
+    "summary": "Ceramics are hard, heat-proof materials made by shaping a mineral powder or clay and firing it in a kiln. Fine porcelain is made from white kaolin clay mixed with feldspar and quartz and fired so hot that it partly turns to glass, which makes it dense, waterproof and sometimes see-through when thin. 'Technical' ceramics such as alumina are made from purified powders for jobs like spark plugs and electronics.",
+    "madeOf": "Traditional ceramics are made from clay minerals, especially kaolin (china clay), which make the wet body easy to shape. Feldspar melts during firing and acts as a glassy glue, and quartz (silica) gives a rigid skeleton that limits shrinking. A classic porcelain recipe is about half clay and a quarter each feldspar and quartz. Technical ceramics are made from purified powders such as alumina (aluminium oxide) or zirconia.",
+    "parts": [],
+    "whyUsed": [
+      "Very hard and scratch-resistant, so they are used for floor tiles, plates and ceramic knife blades.",
+      "Handle high heat without melting or burning, so they are used for kiln and furnace linings, oven dishes and spark plugs.",
+      "Excellent electrical insulators, so porcelain and alumina are used on power lines, in spark plugs and as circuit boards for electronics.",
+      "Glazed or fully fired (vitrified) ceramics are waterproof, unreactive and easy to clean, so they are used for mugs, sinks and toilets.",
+      "The catch: they are brittle. They shatter rather than bend, so they are not used where things must flex or take hard knocks."
+    ],
+    "usedIn": [
+      "mugs, plates and bowls",
+      "toilets, sinks and bathtubs (vitreous china)",
+      "floor and wall tiles",
+      "bricks and terracotta flowerpots",
+      "spark plug insulators (alumina)",
+      "power-line insulators (porcelain)",
+      "dental crowns and implants (porcelain, zirconia)",
+      "ceramic kitchen knives (zirconia)",
+      "oven and kiln linings",
+      "electronic parts and chip substrates"
+    ],
+    "analogy": "Firing clay is like baking a cake. Squishy batter goes into the oven and chemistry, not just drying, turns it into something new. Just as you can't un-bake a cake back into batter, a fired pot can't be soaked back into soft clay.",
+    "funFact": "The word 'porcelain' comes from the Italian 'porcellana', a cowrie shell, because the shiny Chinese pottery looked like the shell's glossy surface. 'Porcellana' itself comes from the word for a young pig.",
+    "howMade": "Clay and minerals are mixed with water, shaped on a wheel, poured into molds as a liquid 'slip', or pressed, and then dried. They are fired in a kiln, often twice: once to harden and again to melt on a glassy glaze. Earthenware is fired below about 1,200 °C and stays a little porous. Porcelain is fired at about 1,200-1,450 °C, where the feldspar melts into glass that fills the pores (vitrification). Technical ceramics are pressed from fine powder and sintered at even higher temperatures.",
+    "props": {
+      "density_g_cm3": 2.4,
+      "meltingPoint_C": null,
+      "conductsElectricity": "no",
+      "magnetic": "some",
+      "recyclable": "hard",
+      "relativeCost": 2,
+      "strength": 2,
+      "weight": 2,
+      "notes": "Density is typical for porcelain. Dense alumina is about 3.9-4.0 g/cm³. Porcelain doesn't have one clean melting point (it is fired at about 1,200-1,450 °C), while pure alumina melts at about 2,050-2,070 °C. Ceramics are very hard and strong when squeezed, but brittle. Most are not magnetic, but ferrite 'ceramic magnets' (like many fridge magnets) are. Broken ceramics can't go in glass recycling, because they don't melt in glass furnaces."
+    },
+    "searchKeywords": ["ceramic", "ceramics", "ceramik", "porcelain", "porcelin", "porclain", "china", "fine china", "bone china", "pottery", "clay", "kaolin", "china clay", "terracotta", "stoneware", "earthenware", "tile", "alumina", "aluminium oxide", "zirconia", "mug"],
+    "related": ["glass", "concrete", "pencil", "aluminium", "capacitor", "microchip"],
+    "quiz": [
+      {"q": "Which white clay is the key ingredient of porcelain?", "choices": ["Kaolin", "Graphite", "Gypsum", "Bauxite"], "answer": 0, "explain": "Kaolin, also called china clay, is the classic porcelain clay. It is mixed with feldspar and quartz."},
+      {"q": "Why is porcelain waterproof even without a glaze?", "choices": ["It is coated in wax", "It is fired so hot that part of it melts into glass and seals the pores", "It contains plastic", "It is pressed very hard"], "answer": 1, "explain": "At 1,200-1,450 °C the feldspar melts into glass that fills the gaps. This is called vitrification."},
+      {"q": "Why are spark plugs made with an alumina ceramic insulator?", "choices": ["It is magnetic", "It is cheap and soft", "It conducts electricity well", "It survives high heat and blocks high voltage"], "answer": 3, "explain": "Alumina is heat-resistant and an excellent electrical insulator, so the spark only jumps at the tip."}
+    ],
+    "storyboard": [
+      {"scene": "Three bowls of powder labelled KAOLIN (white), FELDSPAR (pink), QUARTZ (clear) pour into a mixing bowl with water; a lump of soft clay forms and spins on a potter's wheel into a cup.", "caption": "Porcelain starts as kaolin, feldspar and quartz."},
+      {"scene": "The cup goes into a kiln; flames and a thermometer rising to 1300 °C. Zoom in: loose particles; feldspar grains melt into an orange glassy goo that fills the gaps.", "caption": "In the kiln, feldspar melts into glass and glues it all together."},
+      {"scene": "A finished white cup; a light behind it shines faintly through the thin wall; water poured in stays put (no leaks).", "caption": "Result: hard, waterproof and slightly see-through."},
+      {"scene": "A cutaway spark plug: the white ceramic insulator is highlighted, with a lightning bolt jumping only at the tip and heat waves around it.", "caption": "Technical ceramics like alumina tame heat and high voltage."},
+      {"scene": "A mug falls and shatters into sharp pieces; a 'BRITTLE' label pops up beside a bent metal spoon for contrast.", "caption": "The trade-off: ceramics break instead of bending."}
+    ],
+    "sources": [
+      {"title": "Porcelain (Encyclopaedia Britannica)", "url": "https://www.britannica.com/art/porcelain"},
+      {"title": "Earthenware (Encyclopaedia Britannica)", "url": "https://britannica.com/art/earthenware"},
+      {"title": "Porcelain glossary (Digitalfire Reference Library)", "url": "https://digitalfire.com/glossary/porcelain"},
+      {"title": "Porcelain (Online Etymology Dictionary)", "url": "https://www.etymonline.com/index.php?term=porcelain"},
+      {"title": "Alumina properties (CoorsTek)", "url": "https://coorstek.com/en/materials/alumina/"}
+    ]
+  },
+  {
+    "id": "concrete",
+    "name": "Concrete",
+    "kind": "material",
+    "category": "Everyday & Construction",
+    "aka": ["reinforced concrete", "ready-mix", "ready-mixed concrete", "precast concrete", "ferroconcrete", "Portland cement concrete", "cement (common mix-up)"],
+    "tagline": "Man-made rock: gravel and sand glued with cement paste.",
+    "summary": "Concrete is man-made rock: sand and gravel held together by a paste of cement and water. Cement is not the same thing as concrete. It is just the glue powder, and it makes up only about 10-15% of the mix. After water, concrete is the most used material on Earth.",
+    "madeOf": "By volume, a typical mix is about 60-75% aggregates (sand plus gravel or crushed stone), 7-15% cement, 14-21% water, and often up to 8% tiny air bubbles. Builders often add fly ash or slag and chemical admixtures. 'Reinforced' concrete has steel bars (rebar) buried inside.",
+    "parts": [],
+    "whyUsed": [
+      "Very strong when squeezed (typically 20-40 MPa), so it is used for foundations, columns, dams and road slabs that carry huge loads.",
+      "Weak when stretched (only about a tenth of its squeezing strength), so steel rebar is added to carry the pulling forces in beams, bridges and floors.",
+      "Poured as a thick liquid, so it can take almost any shape in a mold, from a sidewalk to a curved dam.",
+      "It hardens by a chemical reaction with water (hydration), not by drying out, so it even sets underwater for bridge piers and harbours.",
+      "Made from cheap, local ingredients, and it doesn't burn or rot, which makes it a durable, affordable choice for infrastructure."
+    ],
+    "usedIn": [
+      "sidewalks, driveways and patios",
+      "house foundations and basement walls",
+      "highways and airport runways",
+      "bridges and overpasses",
+      "dams",
+      "high-rise building frames and floors",
+      "parking garages",
+      "precast blocks, pipes and kerbs",
+      "fence-post and mailbox footings",
+      "kitchen countertops"
+    ],
+    "analogy": "Think of a granola bar: the oats and nuts are the sand and gravel, and the sticky honey that binds them is the cement paste. Calling a sidewalk 'cement' is like calling a granola bar 'honey'.",
+    "funFact": "The dome of the Pantheon in Rome, built nearly 1,900 years ago, is about 43 m across and is still the largest unreinforced concrete dome in the world.",
+    "howMade": "To make cement, limestone and a silica source such as clay are heated in a kiln to about 1,450 °C (2,700 °F), forming lumps called clinker. The clinker is ground to a fine powder with a little gypsum. At the mixing plant or on site, cement, water, sand and gravel are mixed, poured into forms (often around steel rebar), and kept moist while they cure. The cement reacts with water to form calcium silicate hydrate crystals that lock everything together. Concrete gains most of its strength in the first month and keeps slowly hardening for years.",
+    "props": {
+      "density_g_cm3": 2.4,
+      "meltingPoint_C": null,
+      "conductsElectricity": "no",
+      "magnetic": "no",
+      "recyclable": "sometimes",
+      "relativeCost": 1,
+      "strength": 2,
+      "weight": 2,
+      "notes": "Normal concrete weighs about 2.24-2.4 g/cm³. It doesn't melt; in a fire it slowly weakens and can crack or flake. Dry concrete is a poor conductor (damp concrete conducts a little). It isn't magnetic, but the steel rebar inside is. The strength score is low because it is weak when stretched, even though it is strong when squeezed. Old concrete can be crushed and reused, mostly as road-base gravel. Making cement causes about 8% of the world's CO2 emissions."
+    },
+    "searchKeywords": ["concrete", "concret", "conkrete", "cement", "cememt", "portland cement", "mortar", "rebar", "reinforced concrete", "ready mix", "aggregate", "gravel", "sidewalk", "foundation", "cement vs concrete", "clinker"],
+    "related": ["carbon-steel", "ceramic", "glass", "carbon-fiber", "stainless-steel"],
+    "quiz": [
+      {"q": "What is the difference between cement and concrete?", "choices": ["They are exactly the same", "Concrete is a powder; cement is the finished rock", "Cement is the glue powder; concrete is cement + water + sand + gravel", "Cement contains steel; concrete doesn't"], "answer": 2, "explain": "Cement is only about 10-15% of concrete. It is the binder that glues the sand and gravel together."},
+      {"q": "Why is steel rebar put inside concrete?", "choices": ["To make it lighter", "Concrete is weak when stretched, so steel carries the pulling forces", "To help it dry faster", "To make it magnetic"], "answer": 1, "explain": "Concrete's strength when stretched is only about a tenth of its strength when squeezed, so steel takes over where things pull apart."},
+      {"q": "How does concrete harden?", "choices": ["By drying in the sun", "By freezing", "By a chemical reaction between cement and water", "By evaporating its sand"], "answer": 2, "explain": "Hydration, the reaction of cement with water, makes concrete harden, even underwater."}
+    ],
+    "storyboard": [
+      {"scene": "Two labelled bags side by side: 'CEMENT' (fine grey powder) and a pile labelled 'CONCRETE' (grey block). A big ≠ sign appears between them.", "caption": "Cement is not concrete. It is just one ingredient."},
+      {"scene": "A pie chart fills in: big slice 'sand + gravel 60-75%', smaller 'water 14-21%', thin 'cement 7-15%', sliver 'air'. Each ingredient drops into a spinning mixer drum.", "caption": "Mostly rock, glued by a little cement and water."},
+      {"scene": "Zoom into the mix: cement grains sprout needle-like crystals (labelled C-S-H) that grow and interlock, gripping sand and pebbles.", "caption": "Cement reacts with water and grows crystals that lock it all together."},
+      {"scene": "A plain concrete beam on two supports sags and cracks along its bottom edge (arrows pulling apart). Then a version with a red rebar along the bottom holds firm.", "caption": "Strong when squeezed, weak when stretched, so add steel."},
+      {"scene": "Pan across a city: sidewalk, bridge, dam and skyscraper, ending on the Pantheon dome with a '~1,900 years' badge.", "caption": "The world's most-used building material, after water."}
+    ],
+    "sources": [
+      {"title": "Cement & Concrete FAQ (American Cement Association, formerly Portland Cement Association)", "url": "https://www.cement.org/cement-concrete/cement-and-concrete-basics-faqs"},
+      {"title": "About Concrete (National Ready Mixed Concrete Association)", "url": "https://www.nrmca.org/about-nrmca/about-concrete"},
+      {"title": "Explained: Cement vs. concrete (MIT News)", "url": "https://news.mit.edu/2020/explained-cement-vs-concrete-understanding-differences-and-sustainability-opportunities-0403"},
+      {"title": "Concrete (MIT Climate Portal)", "url": "https://climate.mit.edu/explainers/concrete"},
+      {"title": "Recycled Concrete Aggregate (Federal Highway Administration)", "url": "https://www.fhwa.dot.gov/pavement/recycling/rca.cfm"}
+    ]
+  },
+  {
+    "id": "pencil",
+    "name": "Pencil",
+    "kind": "object",
+    "category": "Everyday & Construction",
+    "aka": ["lead pencil", "graphite pencil", "wooden pencil", "#2 pencil", "No. 2 pencil", "HB pencil"],
+    "tagline": "No lead inside: just graphite, clay and a cedar jacket.",
+    "summary": "A wooden pencil is a rod of graphite mixed with clay, sandwiched in a wooden casing, often with an eraser held on by a metal band. Despite the name, pencils have never contained the toxic metal lead. The 'lead' is graphite, a soft form of carbon whose layers rub off onto paper.",
+    "madeOf": "The core is graphite (soft carbon) mixed with clay, fired in a kiln and soaked in wax. The casing is usually incense-cedar wood, covered in paint or lacquer. The eraser is synthetic rubber or vinyl, sometimes with a gritty abrasive, held on by a crimped aluminium (or brass) band called a ferrule.",
+    "parts": [
+      {"part": "Core (the 'lead')", "material": "Graphite + clay, fired and waxed", "why": "Graphite is made of carbon sheets that slide off onto paper to leave a grey line. More clay makes a harder, lighter core (H grades); more graphite makes a softer, darker one (B grades). A standard #2 pencil is HB."},
+      {"part": "Wooden casing", "material": "Incense-cedar, made as two grooved slats glued together", "why": "A soft, straight-grained wood that is light and sharpens cleanly, and it protects the brittle core."},
+      {"part": "Paint / lacquer", "material": "Several coats of lacquer paint (classically yellow)", "why": "Seals the wood, gives a smooth grip and carries the brand and hardness grade."},
+      {"part": "Ferrule", "material": "Aluminium (sometimes brass), crimped", "why": "A soft metal that stays put when squeezed, so crimping it locks onto both the wood and the eraser."},
+      {"part": "Eraser", "material": "Synthetic rubber or vinyl (PVC), sometimes with pumice grit", "why": "Slightly sticky and soft: it grabs graphite flakes off the paper fibres and crumbles away, carrying them with it."}
+    ],
+    "whyUsed": [
+      "Graphite's slippery carbon layers leave a mark with light pressure and can be erased, so pencils are used for sketching, drafts and maths.",
+      "Changing the graphite-to-clay ratio gives a whole range from hard and pale (9H) to soft and dark (9B) for artists and draftsmen.",
+      "Needs no ink, so it can't dry out, leak or smudge in the rain, which makes it handy on building sites and in field notebooks.",
+      "Cheap, light wood and simple materials make pencils inexpensive to produce by the billion."
+    ],
+    "usedIn": [
+      "schoolwork and maths homework",
+      "multiple-choice answer sheets",
+      "sketching and shading art",
+      "marking cuts on wood (carpenter's pencils)",
+      "crossword and sudoku puzzles",
+      "architectural and technical drafting",
+      "golf and mini-golf scorecards",
+      "notes in the margins of books"
+    ],
+    "analogy": "Graphite is like a deck of playing cards: the carbon sheets slide apart easily. Dragging the pencil across paper 'deals' a few thin layers that stay behind as your line.",
+    "funFact": "Pure graphite from Borrowdale in England was so valuable (it was also used to line moulds for casting cannonballs) that the mines had armed guards, and a 1752 Act of Parliament made stealing it a felony.",
+    "howMade": "Powdered graphite and clay are mixed with water, squeezed into thin rods, dried, and fired in a kiln at about 800-1,300 °C, then soaked in wax for smoothness. Incense-cedar slats get parallel grooves cut in them, the cores are laid in, and a second slat is glued on top like a sandwich. The sandwich is cut into individual pencils, shaped, painted, and fitted with a crimped ferrule and eraser.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "semi",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 1,
+      "strength": null,
+      "weight": 1,
+      "notes": "This is an object made of several materials. The graphite core conducts electricity (you can light a small LED through a thick pencil line), but the wood, paint and eraser don't. Graphite doesn't melt at normal pressure, and the wood burns. Pencils aren't collected for recycling, but the wood will burn or compost and the stubs are small."
+    },
+    "searchKeywords": ["pencil", "pensil", "pencel", "lead pencil", "pencil lead", "is pencil lead toxic", "graphite", "graphyte", "#2 pencil", "no 2 pencil", "HB", "eraser", "rubber", "ferrule", "cedar", "incense cedar", "mechanical pencil"],
+    "related": ["carbon-fiber", "ceramic", "rubber", "aluminium", "brass", "pvc"],
+    "quiz": [
+      {"q": "What is pencil 'lead' actually made of?", "choices": ["The metal lead", "Graphite mixed with clay", "Charcoal and wax", "Pressed ink"], "answer": 1, "explain": "Pencils have never contained the metal lead. The core is graphite (carbon) plus clay."},
+      {"q": "What makes one pencil harder and lighter than another?", "choices": ["More clay in the core", "More wax", "Thicker wood", "A longer eraser"], "answer": 0, "explain": "More clay gives a harder, paler H pencil; more graphite gives a softer, darker B pencil."},
+      {"q": "What is the metal band that holds the eraser called?", "choices": ["Collar", "Grommet", "Ferrule", "Bezel"], "answer": 2, "explain": "The ferrule, usually crimped aluminium, grips both the wood and the eraser."}
+    ],
+    "storyboard": [
+      {"scene": "A yellow pencil with a big label 'LEAD?' and a skull warning sign; the sign flips to a green check reading 'Graphite + clay. Zero lead.'", "caption": "Myth: pencils contain lead. Fact: they never did."},
+      {"scene": "Exploded view: the pencil splits apart into labelled parts: two cedar slats, the grey core, a paint layer peeling off, an aluminium ferrule and a pink eraser.", "caption": "Five parts: core, cedar, paint, ferrule, eraser."},
+      {"scene": "Zoom into the graphite core: stacked hexagon-patterned carbon sheets. As the tip slides across paper, the top sheets shear off and stick to the paper fibres.", "caption": "Graphite's carbon layers slide off like cards from a deck."},
+      {"scene": "A slider labelled CLAY ← → GRAPHITE moves; a row of pencils from 9H (pale line) to 9B (dark line) draws lines that change shade, with HB/#2 highlighted in the middle.", "caption": "More clay means harder and lighter; more graphite means softer and darker."},
+      {"scene": "Factory line: grooved cedar slat, cores dropping into grooves, top slat glued on like a sandwich, saw cutting it into six pencils.", "caption": "Pencils are made as a wooden sandwich, then sliced apart."}
+    ],
+    "sources": [
+      {"title": "Pencils never contained lead (McGill Office for Science and Society)", "url": "https://www.mcgill.ca/oss/article/did-you-know/pencils-never-contained-lead"},
+      {"title": "The history of the pencil (British Library)", "url": "https://www.bl.uk/stories/blogs/posts/the-history-of-the-pencil"},
+      {"title": "Pencil (Britannica Kids / Britannica Student)", "url": "https://kids.britannica.com/students/article/pencil/276344"},
+      {"title": "The Seathwaite Plumbago Mine (Cumbria County History Trust)", "url": "https://www.cumbriacountyhistory.org.uk/seathwaite-plumbago-mine-background-above-derwent"},
+      {"title": "Borrowdale graphite (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Borrowdale_graphite"}
+    ]
+  },
+  {
+    "id": "carbon-fiber",
+    "name": "Carbon fiber",
+    "kind": "material",
+    "category": "Everyday & Construction",
+    "aka": ["carbon fibre", "CFRP", "carbon-fiber-reinforced polymer", "carbon-fibre-reinforced plastic", "carbon composite", "graphite fiber"],
+    "tagline": "Hair-thin carbon threads glued in plastic: strong, stiff, featherlight.",
+    "summary": "What people call 'carbon fiber' is usually a composite: millions of ultra-thin threads of almost pure carbon, laid in layers and locked together with a hard plastic glue, usually epoxy. For its weight it is far stronger and stiffer than steel, which is why it is used in racing bikes, aircraft and sports gear. The downsides are cost, brittleness and how hard it is to recycle.",
+    "madeOf": "There are two ingredients. The first is carbon fibers, each about 5-10 micrometres thick (often 7 µm) and more than 90% carbon. Most are made from a plastic fiber called polyacrylonitrile (PAN), bundled into 'tows' of thousands of filaments. The second is a resin 'matrix', usually epoxy, which hardens and holds the fibers in shape. The fibers carry the load and the epoxy shares it between them.",
+    "parts": [],
+    "whyUsed": [
+      "Very high strength and stiffness for its weight (about 1.6 g/cm³ versus 7.8 for steel and 2.7 for aluminium), so it is used for bike frames, race cars and aircraft.",
+      "Engineers can line the fibers up in the directions the loads go, putting strength exactly where it's needed in rackets, rods and wing spars.",
+      "It doesn't rust. But it conducts electricity, so where it touches aluminium or steel in wet conditions it can make the metal corrode unless they are insulated from each other.",
+      "Limits: it is expensive, it fails suddenly instead of bending when overloaded, and the hardened epoxy can't be melted down, which makes recycling hard."
+    ],
+    "usedIn": [
+      "road and mountain bike frames and wheels",
+      "Formula 1 and supercar bodies",
+      "aircraft fuselages and wings",
+      "tennis rackets and golf club shafts",
+      "fishing rods",
+      "drone frames",
+      "wind turbine blades",
+      "prosthetic running blades",
+      "hockey sticks and skis",
+      "camera tripods"
+    ],
+    "analogy": "It is like high-tech papier-mâché, or reinforced concrete in miniature: incredibly strong threads (like the paper strips or the steel rebar) are soaked in glue and layered in a mold. Once the glue hardens, the threads carry the force and the glue keeps them working as a team.",
+    "funFact": "A single carbon filament is only about 7 micrometres wide, roughly ten times thinner than a human hair, and a standard '12K' bundle holds 12,000 of them side by side.",
+    "howMade": "PAN plastic fibers are stretched, then baked in air at about 200-300 °C to stabilise them. Next they are heated to about 1,000-1,500 °C (up to about 3,000 °C for extra-stiff grades) with no oxygen, which drives off everything except carbon. The fibers are surface-treated and coated so glue sticks to them, then woven into cloth or pre-soaked with epoxy ('prepreg'). Layers are stacked in a mold and cured under heat and pressure, often in a pressurised oven called an autoclave.",
+    "props": {
+      "density_g_cm3": 1.6,
+      "meltingPoint_C": null,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "hard",
+      "relativeCost": 5,
+      "strength": 5,
+      "weight": 1,
+      "notes": "1.6 g/cm³ is for a typical carbon/epoxy composite; the bare fibers are about 1.8. Carbon fibers don't melt at ordinary pressure. The epoxy is the weak point and softens and breaks down at a few hundred °C. It conducts electricity along the fibers. Recycling usually burns or dissolves away the epoxy (pyrolysis or solvolysis) to recover shorter fibers, so it is possible but rare."
+    },
+    "searchKeywords": ["carbon fiber", "carbon fibre", "carbonfiber", "carbon fiber bike", "carbon fibr", "cabon fiber", "CFRP", "composite", "carbon composite", "epoxy", "graphite fiber", "kevlar vs carbon", "fiberglass vs carbon"],
+    "related": ["aluminium", "titanium", "carbon-steel", "concrete", "pencil", "glass", "nylon"],
+    "quiz": [
+      {"q": "What are the two main ingredients of a carbon-fiber part?", "choices": ["Carbon fibers and epoxy resin", "Graphite and clay", "Steel wire and rubber", "Charcoal and glass"], "answer": 0, "explain": "Ultra-thin carbon fibers carry the load and the epoxy glue holds them in shape."},
+      {"q": "Most carbon fiber starts life as which material?", "choices": ["Coal", "Wood pulp", "A plastic fiber called PAN (polyacrylonitrile)", "Diamond dust"], "answer": 2, "explain": "PAN fibers are baked in air and then heated to over 1,000 °C without oxygen until almost only carbon is left."},
+      {"q": "Why is carbon fiber hard to recycle?", "choices": ["It is radioactive", "Its hardened epoxy can't be melted and reshaped", "It dissolves in water", "It is magnetic"], "answer": 1, "explain": "Epoxy is a thermoset: once cured it can't be remelted, so the fibers have to be recovered by burning or dissolving the resin."}
+    ],
+    "storyboard": [
+      {"scene": "A white plastic thread labelled 'PAN' runs through an oven glowing orange (200-300 °C), then a second furnace glowing white-hot (1,000+ °C, 'no oxygen'); small puffs labelled H, N, O escape and the thread turns black.", "caption": "Bake a plastic fiber until only carbon is left."},
+      {"scene": "Zoom comparison: a human hair as a thick tube next to a single carbon filament about a tenth as wide; then 12,000 filaments gather into one tow labelled '12K'.", "caption": "Each filament is about 10 times thinner than a hair."},
+      {"scene": "Woven black cloth sheets are brushed with amber epoxy and stacked in a mold at different angles (0°, 45°, 90° arrows), then slide into a pressurised oven.", "caption": "Layers of fiber plus epoxy are stacked and cured."},
+      {"scene": "Balance scale: a carbon bike frame on one side, a much heavier steel frame on the other; the carbon side rises. Labels: 1.6 vs 7.8 g/cm³.", "caption": "Far lighter than steel for the same strength."},
+      {"scene": "Montage icons: bike, race car, airplane wing, tennis racket, wind turbine; then a warning card shows a cracked frame and a 'hard to recycle' recycling symbol with a question mark.", "caption": "Superb performance, but pricey, brittle and hard to recycle."}
+    ],
+    "sources": [
+      {"title": "How carbon fiber is made (How Products Are Made / madehow.com)", "url": "https://www.madehow.com/Volume-4/Carbon-Fiber.html"},
+      {"title": "TORAYCA T700S carbon fiber data sheet (Toray Composite Materials America)", "url": "https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf"},
+      {"title": "Galvanic corrosion of metals connected to carbon fiber reinforced polymers (Corrosionpedia)", "url": "https://www.corrosionpedia.com/galvanic-corrosion-of-metals-connected-to-carbon-fiber-reinforced-polymers/2/1556"},
+      {"title": "Recycled carbon fibre in circular economy applications (University of Strathclyde, ICMR 2026)", "url": "https://strathprints.strath.ac.uk/97460/1/Alsubaie-Yang-ICMR-2026-Recycled-carbon-fibre-in-circular-economy-applications.pdf"},
+      {"title": "Carbon Fibers from Lignin-Cellulose Precursors: Effect of Carbonization Conditions (ACS Sustainable Chem. Eng.)", "url": "https://pubs.acs.org/doi/10.1021/acssuschemeng.0c01734"}
+    ]
+  }
+]

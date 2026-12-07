@@ -1,0 +1,1140 @@
+[
+  {
+    "id": "resistor",
+    "name": "Resistor",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "resistors",
+      "carbon film resistor",
+      "metal film resistor",
+      "SMD resistor",
+      "chip resistor",
+      "thick-film resistor"
+    ],
+    "tagline": "A tiny speed bump that controls how much current flows.",
+    "summary": "A resistor is a small part that deliberately makes it harder for electric current to flow. In a circuit it limits current (for example so an LED doesn't burn out), splits voltages, and sets how other parts behave. Its 'resistance' is measured in ohms.",
+    "madeOf": "Most resistors are a thin layer of a 'so-so' conductor painted or sprayed onto an insulating ceramic base. Classic through-hole resistors (the little beige or blue cylinders with coloured stripes) use a ceramic rod coated with carbon film or a nickel-chromium metal film, with metal caps pressed onto each end, tin-coated copper wire leads welded to the caps, and several coats of protective lacquer on top, finished with coloured paint bands that encode the value. The tiny surface-mount 'chip' resistors inside phones use a flat alumina (aluminium oxide) ceramic tile printed with a paste of ruthenium oxide mixed with glass, covered by glass and epoxy, with ends built up from silver, a nickel barrier and a tin outer layer for soldering.",
+    "parts": [
+      {
+        "part": "Core / substrate",
+        "material": "High-purity alumina (aluminium oxide) ceramic, sometimes glass",
+        "why": "It doesn't conduct electricity, survives high temperatures and spreads heat well, so it makes a stable, fireproof base for the resistive layer."
+      },
+      {
+        "part": "Resistive layer",
+        "material": "Carbon film, nickel-chromium (NiCr) metal film, or ruthenium oxide + glass 'thick film'",
+        "why": "These materials conduct, but only reluctantly. A thinner layer or a longer path gives more resistance, so makers can fine-tune the value; NiCr metal film is more precise and stable than carbon, while ruthenium-oxide paste is cheap and rugged for mass-produced chip resistors."
+      },
+      {
+        "part": "End caps",
+        "material": "Metal caps pressed onto the ends of the rod",
+        "why": "They grip the resistive film tightly for a low-resistance electrical contact and give the leads something solid to be welded to."
+      },
+      {
+        "part": "Leads (wires)",
+        "material": "High-conductivity copper wire coated with tin alloy",
+        "why": "Copper carries current with almost no loss, and the tin coating stops corrosion and lets solder flow onto it easily."
+      },
+      {
+        "part": "Protective coating",
+        "material": "Several baked layers of lacquer or epoxy (glass + epoxy on chip resistors)",
+        "why": "Seals out moisture and dirt, protects the delicate film from knocks, and insulates the body so it can touch other parts safely."
+      },
+      {
+        "part": "Colour bands / markings",
+        "material": "Coloured paint or ink printed on the coating",
+        "why": "Each colour stands for a digit (IEC 60062 colour code), so anyone can read the value without a meter, even on a part too small for printed numbers."
+      },
+      {
+        "part": "Chip-resistor terminals (SMD)",
+        "material": "Silver or silver-palladium inner layer, nickel barrier, tin outer layer",
+        "why": "Silver bonds to the resistive film, nickel stops the silver dissolving into hot solder, and tin gives a surface that solders reliably."
+      }
+    ],
+    "whyUsed": [
+      "A ceramic body is cheap, insulating and heat-proof, so the resistor can safely turn excess electrical energy into a little heat.",
+      "Using a thin film (rather than a solid lump) lets makers set the resistance precisely by changing film thickness and cutting a spiral or notch into it.",
+      "Metal film (nickel-chromium) changes very little with temperature, which is why precision circuits prefer it over carbon film.",
+      "Ruthenium-oxide thick film can be screen-printed onto large ceramic sheets, making billions of tiny chip resistors very cheaply.",
+      "Tin-plated copper leads and terminals combine excellent conductivity with easy, corrosion-free soldering."
+    ],
+    "usedIn": [
+      "Smartphones",
+      "Phone and laptop chargers",
+      "TV remote controls",
+      "LED light bulbs",
+      "Computer motherboards",
+      "Washing machine control boards",
+      "Guitar effects pedals and amplifiers",
+      "Car engine control units",
+      "Electronic thermostats"
+    ],
+    "analogy": "A resistor is like a narrow section in a water pipe: the squeeze limits how much water (current) can get through, and the water pressure (voltage) drops across the narrow bit.",
+    "funFact": "There is such a thing as a 'zero-ohm resistor', marked with a single black band. It is basically a wire in a resistor's body, used as a jumper because the same robots that place resistors can place it on a circuit board.",
+    "howMade": "For leaded resistors, ceramic rods are coated with a film (metal is deposited in a vacuum; carbon is formed by 'cracking' a hydrocarbon gas at high temperature), metal caps are pressed on, and a laser cuts a spiral groove through the film to lengthen the current's path until the exact value is reached. Leads are then welded on, the body is lacquered and the colour code is printed. Chip resistors are made by screen-printing resistive paste onto large alumina sheets, firing them, laser-trimming each one, then snapping them apart and plating the ends.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "yes",
+      "magnetic": "some",
+      "recyclable": "hard",
+      "relativeCost": 1,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "ohm",
+      "ohms",
+      "resistance",
+      "colour code",
+      "color code",
+      "color bands",
+      "stripes",
+      "current limiting",
+      "SMD",
+      "chip resistor",
+      "nichrome",
+      "carbon film",
+      "metal film"
+    ],
+    "related": [
+      "capacitor",
+      "pcb",
+      "ceramic",
+      "copper",
+      "microchip",
+      "led"
+    ],
+    "quiz": [
+      {
+        "q": "What is the body of a typical film resistor made of?",
+        "choices": [
+          "Copper",
+          "Ceramic (alumina)",
+          "Rubber",
+          "Graphite pencil lead"
+        ],
+        "answer": 1,
+        "explain": "An insulating, heat-proof ceramic rod or tile carries the thin resistive film."
+      },
+      {
+        "q": "How do manufacturers fine-tune a film resistor to its exact value?",
+        "choices": [
+          "By painting more colour bands on it",
+          "By bending the leads",
+          "By cutting a spiral groove or notch into the film with a laser",
+          "By heating it until it shrinks"
+        ],
+        "answer": 2,
+        "explain": "The cut makes the current travel a longer, narrower path, raising the resistance to the target value."
+      },
+      {
+        "q": "What do the coloured stripes on a resistor tell you?",
+        "choices": [
+          "Its resistance value and tolerance",
+          "Which country made it",
+          "How hot it gets",
+          "Its expiry date"
+        ],
+        "answer": 0,
+        "explain": "Each colour stands for a digit, multiplier or tolerance under the standard colour code (IEC 60062)."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "A simple circuit: battery, wire, LED. Current shown as dots rushing too fast; the LED flashes and pops with a cartoon 'poof'.",
+        "caption": "Too much current can destroy delicate parts."
+      },
+      {
+        "scene": "A beige resistor with colour bands drops into the circuit. The dots slow down to a calm stream and the LED glows steadily.",
+        "caption": "A resistor limits the flow."
+      },
+      {
+        "scene": "The resistor body turns transparent and peels apart layer by layer: coloured paint bands, lacquer coat, then a grey film on a white ceramic rod. Labels pop up for each.",
+        "caption": "Paint, lacquer, resistive film, ceramic core."
+      },
+      {
+        "scene": "Close-up of the film: a laser beam spirals along the rod cutting a groove; a dotted line shows the current now winding around the spiral like a mountain road.",
+        "caption": "A laser-cut spiral makes the path longer and sets the exact value."
+      },
+      {
+        "scene": "Zoom to the ends: metal caps slide on, tin-coated copper wires attach with a spark (weld). Side panel shows a tiny flat chip resistor next to a grain of rice, with its layers labelled (alumina, ruthenium oxide, glass, nickel, tin).",
+        "caption": "Same idea, phone-sized: the chip resistor."
+      },
+      {
+        "scene": "Water pipe analogy: a wide pipe narrows into a pinch; water drops slow; the pinch is labelled 'resistor'.",
+        "caption": "Like a narrow section of pipe."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Vishay - Manufacturing Process for Fixed Film Resistors",
+        "url": "https://www.vishay.com/docs/20144/ffconst.pdf"
+      },
+      {
+        "title": "EEPower Resistor Guide - Metal Film Resistor",
+        "url": "https://eepower.com/resistor-guide/resistor-materials/metal-film-resistor"
+      },
+      {
+        "title": "EPCIA - Resistors (types and construction)",
+        "url": "https://www.eusemiconductors.eu/epcia/products/resistors"
+      },
+      {
+        "title": "IVEC / KOA - SMD resistors: thick film vs thin film",
+        "url": "https://www.ivec-cleve.de/en/smd-resistors-technical-differences"
+      },
+      {
+        "title": "Wikipedia - Electronic color code (IEC 60062)",
+        "url": "https://en.wikipedia.org/wiki/Electronic_color_code"
+      }
+    ]
+  },
+  {
+    "id": "capacitor",
+    "name": "Capacitor",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "capacitors",
+      "cap",
+      "condenser (old name)",
+      "MLCC",
+      "multilayer ceramic capacitor",
+      "electrolytic capacitor",
+      "film capacitor"
+    ],
+    "tagline": "A tiny tank that stores charge and releases it instantly.",
+    "summary": "A capacitor stores a small amount of electrical energy between two conductors separated by a thin insulator. In a circuit it smooths out bumpy voltages, supplies quick bursts of current to chips, filters out electrical noise, and blocks steady (DC) current while letting changing signals through.",
+    "madeOf": "Every capacitor is a sandwich: two conducting layers (electrodes) separated by an insulating layer called the dielectric. The three everyday types use different sandwiches. Multilayer ceramic capacitors (MLCCs), the tiny beige or brown blocks found by the hundreds in phones, stack hundreds of paper-thin layers of barium titanate ceramic with nickel electrodes in between, finished with copper, nickel and tin end terminals. Aluminium electrolytic capacitors (the little cans with a stripe on one side) roll up two aluminium foils with absorbent paper soaked in a liquid electrolyte; the insulator is an ultra-thin layer of aluminium oxide grown on the foil. Film capacitors roll up thin plastic film, usually polypropylene, coated with a whisper-thin layer of zinc or aluminium, then seal it in an epoxy-filled plastic box.",
+    "parts": [
+      {
+        "part": "Ceramic dielectric (MLCC)",
+        "material": "Barium titanate ceramic (or titanium/calcium-zirconate ceramics for high-stability types)",
+        "why": "Barium titanate can store far more charge per volume than almost any other insulator, so a capacitor smaller than a grain of rice can do a useful job."
+      },
+      {
+        "part": "Internal electrodes (MLCC)",
+        "material": "Nickel (older or special types use silver-palladium)",
+        "why": "Nickel conducts well, survives the 1000-1300 °C firing with the ceramic, and is much cheaper than the palladium it replaced."
+      },
+      {
+        "part": "End terminations (MLCC)",
+        "material": "Copper, then a nickel barrier, then a tin outer layer",
+        "why": "Copper connects all the inner electrodes, nickel stops the copper dissolving into molten solder, and tin makes soldering easy."
+      },
+      {
+        "part": "Foils and dielectric (electrolytic)",
+        "material": "High-purity aluminium foil, electrochemically etched, with a grown aluminium oxide layer",
+        "why": "Etching roughens the foil and boosts its surface area by up to about 200 times, and the oxide layer is extremely thin, both of which give lots of capacitance in a small can."
+      },
+      {
+        "part": "Electrolyte and spacer (electrolytic)",
+        "material": "Liquid electrolyte soaked into paper",
+        "why": "The liquid seeps into every microscopic pit of the etched foil to act as the second electrode; the paper holds the liquid and keeps the foils from touching."
+      },
+      {
+        "part": "Film dielectric (film capacitor)",
+        "material": "Polypropylene or polyester (PET) plastic film coated with nanometre-thin zinc or aluminium",
+        "why": "Polypropylene wastes very little energy, and the super-thin metal coating 'self-heals': if a spark punches through, the metal around the hole vaporises and isolates the fault."
+      },
+      {
+        "part": "Case",
+        "material": "Aluminium can with a rubbery seal and plastic sleeve (electrolytic); epoxy-filled plastic box (film); none for MLCCs",
+        "why": "The case keeps liquid electrolyte in and moisture out; MLCCs are solid ceramic so they need no extra packaging."
+      }
+    ],
+    "whyUsed": [
+      "Capacitance goes up with bigger electrode area, thinner insulators and better insulating materials, so each type is designed around one of these tricks: stacking (MLCC), etching (electrolytic) or rolling (film).",
+      "Ceramic MLCCs are tiny, cheap, solid and fast, which makes them ideal for parking right next to chips to deliver instant bursts of current.",
+      "Aluminium electrolytics store far more charge for the price, so they are used for bulk smoothing in power supplies, but they are polarised (they must be connected the right way round) and slowly dry out.",
+      "Film capacitors are very reliable and self-healing, so they are used for mains-voltage jobs and motors.",
+      "Common misconception: a capacitor is not a small battery. It stores energy in an electric field rather than in chemicals, so it charges and discharges in a flash but holds far less energy."
+    ],
+    "usedIn": [
+      "Smartphones",
+      "Laptops",
+      "Phone and laptop chargers",
+      "Flat-screen TVs",
+      "Cars and electric vehicles",
+      "Camera flashes",
+      "Ceiling fans and air-conditioner motors",
+      "Microwave ovens",
+      "Audio amplifiers and speakers",
+      "LED light bulbs"
+    ],
+    "analogy": "A capacitor is like a small water tower in a town's water system: it fills up when there's spare supply and instantly tops up the pressure when everyone turns on their taps at once.",
+    "funFact": "A single high-end smartphone contains around 1,000 tiny multilayer ceramic capacitors, and some electric cars with driver-assistance features use more than 10,000 of them.",
+    "howMade": "MLCCs are made by casting a ceramic slurry into thin sheets, printing nickel paste electrodes onto them, stacking hundreds of sheets, pressing and cutting them into chips, then firing them at 1000-1300 °C before adding and plating copper ends. Electrolytic capacitors are made by etching and oxidising aluminium foil, winding it with paper, soaking the roll in electrolyte and sealing it in an aluminium can. Film capacitors wind metallised plastic film into a roll, spray the ends with zinc to connect the layers, attach leads and seal the roll in epoxy.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "no",
+      "magnetic": "some",
+      "recyclable": "hard",
+      "relativeCost": 1,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "cap",
+      "MLCC",
+      "electrolytic",
+      "farad",
+      "microfarad",
+      "condenser",
+      "ceramic capacitor",
+      "film capacitor",
+      "store charge",
+      "smoothing",
+      "filter",
+      "bulging capacitor",
+      "supercapacitor"
+    ],
+    "related": [
+      "resistor",
+      "pcb",
+      "ceramic",
+      "aluminium",
+      "lithium-ion-battery",
+      "microchip"
+    ],
+    "quiz": [
+      {
+        "q": "In an aluminium electrolytic capacitor, what is the insulating layer?",
+        "choices": [
+          "The paper",
+          "A super-thin layer of aluminium oxide grown on the foil",
+          "The plastic sleeve",
+          "Air"
+        ],
+        "answer": 1,
+        "explain": "The oxide film grown on the etched anode foil is the dielectric; the paper just holds the liquid electrolyte."
+      },
+      {
+        "q": "Roughly how many tiny ceramic capacitors (MLCCs) are in a high-end smartphone?",
+        "choices": [
+          "About 10",
+          "About 50",
+          "About 1,000",
+          "About 1 million"
+        ],
+        "answer": 2,
+        "explain": "Murata and Taiyo Yuden both estimate about 1,000 MLCCs in a high-end phone."
+      },
+      {
+        "q": "How is a capacitor different from a battery?",
+        "choices": [
+          "It stores energy in an electric field, not in chemical reactions",
+          "It stores much more energy",
+          "It only works with lithium",
+          "It cannot be recharged"
+        ],
+        "answer": 0,
+        "explain": "That's why a capacitor charges and discharges almost instantly but holds far less energy than a battery."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "Two metal plates face each other with a thin gap. Plus signs gather on one plate, minus signs on the other, with field lines between them.",
+        "caption": "Two conductors, one thin insulator: that's a capacitor."
+      },
+      {
+        "scene": "A tiny beige MLCC sits next to a grain of sand for scale, then slices open like a layer cake showing hundreds of alternating ceramic (white) and nickel (grey) layers; the ends are labelled copper, nickel, tin.",
+        "caption": "Ceramic capacitor: hundreds of stacked layers."
+      },
+      {
+        "scene": "An aluminium can capacitor unrolls like a scroll: aluminium foil, paper soaked in liquid, second foil. A magnifier zooms into the foil showing a pitted, sponge-like surface coated in a thin oxide skin.",
+        "caption": "Electrolytic: rolled, etched aluminium foil."
+      },
+      {
+        "scene": "A plastic film strip gets a sparkly metal coat and is wound into a roll; a spark punches a hole and the metal around it vanishes, sealing the fault.",
+        "caption": "Film capacitors heal themselves."
+      },
+      {
+        "scene": "Water tower analogy: a town water tower fills slowly, then a crowd of houses all open taps at once and the tower keeps the pressure steady. Cut to a microchip next to a capacitor doing the same with electricity.",
+        "caption": "Like a water tower for electricity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Murata - Basics of capacitors, Lesson 3: How multilayer ceramic capacitors are made",
+        "url": "https://article.murata.com/en-global/article/basics-of-capacitors-3"
+      },
+      {
+        "title": "TDK Electronics - Aluminum Electrolytic Capacitors: General technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/185386/31a5416e653dd6e4e428b8208d65cc2e/pdf-generaltechnicalinformation.pdf"
+      },
+      {
+        "title": "Cornell Dubilier - Film Capacitor Primer",
+        "url": "https://www.cde.com/resources/downloads/Presentations/Film-Capacitors-AC-DC-Combined-2023.pdf"
+      },
+      {
+        "title": "Murata - MLCCs for 5G smartphones (about 1,000 MLCCs per phone)",
+        "url": "https://article.murata.com/en-us/article/mlcc-for-5g-smartphone-1"
+      },
+      {
+        "title": "Murata - Automotive MLCCs (3,000 to 10,000+ per vehicle)",
+        "url": "https://article.murata.com/en-global/article/automotive-mlcc-1"
+      }
+    ]
+  },
+  {
+    "id": "microchip",
+    "name": "Microchip",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "integrated circuit",
+      "IC",
+      "chip",
+      "silicon chip",
+      "processor",
+      "CPU",
+      "semiconductor",
+      "computer chip"
+    ],
+    "tagline": "Billions of microscopic switches carved into ultra-pure silicon.",
+    "summary": "A microchip (integrated circuit) is a small slice of silicon carrying millions to billions of microscopic switches called transistors, all wired together. Depending on its design it can calculate, store memories, process radio signals or control power. It is the 'brain' of nearly every electronic device.",
+    "madeOf": "The black rectangle you see on a circuit board is mostly packaging: the real chip is a thin slice of silicon (the 'die') hidden inside, often no bigger than a fingernail. The die is single-crystal silicon purified to about 99.999999999% ('eleven nines'), then 'doped' with tiny, controlled traces of elements such as boron or phosphorus to create the regions that make transistors work. On top, many microscopic layers of copper wiring, insulated by glass-like silicon oxide materials, connect the transistors. The die is glued onto a metal lead frame (usually a copper alloy), connected to it by hair-thin gold or copper bond wires (or by tiny solder bumps), and sealed in black epoxy plastic packed with finely ground silica.",
+    "parts": [
+      {
+        "part": "Die (the actual chip)",
+        "material": "Single-crystal silicon, ~99.999999999% pure",
+        "why": "Silicon is a semiconductor: its ability to conduct can be switched on and off, and it is made from abundant sand. Extreme purity is needed because even a few stray atoms change its electrical behaviour."
+      },
+      {
+        "part": "Doped regions",
+        "material": "Traces of boron (p-type) and phosphorus or arsenic (n-type) added to the silicon",
+        "why": "Phosphorus brings a spare electron and boron leaves a 'hole', so doping creates regions that carry current in different ways; where they meet, transistors and diodes can switch current."
+      },
+      {
+        "part": "Insulating layers",
+        "material": "Silicon dioxide (essentially glass) and 'low-k' variants",
+        "why": "Silicon forms its own excellent insulator simply by oxidising, keeping the billions of tiny wires and transistors from short-circuiting each other."
+      },
+      {
+        "part": "On-chip wiring (interconnects)",
+        "material": "Copper, with thin barrier layers to keep it out of the silicon",
+        "why": "Copper has about 40% less resistance than the aluminium it replaced in 1997-98, making chips faster and more reliable."
+      },
+      {
+        "part": "Bond wires",
+        "material": "Gold, copper or silver-alloy wire thinner than a hair",
+        "why": "Gold resists corrosion and bonds easily; copper is now used in most commercial chips because it conducts better and is far cheaper."
+      },
+      {
+        "part": "Lead frame / pins",
+        "material": "Copper alloy (or iron-nickel 'Alloy 42'), often plated",
+        "why": "Carries signals and power to the circuit board and pulls heat away from the die."
+      },
+      {
+        "part": "Package body",
+        "material": "Epoxy moulding compound filled with fused silica, coloured black with carbon black",
+        "why": "Epoxy is cheap and easy to mould around the delicate die; the silica filler makes it expand less with heat and absorb less moisture, and the black colour blocks light."
+      }
+    ],
+    "whyUsed": [
+      "Silicon is abundant (it comes from sand), forms a near-perfect crystal, and grows its own insulating oxide, an unbeatable combination for building transistors.",
+      "Doping lets engineers 'program' the material itself, creating p-type and n-type regions in exactly the right places.",
+      "Copper wiring conducts better and survives high current densities better than aluminium, so chips could keep shrinking.",
+      "Copper bond wires have largely replaced gold to save cost, while gold remains common where maximum reliability matters.",
+      "Silica-filled epoxy is a cheap, mouldable armour that matches the die's low heat expansion better than plain plastic."
+    ],
+    "usedIn": [
+      "Smartphones",
+      "Laptops and desktop computers",
+      "Cars (dozens of control units)",
+      "Bank cards with a chip",
+      "Washing machines",
+      "Microwave ovens",
+      "Smart TVs",
+      "Game consoles",
+      "Wi-Fi routers",
+      "Digital watches and fitness trackers"
+    ],
+    "analogy": "A microchip is like a city of billions of tiny light switches, connected by a multi-storey road network of copper wires stacked floor upon floor, all sealed inside a protective black box.",
+    "funFact": "Chip-grade silicon is purified to about 'eleven nines' (99.999999999%), roughly one foreign atom for every 100 billion silicon atoms, before the deliberate 'impurities' (dopants) are added back in carefully measured amounts.",
+    "howMade": "Purified silicon is melted in a quartz crucible and a seed crystal is slowly pulled out to grow a single-crystal ingot (the Czochralski method), which is sliced into polished wafers. In ultra-clean factories, the wafers go through hundreds of steps of light-patterning (photolithography), doping, depositing and etching to build transistors and stacked copper wiring. Finally the wafer is diced into individual dies, each die is glued to a lead frame, wired up, and encapsulated in moulded epoxy.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "semi",
+      "magnetic": "some",
+      "recyclable": "hard",
+      "relativeCost": 4,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "chip",
+      "IC",
+      "integrated circuit",
+      "processor",
+      "CPU",
+      "GPU",
+      "semiconductor",
+      "silicon",
+      "transistor",
+      "wafer",
+      "computer chip",
+      "memory chip"
+    ],
+    "related": [
+      "pcb",
+      "led",
+      "copper",
+      "glass",
+      "capacitor",
+      "resistor"
+    ],
+    "quiz": [
+      {
+        "q": "The black rectangle on a circuit board is mostly made of what?",
+        "choices": [
+          "Pure silicon",
+          "Epoxy plastic filled with silica",
+          "Carbon fibre",
+          "Rubber"
+        ],
+        "answer": 1,
+        "explain": "The silicon die is hidden inside a moulded epoxy package; the package is what you see."
+      },
+      {
+        "q": "Which metal replaced aluminium for the wiring inside chips in the late 1990s?",
+        "choices": [
+          "Gold",
+          "Iron",
+          "Copper",
+          "Tin"
+        ],
+        "answer": 2,
+        "explain": "IBM introduced copper interconnects in 1997; copper has about 40% less resistance than aluminium."
+      },
+      {
+        "q": "Why is silicon 'doped' with tiny amounts of boron or phosphorus?",
+        "choices": [
+          "To control how and where it conducts electricity",
+          "To make it shiny",
+          "To make it cheaper",
+          "To make it magnetic"
+        ],
+        "answer": 0,
+        "explain": "Dopants create n-type and p-type regions, which are the building blocks of transistors."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "A pile of sand morphs into a glowing silicon ingot being slowly pulled out of a crucible, then sliced like bread into shiny round wafers.",
+        "caption": "From sand to ultra-pure silicon wafers."
+      },
+      {
+        "scene": "A wafer covered in a grid of identical squares; zoom into one square, then into a tiny transistor shown as a light switch flicking on and off.",
+        "caption": "Each chip holds millions to billions of switches."
+      },
+      {
+        "scene": "Side cutaway of the die: silicon at the bottom with coloured dots (boron, phosphorus), then many floors of orange copper wires stacked like a multi-storey car park, separated by pale glass layers.",
+        "caption": "Doped silicon below, copper wiring above."
+      },
+      {
+        "scene": "The die drops onto a copper lead frame; hair-thin gold and copper wires arc from the die edges to the pins.",
+        "caption": "Bond wires connect the chip to its legs."
+      },
+      {
+        "scene": "Black epoxy flows over everything and hardens into the familiar chip package; it then lifts open like a lid to reveal the small die inside, with a label 'the real chip'.",
+        "caption": "The black box is armour; the chip hides inside."
+      }
+    ],
+    "sources": [
+      {
+        "title": "ROHM TechWeb - What are semiconductor raw materials?",
+        "url": "https://techweb.rohm.com/product/transistors-diodes/semiconductor-basics/17300"
+      },
+      {
+        "title": "IBM Heritage - Copper interconnects",
+        "url": "https://www.ibm.com/history/copper-interconnects"
+      },
+      {
+        "title": "Britannica - Integrated circuit: Fabricating ICs",
+        "url": "https://www.britannica.com/technology/integrated-circuit/Fabricating-ICs"
+      },
+      {
+        "title": "NASA NEPP - Body of Knowledge for Copper Wire Bonds",
+        "url": "https://nepp.nasa.gov/files/26611/2015-370-Rutkowski-Final-Paper-NEPPweb-Copper-Wire-Bonds-TN26444.pdf"
+      },
+      {
+        "title": "HyperPhysics - The Doping of Semiconductors",
+        "url": "https://hyperphysics.gsu.edu/hbase/solids/dope.html"
+      }
+    ]
+  },
+  {
+    "id": "led",
+    "name": "LED",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "light-emitting diode",
+      "LEDs",
+      "white LED",
+      "SMD LED",
+      "LED chip",
+      "diode"
+    ],
+    "tagline": "A crystal that turns electricity straight into light.",
+    "summary": "An LED (light-emitting diode) is a semiconductor crystal that gives off light when current flows through it in the right direction. Because it makes light directly instead of heating a wire until it glows, it uses far less energy and lasts much longer than an old-style bulb.",
+    "madeOf": "The heart of an LED is a tiny semiconductor chip, often smaller than a grain of sand. Blue, green and white LEDs use layers of gallium nitride (GaN) and indium gallium nitride (InGaN), usually grown on a sapphire (crystalline aluminium oxide) wafer; red and amber LEDs use other semiconductors. White LEDs are actually blue LEDs covered with a yellow-glowing phosphor powder, most commonly cerium-doped yttrium aluminium garnet (YAG:Ce), which turns some of the blue light into yellow so the mix looks white. The chip sits in a shiny, usually silver-plated copper or iron-alloy lead frame or reflector cup, is connected by a fine gold wire, and is sealed in clear epoxy (classic 5 mm LEDs) or silicone (most white and high-power LEDs).",
+    "parts": [
+      {
+        "part": "Light-emitting chip",
+        "material": "Gallium nitride with indium gallium nitride layers (blue, green, white); other compounds such as aluminium gallium indium phosphide for red",
+        "why": "In these crystals an electron releases its energy as a particle of light when it 'drops' across a gap in energy levels; the material's gap size sets the colour, and InGaN's gap gives blue light."
+      },
+      {
+        "part": "Substrate (growth wafer)",
+        "material": "Sapphire (crystalline aluminium oxide), sometimes silicon carbide or silicon",
+        "why": "Gallium nitride crystals have to be grown on something; sapphire is hard, heat-stable, transparent and affordable."
+      },
+      {
+        "part": "Phosphor (white LEDs)",
+        "material": "Cerium-doped yttrium aluminium garnet (YAG:Ce) powder, sometimes with added red phosphors",
+        "why": "It absorbs some of the blue light and re-emits yellow; blue + yellow looks white to our eyes. Extra red phosphor gives warmer, more natural-looking light."
+      },
+      {
+        "part": "Encapsulant / lens",
+        "material": "Clear epoxy resin (classic through-hole LEDs) or silicone (high-power and white LEDs)",
+        "why": "Protects the chip and wire and helps light escape; silicone resists heat and blue/UV light much better, so it doesn't yellow over time like epoxy can."
+      },
+      {
+        "part": "Lead frame / reflector cup",
+        "material": "Copper or iron alloy, usually silver-plated; or a white plastic or ceramic housing",
+        "why": "Carries current in, pulls heat away from the chip, and the shiny silver surface reflects light forward."
+      },
+      {
+        "part": "Bond wire",
+        "material": "Gold wire thinner than a hair",
+        "why": "Gold doesn't corrode and bonds reliably to the tiny chip contacts."
+      }
+    ],
+    "whyUsed": [
+      "Each semiconductor has a built-in energy 'step' that fixes the colour of light, so choosing the material chooses the colour without any filters.",
+      "Using one efficient blue chip plus a phosphor is the simplest and most efficient way to make white light, which is why nearly all white LED bulbs work this way.",
+      "Silicone encapsulants handle heat and intense blue light far better than epoxy, keeping white LEDs clear for years.",
+      "Silver plating reflects more light than other metals, but it can tarnish black in sulphur-rich air, so some rugged LEDs avoid it.",
+      "Common misconception: there is no 'white' semiconductor. A white LED is a blue LED wearing a yellow phosphor coat."
+    ],
+    "usedIn": [
+      "LED light bulbs",
+      "Phone screen backlights and camera flashes",
+      "TV backlights",
+      "Traffic lights",
+      "Car headlights and brake lights",
+      "Bike lights and torches",
+      "TV remote controls (infrared LEDs)",
+      "Charger and power indicator lights",
+      "Christmas lights",
+      "Stadium screens and billboards"
+    ],
+    "analogy": "An LED is like a waterfall for electrons: each electron tumbles down a fixed-height step inside the crystal and, as it lands, throws off a tiny flash of light. A taller step gives bluer light; a shorter step gives redder light.",
+    "funFact": "Red and green LEDs existed for decades, but a bright, efficient blue LED took about 30 years more to crack. Its inventors, Isamu Akasaki, Hiroshi Amano and Shuji Nakamura, won the 2014 Nobel Prize in Physics because blue LEDs made white LED lighting possible.",
+    "howMade": "Ultra-thin layers of gallium nitride and indium gallium nitride are grown atom-layer by atom-layer onto sapphire wafers from hot gases (a process called MOCVD), then the wafer is patterned with metal contacts and cut into thousands of tiny chips. Each chip is glued into a lead frame or reflector cup, wired up with gold wire, coated with phosphor if it will be white, and sealed in epoxy or silicone.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "semi",
+      "magnetic": "some",
+      "recyclable": "hard",
+      "relativeCost": 2,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "diode",
+      "light bulb",
+      "LED bulb",
+      "light",
+      "gallium nitride",
+      "GaN",
+      "phosphor",
+      "blue LED",
+      "white light",
+      "lamp",
+      "indicator light"
+    ],
+    "related": [
+      "microchip",
+      "pcb",
+      "reflector",
+      "glass",
+      "copper",
+      "polycarbonate"
+    ],
+    "quiz": [
+      {
+        "q": "How do most white LEDs make white light?",
+        "choices": [
+          "A white semiconductor",
+          "A blue LED chip plus a yellow-glowing phosphor",
+          "Heating a tiny wire",
+          "Mixing gases"
+        ],
+        "answer": 1,
+        "explain": "The phosphor turns some blue light into yellow, and blue + yellow looks white to us."
+      },
+      {
+        "q": "Which semiconductor family is behind blue LEDs?",
+        "choices": [
+          "Gallium nitride (GaN/InGaN)",
+          "Silicon",
+          "Copper oxide",
+          "Carbon"
+        ],
+        "answer": 0,
+        "explain": "Indium gallium nitride layers on gallium nitride produce efficient blue light."
+      },
+      {
+        "q": "Why do many modern LEDs use silicone instead of epoxy around the chip?",
+        "choices": [
+          "It's cheaper",
+          "It's magnetic",
+          "It resists heat and blue light without yellowing",
+          "It glows by itself"
+        ],
+        "answer": 2,
+        "explain": "Silicone's strong silicon-oxygen bonds hold up far better to heat and short-wavelength light."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "An old incandescent bulb glows orange with heat waves rising off it; beside it an LED bulb glows cool white with a small 'less energy' meter.",
+        "caption": "Light without the heat-glow."
+      },
+      {
+        "scene": "Zoom into a 5 mm LED: the clear dome turns see-through, showing two metal legs, a little reflector cup and a tiny chip with a gold wire arching over it. Labels pop up.",
+        "caption": "Inside: chip, gold wire, reflector, clear dome."
+      },
+      {
+        "scene": "Inside the chip: layered stripes labelled GaN and InGaN on a sapphire base. Little electron balls tumble down a step and each releases a blue flash.",
+        "caption": "Electrons drop down a step and release light."
+      },
+      {
+        "scene": "A yellow phosphor coat is sprayed over the blue chip; blue arrows go in, some come out blue, some turn yellow; together they merge into a white beam.",
+        "caption": "Blue + yellow phosphor = white."
+      },
+      {
+        "scene": "Timeline card: red LED (1960s), green, then a long gap, then blue (1990s) with a Nobel medal (2014).",
+        "caption": "Blue took 30 years and won a Nobel Prize."
+      }
+    ],
+    "sources": [
+      {
+        "title": "NobelPrize.org - The Nobel Prize in Physics 2014: Popular information",
+        "url": "https://www.nobelprize.org/prizes/physics/2014/popular-information/"
+      },
+      {
+        "title": "Stanley Electric - Technical Note: Basic Structure of LEDs",
+        "url": "https://www.stanley-electric.com/pdf/en/products/support/TN001_e.pdf"
+      },
+      {
+        "title": "Broadcom Application Note 5288 - Silicone Encapsulation for LEDs",
+        "url": "https://docs.broadcom.com/doc/AV02-0681EN"
+      },
+      {
+        "title": "Light Converting Inorganic Phosphors for White LEDs (PMC review)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5445896"
+      },
+      {
+        "title": "ams OSRAM - Chemical compatibility of LEDs (lead frame silver plating)",
+        "url": "https://look.ams-osram.com/m/399b39183ef36c94/original/Chemical-compatibility-of-LEDs.pdf"
+      }
+    ]
+  },
+  {
+    "id": "lithium-ion-battery",
+    "name": "Lithium-ion battery",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "Li-ion",
+      "Li-ion battery",
+      "LIB",
+      "rechargeable battery",
+      "lithium battery (loosely)",
+      "18650",
+      "LiPo / lithium-polymer (pouch type)",
+      "phone battery",
+      "EV battery"
+    ],
+    "tagline": "Lithium ions shuttle back and forth to store your energy.",
+    "summary": "A lithium-ion battery stores energy chemically and releases it as electricity, and it can be recharged hundreds to thousands of times. Lithium ions move from one electrode to the other through a liquid inside the cell, while electrons are forced to take the long way round through your device, powering it.",
+    "madeOf": "A lithium-ion cell is a tightly rolled or stacked sandwich of very thin sheets. The positive electrode (cathode) is a lithium-containing metal oxide powder, such as lithium cobalt oxide (LCO, common in phones and laptops), nickel-manganese-cobalt oxide (NMC, common in electric cars) or lithium iron phosphate (LFP, cheaper and very durable), coated onto aluminium foil. The negative electrode (anode) is mostly graphite, the same kind of carbon as pencil 'lead', coated onto copper foil. Between them is a porous plastic separator (polyethylene and/or polypropylene) soaked in an electrolyte: a lithium salt (usually LiPF6) dissolved in flammable organic carbonate solvents. Everything is sealed in a steel or aluminium can or a plastic-coated aluminium pouch. A key point: the lithium is stored as ions inside these materials, not as lithium metal.",
+    "parts": [
+      {
+        "part": "Cathode (positive electrode)",
+        "material": "Lithium metal oxides: LCO (lithium cobalt oxide), NMC (nickel-manganese-cobalt), NCA, or LFP (lithium iron phosphate)",
+        "why": "Their crystal structures have spaces that can soak up and release lithium ions at a high voltage. The recipe is a trade-off: cobalt-rich types pack lots of energy, LFP is cheaper, safer and longer-lived but holds a bit less."
+      },
+      {
+        "part": "Anode (negative electrode)",
+        "material": "Graphite (sometimes blended with silicon)",
+        "why": "Graphite is made of stacked carbon sheets, and lithium ions can slip between the layers when charging without the material swelling much, which makes recharging very repeatable."
+      },
+      {
+        "part": "Cathode current collector",
+        "material": "Aluminium foil, about 10-25 micrometres thick",
+        "why": "Aluminium is light, cheap, conductive and doesn't corrode at the high voltage of the positive side."
+      },
+      {
+        "part": "Anode current collector",
+        "material": "Copper foil, about 6-20 micrometres thick",
+        "why": "Aluminium would react with lithium at the negative side's low voltage, so the heavier but stable copper is used there."
+      },
+      {
+        "part": "Electrolyte",
+        "material": "Lithium hexafluorophosphate (LiPF6) salt dissolved in organic carbonates (e.g. ethylene carbonate, dimethyl carbonate)",
+        "why": "It lets lithium ions travel between the electrodes while blocking electrons; organic solvents (not water) are needed because water would break down at these voltages. The downside: they are flammable."
+      },
+      {
+        "part": "Separator",
+        "material": "Microporous polyethylene and/or polypropylene film, often ceramic-coated",
+        "why": "Keeps the electrodes from touching (a short circuit) while its tiny pores let ions through. In 'shutdown' separators the polyethylene melts if the cell overheats, closing the pores and stopping the current."
+      },
+      {
+        "part": "Casing",
+        "material": "Nickel-plated steel can (cylindrical cells), aluminium can, or aluminium-plastic laminate pouch",
+        "why": "Seals out air and moisture, which would react with the electrolyte; pouches save weight and fit thin phones."
+      }
+    ],
+    "whyUsed": [
+      "Lithium is the lightest metal and gives up an electron very readily, so lithium-ion cells store more energy per kilogram than older rechargeable types.",
+      "Storing lithium as ions inside graphite and metal oxides (instead of as reactive lithium metal) is what made rechargeable lithium batteries safe enough to sell.",
+      "Aluminium on the positive side and copper on the negative side are each the cheapest metal that stays stable at that electrode's voltage.",
+      "Different cathode recipes let manufacturers pick energy (NMC, LCO), cost and long life (LFP), or a mix, for each product.",
+      "Common misconception: lithium-ion batteries don't contain lithium metal. (Non-rechargeable 'lithium' coin and AA batteries do; they are a different type.)"
+    ],
+    "usedIn": [
+      "Smartphones",
+      "Laptops and tablets",
+      "Electric cars",
+      "E-bikes and e-scooters",
+      "Cordless power tools",
+      "Wireless earbuds",
+      "Smartwatches",
+      "Home solar battery storage",
+      "Camera drones",
+      "Electric toothbrushes"
+    ],
+    "analogy": "A lithium-ion battery is like two multi-storey car parks (the graphite and the metal oxide) with a ticket barrier between them: charging drives the lithium 'cars' into the graphite car park, and using the battery lets them drive back, while their 'passengers' (electrons) must take the long road through your phone to rejoin them, powering it on the way.",
+    "funFact": "Early rechargeable lithium batteries used a lithium-metal electrode and could catch fire. Akira Yoshino's 1985 breakthrough was to replace the lithium metal with a carbon material that holds lithium ions instead. Sony began selling the first commercial lithium-ion batteries in 1991, and Yoshino, John Goodenough and Stanley Whittingham shared the 2019 Nobel Prize in Chemistry.",
+    "howMade": "The electrode powders are mixed with a conductive carbon and a binder into a paint-like slurry, coated onto long rolls of aluminium and copper foil, dried, pressed and cut into strips. The strips are wound or stacked with separator film, put into a can or pouch, filled with electrolyte in an extremely dry room, and sealed. Each cell is then slowly charged for the first time ('formation'), which grows a thin protective layer on the graphite, before testing.",
+    "props": {
+      "density_g_cm3": null,
+      "meltingPoint_C": null,
+      "conductsElectricity": "yes",
+      "magnetic": "some",
+      "recyclable": "sometimes",
+      "relativeCost": 3,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "battery",
+      "phone battery",
+      "laptop battery",
+      "EV battery",
+      "car battery",
+      "rechargeable",
+      "lithium",
+      "Li-ion",
+      "LiPo",
+      "18650",
+      "power bank",
+      "cell",
+      "NMC",
+      "LFP",
+      "graphite"
+    ],
+    "related": [
+      "aluminium",
+      "copper",
+      "polyethylene",
+      "pencil",
+      "capacitor",
+      "pcb"
+    ],
+    "quiz": [
+      {
+        "q": "Does a lithium-ion battery contain lithium metal?",
+        "choices": [
+          "Yes, a solid block of it",
+          "No, the lithium is stored as ions inside graphite and metal oxides",
+          "Only when fully charged it becomes pure metal by design",
+          "Yes, as a liquid"
+        ],
+        "answer": 1,
+        "explain": "Removing reactive lithium metal and storing lithium ions instead is what made the battery practical and safer."
+      },
+      {
+        "q": "Why is copper foil (not aluminium) used on the negative (graphite) side?",
+        "choices": [
+          "Copper is lighter",
+          "Copper is magnetic",
+          "Aluminium would react with lithium at that electrode's low voltage",
+          "Aluminium is too expensive"
+        ],
+        "answer": 2,
+        "explain": "Aluminium forms a lithium-aluminium alloy at the anode's voltage, so stable copper is used there."
+      },
+      {
+        "q": "What is the job of the thin plastic separator?",
+        "choices": [
+          "Keep the electrodes from touching while letting ions pass",
+          "Store the energy",
+          "Make the battery waterproof",
+          "Generate heat"
+        ],
+        "answer": 0,
+        "explain": "Its tiny pores let lithium ions through but stop a short circuit between the electrodes."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "A phone battery pouch peels open and a long ribbon unrolls across the screen like a carpet, revealing a layered strip.",
+        "caption": "Inside: a rolled-up sandwich of thin sheets."
+      },
+      {
+        "scene": "The strip is shown in cross-section with labels: aluminium foil, grey cathode powder (NMC / LFP / LCO), white porous separator, black graphite, copper foil.",
+        "caption": "Metal oxide on aluminium, graphite on copper."
+      },
+      {
+        "scene": "Charging: little lithium-ion balls (with + signs) swim through the separator into the graphite layers, sliding between them like books onto shelves. Electrons travel round through an external wire with a plug icon.",
+        "caption": "Charging packs lithium ions into graphite."
+      },
+      {
+        "scene": "Discharging: the ions swim back to the metal oxide while electrons flow through a phone screen that lights up.",
+        "caption": "Using it lets them flow back, powering your device."
+      },
+      {
+        "scene": "A myth-buster card: 'Contains lithium metal?' with a big cross, showing ions instead of a metal lump. Then a Nobel medal labelled 2019.",
+        "caption": "Lithium ions, not lithium metal."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Battery University - BU-205: Types of Lithium-ion",
+        "url": "http://www.batteryuniversity.com/article/bu-205-types-of-lithium-ion"
+      },
+      {
+        "title": "Sandia / DOE Energy Storage Handbook - Chapter 3: Lithium-Ion Batteries",
+        "url": "https://www.sandia.gov/ess-ssl/wp-content/uploads/2021/03/ESHB-Ch3_Lithium-Batteries_Preger.pdf"
+      },
+      {
+        "title": "JEOL - Lithium Ion Battery (why copper foil at the anode)",
+        "url": "https://www.jeol.com/solutions/battery/lib.php"
+      },
+      {
+        "title": "NobelPrize.org - Nobel Prize in Chemistry 2019: Popular information",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2019/popular-information/"
+      },
+      {
+        "title": "Oak Ridge National Laboratory - Operation, Manufacturing, and Supply Chain of Li-ion Batteries for EVs",
+        "url": "https://info.ornl.gov/sites/publications/Files/Pub146947.pdf"
+      }
+    ]
+  },
+  {
+    "id": "pcb",
+    "name": "Printed circuit board",
+    "kind": "object",
+    "category": "Electronics",
+    "aka": [
+      "PCB",
+      "circuit board",
+      "printed wiring board",
+      "PWB",
+      "motherboard",
+      "logic board",
+      "FR-4 board",
+      "PCBA (when assembled)"
+    ],
+    "tagline": "A fiberglass sandwich with copper roads connecting every component.",
+    "summary": "A printed circuit board is the flat, usually green board that holds and connects all the electronic parts in a device. Instead of loose wires, it has flat copper 'tracks' bonded to an insulating board, so components soldered onto it are wired together neatly, reliably and cheaply.",
+    "madeOf": "A PCB is a layered sandwich. The core is FR-4: woven glass-fibre cloth soaked in flame-retardant epoxy resin and hardened (the 'FR' stands for flame retardant). Thin copper foil is bonded to one or both sides (or to many inner layers) and etched away to leave the copper tracks. On top goes the solder mask, a thin polymer coating that gives most boards their green colour, then the silkscreen, printed white ink labels. Exposed copper pads get a protective finish such as a coat of solder or a thin layer of nickel and gold. Finally, components are attached with solder, today usually a lead-free tin-silver-copper alloy such as SAC305 (96.5% tin, 3% silver, 0.5% copper). Cheap gadgets sometimes use a brown paper-and-phenolic-resin board (FR-2) instead of fiberglass.",
+    "parts": [
+      {
+        "part": "Core (substrate)",
+        "material": "FR-4: woven E-glass fibre cloth in flame-retardant epoxy resin",
+        "why": "Glass fibre makes the board stiff, strong and dimensionally stable; epoxy binds it and insulates; the flame retardant means a fault won't keep the board burning."
+      },
+      {
+        "part": "Copper tracks and planes",
+        "material": "Copper foil, typically about 35 micrometres thick ('1 oz' copper), etched into a pattern",
+        "why": "Copper is one of the best and most affordable conductors and is easy to etch into fine lines."
+      },
+      {
+        "part": "Plated holes (vias)",
+        "material": "Copper plated inside drilled holes",
+        "why": "They connect tracks on different layers, like lift shafts between the floors of a building."
+      },
+      {
+        "part": "Solder mask",
+        "material": "Thin epoxy-based polymer coating, usually green",
+        "why": "Insulates and protects the copper from oxidation, and stops molten solder from bridging between nearby tracks."
+      },
+      {
+        "part": "Silkscreen",
+        "material": "Printed ink (usually white, epoxy or acrylic based)",
+        "why": "Labels where each part goes (R4, C12, +/-), helping assembly and repair."
+      },
+      {
+        "part": "Pad surface finish",
+        "material": "Tin-based solder coating (HASL), or ENIG: nickel topped with a very thin layer of gold",
+        "why": "Keeps bare copper pads from tarnishing so that solder bonds well; gold gives a flat, corrosion-proof surface."
+      },
+      {
+        "part": "Solder joints",
+        "material": "Lead-free solder such as SAC305 (96.5% tin, 3% silver, 0.5% copper), melting at about 217-220 °C",
+        "why": "It melts low enough not to damage parts yet forms strong, conductive joints; it replaced toxic tin-lead solder under rules such as the EU's RoHS directive."
+      }
+    ],
+    "whyUsed": [
+      "FR-4 balances strength, electrical insulation, heat resistance and low cost better than almost any alternative, which is why it is the default board material.",
+      "Copper foil can be etched into tracks finer than a hair and stacked in many layers, packing complex wiring into a small space.",
+      "Solder mask and silkscreen make automated soldering faster and more reliable and help humans repair the board.",
+      "Lead-free solders like SAC305 avoid lead's toxicity while still melting at a manageable temperature.",
+      "Common misconception: circuit boards aren't naturally green. FR-4 itself is a pale, translucent yellowish material; the colour comes from the solder mask, which can be any colour."
+    ],
+    "usedIn": [
+      "Computer motherboards",
+      "Smartphones",
+      "TVs",
+      "Game controllers and consoles",
+      "Washing machines and dishwashers",
+      "Car dashboards and control units",
+      "Wi-Fi routers",
+      "Smoke alarms",
+      "Electronic toys",
+      "Hobby boards like Arduino and Raspberry Pi"
+    ],
+    "analogy": "A PCB is like a city map printed on a plate: the copper tracks are the roads, the components are the buildings, the solder mask is the kerb that keeps traffic on the road, and the silkscreen is the street signs.",
+    "funFact": "The classic 'circuit board green' isn't the board at all. FR-4 fiberglass is a pale, translucent yellowish material; the green comes from the solder mask, and boards can just as easily be red, blue, black, white or purple.",
+    "howMade": "Layers of glass cloth soaked in epoxy are pressed together with copper foil under heat to make a copper-clad laminate. A light-sensitive coating and a photo-mask mark where tracks should stay, and chemicals etch away the rest of the copper; holes are drilled and plated with copper to link layers. The board is then coated with solder mask, printed with silkscreen, finished on its pads, and later loaded with components that are soldered in a reflow oven or a wave of molten solder.",
+    "props": {
+      "density_g_cm3": 1.85,
+      "meltingPoint_C": null,
+      "conductsElectricity": "yes",
+      "magnetic": "no",
+      "recyclable": "sometimes",
+      "relativeCost": 2,
+      "strength": null,
+      "weight": null
+    },
+    "searchKeywords": [
+      "circuit board",
+      "motherboard",
+      "green board",
+      "FR4",
+      "FR-4",
+      "fiberglass",
+      "copper traces",
+      "solder",
+      "solder mask",
+      "soldering",
+      "PCBA",
+      "electronics board",
+      "logic board"
+    ],
+    "related": [
+      "copper",
+      "glass",
+      "microchip",
+      "resistor",
+      "capacitor",
+      "led",
+      "lithium-ion-battery"
+    ],
+    "quiz": [
+      {
+        "q": "What gives most circuit boards their green colour?",
+        "choices": [
+          "The copper",
+          "The fiberglass",
+          "The solder mask coating",
+          "Chlorophyll"
+        ],
+        "answer": 2,
+        "explain": "FR-4 itself is pale yellowish; the green comes from the solder mask, which can be other colours too."
+      },
+      {
+        "q": "What does 'FR' in FR-4 stand for?",
+        "choices": [
+          "Fibre Reinforced",
+          "Flame Retardant",
+          "Fast Response",
+          "Free Resin"
+        ],
+        "answer": 1,
+        "explain": "FR-4 is flame retardant: the board stops burning on its own (UL 94 V-0 rating)."
+      },
+      {
+        "q": "What is SAC305 solder mostly made of?",
+        "choices": [
+          "Tin",
+          "Lead",
+          "Silver",
+          "Aluminium"
+        ],
+        "answer": 0,
+        "explain": "SAC305 is 96.5% tin with 3% silver and 0.5% copper, a lead-free alloy."
+      }
+    ],
+    "storyboard": [
+      {
+        "scene": "A tangle of loose wires connecting parts (a 'rat's nest') morphs into a neat flat green board with tidy copper lines.",
+        "caption": "From messy wires to a printed board."
+      },
+      {
+        "scene": "The board splits apart vertically like a layer cake: woven glass cloth soaked in amber epoxy (core), shiny copper sheets on each side, green coat, white labels. Each layer gets a label.",
+        "caption": "Fiberglass + epoxy, copper, solder mask, silkscreen."
+      },
+      {
+        "scene": "A copper sheet is covered by a stencil; acid 'eats' away the uncovered copper, leaving glowing copper roads.",
+        "caption": "Etching turns copper sheets into tracks."
+      },
+      {
+        "scene": "Holes are drilled and their walls fill with copper, connecting a top-layer road to a bottom-layer road like a lift shaft.",
+        "caption": "Plated holes connect the layers."
+      },
+      {
+        "scene": "Components drop onto pads with grey solder paste; the board rides through an oven, the paste melts into shiny joints (label: SAC305, 96.5% tin, 3% silver, 0.5% copper, melts ~217 °C).",
+        "caption": "Lead-free solder locks everything in place."
+      },
+      {
+        "scene": "City-map analogy: the board zooms out into a top-down city where tracks are roads, chips are buildings, labels are street signs.",
+        "caption": "A city map for electricity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "SparkFun - PCB Basics: Composition",
+        "url": "https://learn.sparkfun.com/tutorials/pcb-basics/composition"
+      },
+      {
+        "title": "US EPA - Flame Retardants in Printed Circuit Boards, Ch. 2: FR-4 Laminates",
+        "url": "https://www.epa.gov/sites/default/files/2015-08/documents/pcb_final_report.pdf"
+      },
+      {
+        "title": "AIM Solder - SAC305 Lead-free Solder Alloy datasheet",
+        "url": "https://www.aimsolder.com/wp-content/uploads/alloy_sac305_tds.pdf"
+      },
+      {
+        "title": "Printed circuit boards: Basic board materials (IDC Technologies)",
+        "url": "https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Printed_circuit_boards_Basic_board_materials.pdf"
+      },
+      {
+        "title": "Wikipedia - FR-4",
+        "url": "https://en.wikipedia.org/wiki/FR-4"
+      }
+    ]
+  }
+]
