@@ -32,7 +32,7 @@ const PT = (x, y, s, a = "") => `<text x="${x}" y="${y}" ${a} ${/\bfill=/.test(a
 const W = (s, px) => Math.round(s.length * px + 18);
 /* lower third: name + datasheet line */
 const LT = (name, sub, t = .8, out = "") => { const w = Math.max(W(name.toUpperCase(), 11.2), W(sub, 7.1));
-  return `<g ${IN(t, "wipe", `data-d=".4" ${out ? `data-out="${out}"` : ""}`)}><rect x="32" y="282" width="3" height="46" fill="${ORG}"/><rect x="35" y="282" width="${w}" height="46" fill="${INK}" opacity=".88"/>
+  return `<g ${IN(t, "wipe", `data-d=".4" ${out ? `data-out="${out}"` : ""}`)} data-sfx="draw"><rect x="32" y="282" width="3" height="46" fill="${ORG}"/><rect x="35" y="282" width="${w}" height="46" fill="${INK}" opacity=".88"/>
   <text x="47" y="303" fill="#fff" ${COND} font-weight="700" font-size="19" letter-spacing=".04em">${xml(name.toUpperCase())}</text><text x="47" y="320" fill="#c9ced3" ${MONO} font-size="11.5">${xml(sub)}</text></g>`; };
 /* numbered callout: marker at (x,y), elbow to (ex,ey), then horizontal to lx, label chip beyond lx */
 const CO = (n, x, y, ex, ey, lx, label, t, out = "", paper = false) => {
@@ -40,12 +40,12 @@ const CO = (n, x, y, ex, ey, lx, label, t, out = "", paper = false) => {
   if (!left && lx + w + 4 > 628) lx = 628 - w - 4; if (left && lx - w - 4 < 12) lx = 12 + w + 4;
   const cx = left ? lx - w : lx, ang = Math.atan2(ey - y, ex - x);
   const sx = x + Math.cos(ang) * 11, sy = y + Math.sin(ang) * 11, o = out ? `data-out="${out}"` : "";
-  return `<g ${IN(t, "grow", `data-d=".3" ${o}`)}><circle cx="${x}" cy="${y}" r="11" fill="${INK}" fill-opacity=".6" stroke="${ORG}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="#fff" ${MONO} font-size="12.5">${n}</text></g>
+  return `<g ${IN(t, "grow", `data-d=".3" ${o}`)} data-sfx="marker"><circle cx="${x}" cy="${y}" r="11" fill="${INK}" fill-opacity=".6" stroke="${ORG}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="#fff" ${MONO} font-size="12.5">${n}</text></g>
   <path d="M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex} ${ey}H${lx}" fill="none" stroke="${paper ? INKP : "#fff"}" stroke-width="1.5" ${IN(t + .2, "draw", `data-d=".4" ${o}`)}/>
   <g ${IN(t + .55, "fade", `data-d=".25" ${o}`)}><circle cx="${lx}" cy="${ey}" r="2.5" fill="${paper ? INKP : "#fff"}"/><rect x="${cx + (left ? -4 : 4)}" y="${ey - 13}" width="${w}" height="26" fill="${INK}"/><text x="${cx + (left ? 5 : 13)}" y="${ey + 5}" fill="#fff" ${COND} font-size="15.5">${xml(label)}</text></g>`; };
 const CHAP = (n, title) => `<rect width="640" height="360" fill="${INK}"/><text x="48" y="150" fill="${ORG}" ${MONO} font-size="14" ${IN(.1)}>${n}</text>
-  <text x="48" y="194" fill="#fff" ${COND} font-weight="700" font-size="38" ${IN(.25, "up")}>${xml(title)}</text><path d="M48 214H592" stroke="#5a6168" stroke-width="1" ${IN(.4, "draw", 'data-d=".5"')}/>`;
-const flash = (x, y, t, r = 16) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ORG}" opacity=".55" ${IN(t, "grow", `data-d=".2" data-out="${t + .5}"`)}/>`;
+  <text x="48" y="194" fill="#fff" ${COND} font-weight="700" font-size="38" ${IN(.25, "up")} data-sfx="chapter">${xml(title)}</text><path d="M48 214H592" stroke="#5a6168" stroke-width="1" ${IN(.4, "draw", 'data-d=".5"')}/>`;
+const flash = (x, y, t, r = 16) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ORG}" opacity=".55" ${IN(t, "grow", `data-d=".2" data-out="${t + .5}"`)} data-sfx="flash"/>`;
 const dots = (path, n, per, col, r = 4.5, extra = "") => Array.from({ length: n }, (_, i) => `<circle r="${r}" fill="${col}" data-move="${path}" data-period="${per}" data-off="${(i / n).toFixed(3)}" ${extra}/>`).join("");
 const cubes = (x0, y0, cols, rows, s) => { let o = ""; const h = .866 * s; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const cx = x0 + c * 2 * h + (r % 2) * h, cy = y0 + r * 1.5 * s;
   o += `<path d="M${cx} ${cy - s}L${cx + h} ${cy - s / 2}L${cx} ${cy}L${cx - h} ${cy - s / 2}Z" fill="#ff8a70"/><path d="M${cx - h} ${cy - s / 2}L${cx} ${cy}L${cx} ${cy + s}L${cx - h} ${cy + s / 2}Z" fill="#c8301f"/><path d="M${cx} ${cy}L${cx + h} ${cy - s / 2}L${cx + h} ${cy + s / 2}L${cx} ${cy + s}Z" fill="#7d150d"/>`; } return o; };
@@ -75,8 +75,8 @@ V.resistor = { title: "How a resistor works", poster: 4.5, scenes: [
  { d: 8, cap: "A laser cuts a spiral groove through the film. The current has to wind around it, and the longer path sets the exact value.", svg: PAPER("FIG. 2 · LASER TRIMMING", "EL-14") +
    `<path id="lz" d="M150 70H490" fill="none"/><rect x="120" y="140" width="400" height="70" rx="6" fill="#d9dcdf" stroke="${INKP}" stroke-width="1.5"/>` +
    Array.from({ length: 22 }, (_, i) => { const x = 146 + i * 16; return `<path d="M${x} 141L${x + 14} 209" stroke="${INKP}" stroke-width="2" ${IN((.5 + i * .17).toFixed(2), "fade", 'data-d=".15"')}/>`; }).join("") +
-   `<g data-move="#lz" data-period="3.8" data-from=".4" data-once data-in=".3" data-out="4.4"><rect x="-15" y="-42" width="30" height="26" fill="${INKP}"/><path d="M0-16V70" stroke="${ORG}" stroke-width="2.5"/></g>` +
-   `<path id="zz" d="M120 175${Array.from({ length: 23 }, (_, i) => `L${138 + i * 16} ${i % 2 ? 150 : 200}`).join("")}L520 175" fill="none" stroke="${ORG}" stroke-width="1.5" stroke-dasharray="3 4" ${IN(4.5)}/>` + dots("#zz", 7, 5, ORG, 4.5, 'data-in="4.6"') +
+   `<g data-move="#lz" data-period="3.8" data-from=".4" data-once data-in=".3" data-out="4.4" data-sfx="laser"><rect x="-15" y="-42" width="30" height="26" fill="${INKP}"/><path d="M0-16V70" stroke="${ORG}" stroke-width="2.5"/></g>` +
+   `<path id="zz" d="M120 175${Array.from({ length: 23 }, (_, i) => `L${138 + i * 16} ${i % 2 ? 150 : 200}`).join("")}L520 175" fill="none" stroke="${ORG}" stroke-width="1.5" stroke-dasharray="3 4" ${IN(4.5)}/>` + dots("#zz", 7, 5, ORG, 4.5, 'data-in="4.6" data-sfx="hum" data-sfx-d="3"') +
    CO(1, 230, 70, 200, 40, 160, "Laser cuts a spiral", .9, "4.4", true) + CO(2, 410, 205, 440, 270, 480, "Current takes the long way", 5, "", true) },
  { d: 6.5, cap: "Phones use chip resistors smaller than a grain of rice: a ceramic base, a printed film and nickel-and-tin ends.", svg: PLATE(P + "resistor-3.jpg", "1 1.12 -20 10",
    CO(1, 312, 168, 352, 228, 420, "Chip resistor, about 1 mm long", 1.2)) + LT("Chip resistor", "alumina · ruthenium oxide · glass · Ni + Sn", 2.6) },
@@ -123,7 +123,7 @@ V.reflector = { title: "How a reflector works", poster: 4, scenes: [
 
 /* ---------- ident and end slate ---------- */
 function ident(v, no) {
-  const chars = [...no].map((c, i) => `<text x="${48 + i * 10.8}" y="132" fill="${ORG}" ${MONO} font-size="18" ${IN((.15 + i * .06).toFixed(2), "fade", 'data-d=".05"')}>${xml(c)}</text>`).join("");
+  const chars = [...no].map((c, i) => `<text x="${48 + i * 10.8}" y="132" fill="${ORG}" ${MONO} font-size="18" ${IN((.15 + i * .06).toFixed(2), "fade", 'data-d=".05"')} data-sfx="type">${xml(c)}</text>`).join("");
   let ticks = ""; for (let x = 48; x <= 592; x += 8) ticks += `M${x} 196V${(x - 48) % 40 ? 191 : 186}`;
   return { d: 2.4, cap: v.title, svg: `<rect width="640" height="360" fill="${INK}"/>${chars}
     <text x="48" y="172" fill="#fff" ${COND} font-weight="700" font-size="32" ${IN(.6, "up")}>${xml(v.title)}</text>
@@ -131,34 +131,89 @@ function ident(v, no) {
     <g ${IN(1.1, "wipe", 'data-d=".4"')}><rect x="48" y="214" width="30" height="12" fill="#e3d2b0"/><rect x="52" y="214" width="4" height="12" fill="#7a4a1c"/><rect x="59" y="214" width="4" height="12" fill="#c0392b"/><rect x="66" y="214" width="4" height="12" fill="#e67e22"/><rect x="73" y="214" width="3" height="12" fill="#c9a43a"/>
     <text x="88" y="224.5" fill="#c9ced3" ${COND} font-weight="700" font-size="13" letter-spacing=".14em">MATERIALS EXPLORER</text></g>` };
 }
-function slate(v, credits) {
-  const list = credits.filter(c => /img\/v\//.test(c.file)).slice(0, 6);
+function slate(v, credits, bed) {
+  const list = credits.filter(c => /img\/v\//.test(c.file)).slice(0, 5), m = credits.find(c => c.file === bed);
   return { d: 3.2, cap: "Photo credits", svg: `<rect width="640" height="360" fill="${INK}"/><text x="48" y="74" fill="${ORG}" ${MONO} font-size="12" ${IN(.1)}>PHOTOS</text>
     ${list.map((c, i) => `<text x="48" y="${100 + i * 20}" fill="#c9ced3" ${MONO} font-size="11" ${IN((.2 + i * .08).toFixed(2))}>${xml(((c.creator || "Unknown") + " / " + (c.license || "")).slice(0, 80))}</text>`).join("")}
+    ${m ? `<text x="48" y="232" fill="${ORG}" ${MONO} font-size="12" ${IN(.5)}>MUSIC</text><text x="48" y="254" fill="#c9ced3" ${MONO} font-size="11" ${IN(.6)}>${xml(((m.title || "") + " / " + (m.creator || "") + " / " + (m.license || "")).slice(0, 84))}</text>` : ""}
     <path d="M48 286H592" stroke="#5a6168" ${IN(.3, "draw", 'data-d=".6"')}/><text x="48" y="312" fill="#fff" ${COND} font-weight="700" font-size="18" ${IN(.6)}>Materials Explorer · NanPan</text>` };
 }
 
+/* ---------- sound ----------
+   Effects fire from elements carrying data-sfx="name" (at their data-in time; data-sfx-d = seconds for loops like hum).
+   Files: audio/sfx/<name>.mp3 and audio/music/bed-<n>.mp3. Any missing file just stays silent. */
+const SND = (() => {
+  let ctx = null, master, sfxG, musG, uiG, muted = false, mus = null, token = 0;
+  const buf = {}, loading = {};
+  try { muted = localStorage.getItem("mx-muted") === "1"; } catch (e) { /* storage may be blocked */ }
+  const path = n => `audio/sfx/${n}.mp3`;
+  function init() {
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    try { ctx = new AC(); } catch (e) { return false; }
+    master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
+    sfxG = ctx.createGain(); sfxG.gain.value = .5; sfxG.connect(master);
+    musG = ctx.createGain(); musG.gain.value = .32; musG.connect(master);
+    uiG = ctx.createGain(); uiG.gain.value = .28; uiG.connect(master);
+    return true;
+  }
+  function load(p) {
+    if (!ctx) return Promise.resolve(null);
+    if (!loading[p]) loading[p] = fetch(p).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+      .then(a => new Promise((res, rej) => ctx.decodeAudioData(a, res, rej))).then(b => (buf[p] = b)).catch(() => null);
+    return loading[p];
+  }
+  function fx(name, dur, bus) {
+    if (!ctx || muted) return; const b = buf[path(name)]; if (!b) { load(path(name)); return; }
+    const s = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime; s.buffer = b; s.connect(g); g.connect(bus || sfxG);
+    if (dur) { s.loop = true; g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + .15); g.gain.setValueAtTime(1, now + Math.max(.2, dur - .3)); g.gain.linearRampToValueAtTime(0, now + dur); s.start(); s.stop(now + dur + .05); }
+    else s.start();
+  }
+  function stopMusic(f = .4) {
+    token++; if (!mus || !ctx) return; const { s, g } = mus, now = ctx.currentTime; mus = null;
+    g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0, now + f); s.stop(now + f + .05);
+  }
+  function music(p, offset) {
+    stopMusic(.2); if (!ctx) return; const my = ++token;
+    load(p).then(b => { if (!b || my !== token) return;
+      const s = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime; s.buffer = b; s.loop = true;
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + .8); s.connect(g); g.connect(musG); s.start(0, offset % b.duration); mus = { s, g }; });
+  }
+  function setMuted(m) {
+    muted = !!m; try { localStorage.setItem("mx-muted", muted ? "1" : "0"); } catch (e) { /* ignore */ }
+    if (ctx) master.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, .03);
+    document.dispatchEvent(new CustomEvent("mx-mute", { detail: muted }));
+  }
+  const preload = names => names.forEach(n => load(path(n)));
+  return { init, preload, fx, music, stopMusic, setMuted, isMuted: () => muted, ui: n => { if (init()) fx(n, 0, uiG); } };
+})();
+const FILM_SFX = ["wipe", "marker", "draw", "type", "laser", "flash", "hum", "chapter"];
+const bedFor = id => `audio/music/bed-${[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 3 + 1}.mp3`;
+
 /* ---------- player ---------- */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SPK = on => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${on ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'}</svg>`;
 const ICON = { play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>', again: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 1.5v7l-4.5-3.5z" fill="currentColor"/></svg>' };
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-const WIPE = `<path id="wp" d="M0 0H644" fill="none"/><rect x="-2" width="3" height="360" fill="${ORG}" data-move="#wp" data-period=".4" data-once data-out=".42"/>`;
+const WIPE = `<path id="wp" d="M0 0H644" fill="none"/><rect x="-2" width="3" height="360" fill="${ORG}" data-move="#wp" data-period=".4" data-once data-out=".42" data-sfx="wipe"/>`;
 const length = id => V[id] ? V[id].scenes.reduce((s, x) => s + x.d, 0) + 2.4 + 3.2 : 0;
 
 function mount(box, id, opts = {}) {
   const v = V[id]; if (!v || !box) return;
-  const scenes = [ident(v, opts.no || ""), ...v.scenes, slate(v, opts.credits || [])];
+  const bed = bedFor(id), scenes = [ident(v, opts.no || ""), ...v.scenes, slate(v, opts.credits || [], bed)];
   const total = scenes.reduce((s, x) => s + x.d, 0), starts = scenes.map((_, i) => scenes.slice(0, i).reduce((s, x) => s + x.d, 0));
-  let t = Math.min(2.4 + (v.poster || 2), total), playing = false, last = 0, si = -1, els = [], started = false;
+  let t = Math.min(2.4 + (v.poster || 2), total), playing = false, last = 0, si = -1, els = [], started = false, evs = [], prevLt = 0, skip = true;
   box.innerHTML = `<div class="vid"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Film: ${xml(v.title)}"></svg>
     <button class="bigplay" type="button" aria-label="Play film: ${xml(v.title)}">${ICON.play}<span>Watch the film · ${fmt(total)}</span></button></div>
     <p class="vcap" aria-live="polite"></p>
     <div class="vctl"><button class="vpp" type="button" aria-label="Play">${ICON.play}</button>
     <div class="vch">${scenes.map((s, i) => `<button type="button" data-i="${i}" style="flex:${s.d}" aria-label="Scene ${i + 1} of ${scenes.length}"><i></i></button>`).join("")}</div>
-    <span class="vtime"></span></div></div>`;
-  const svg = box.querySelector("svg"), cap = box.querySelector(".vcap"), pp = box.querySelector(".vpp"), big = box.querySelector(".bigplay"), time = box.querySelector(".vtime"), chs = [...box.querySelectorAll(".vch button")];
+    <span class="vtime"></span><button class="vmute" type="button" aria-label="Sound" aria-pressed="${!SND.isMuted()}">${SPK(!SND.isMuted())}</button></div></div>`;
+  const svg = box.querySelector("svg"), cap = box.querySelector(".vcap"), pp = box.querySelector(".vpp"), big = box.querySelector(".bigplay"), time = box.querySelector(".vtime"), chs = [...box.querySelectorAll(".vch button")], mute = box.querySelector(".vmute");
   function setScene(i) {
-    si = i; svg.innerHTML = DEFS + scenes[i].svg + (i ? WIPE : ""); cap.textContent = scenes[i].cap;
+    si = i; svg.innerHTML = DEFS + scenes[i].svg + (i ? WIPE : ""); cap.textContent = scenes[i].cap; prevLt = -.001;
+    const seen = new Set(); evs = [...svg.querySelectorAll("[data-sfx]")].map(el => ({ t: +(el.dataset.in || 0), n: el.dataset.sfx, d: +(el.dataset.sfxD || 0) }))
+      .filter(e => { const k = e.n + "@" + e.t; if (seen.has(k)) return false; seen.add(k); return true; });
     els = [...svg.querySelectorAll("[data-in],[data-out],[data-move],[data-blink],[data-fx],[data-kb]")].map(el => {
       const d = el.dataset, o = { el, d, base: el.hasAttribute("opacity") ? +el.getAttribute("opacity") : 1, inT: +(d.in || 0), D: reduce ? .001 : +(d.d || .6), fx: d.fx || "fade" };
       if (d.move) { o.path = svg.querySelector(d.move); o.len = o.path ? o.path.getTotalLength() : 0; }
@@ -172,6 +227,9 @@ function mount(box, id, opts = {}) {
     let i = 0; while (i < starts.length - 1 && t >= starts[i + 1]) i++;
     if (i !== si) setScene(i);
     const lt = t - starts[i], sd = scenes[i].d;
+    if (skip) { prevLt = lt; skip = false; }
+    if (playing) for (const e of evs) if (e.t > prevLt && e.t <= lt) SND.fx(e.n, e.d);
+    prevLt = lt;
     for (const o of els) {
       const { el, d, inT, D, fx } = o;
       if (o.kb) { const [s0, s1, dx, dy] = o.kb, p = reduce ? 0 : sine(clamp(lt / sd)); el.style.transform = `translate(${dx * p}px,${dy * p}px) scale(${s0 + (s1 - s0) * p})`; if (!d.in) continue; }
@@ -194,20 +252,24 @@ function mount(box, id, opts = {}) {
     chs.forEach((c, j) => { c.querySelector("i").style.width = (j < i ? 100 : j > i ? 0 : clamp(lt / scenes[j].d) * 100) + "%"; c.toggleAttribute("aria-current", j === i); });
   }
   function loop(now) {
-    if (!playing) return; if (!box.isConnected) { playing = false; return; }
+    if (!playing) return; if (!box.isConnected) { playing = false; SND.stopMusic(); return; }
     t += Math.min(.1, (now - last) / 1000); last = now;
     if (t >= total) { t = total - .001; stop(true); }
     render(); if (playing) requestAnimationFrame(loop);
   }
-  function play() { if (!started) t = 0; started = true; playing = true; last = performance.now(); big.hidden = true; pp.innerHTML = ICON.pause; pp.setAttribute("aria-label", "Pause"); requestAnimationFrame(loop); }
-  function stop(ended) { playing = false; pp.innerHTML = ended ? ICON.again : ICON.play; pp.setAttribute("aria-label", ended ? "Replay" : "Play"); }
+  function play() { if (!started) t = 0; started = true; playing = true; skip = true;
+    if (SND.init()) { SND.preload(FILM_SFX); SND.music(bed, t); } last = performance.now(); big.hidden = true; pp.innerHTML = ICON.pause; pp.setAttribute("aria-label", "Pause"); requestAnimationFrame(loop); }
+  function stop(ended) { playing = false; SND.stopMusic(ended ? 1.5 : .3); pp.innerHTML = ended ? ICON.again : ICON.play; pp.setAttribute("aria-label", ended ? "Replay" : "Play"); }
   pp.addEventListener("click", () => playing ? stop() : (t >= total - .01 ? (t = 0, play()) : play()));
   big.addEventListener("click", () => { play(); pp.focus({ preventScroll: true }); });
-  chs.forEach((c, j) => c.addEventListener("click", () => { started = true; big.hidden = true; t = starts[j] + .001; render(); if (!playing) play(); }));
-  box._seek = s => { started = true; big.hidden = true; t = Math.max(0, Math.min(total - .001, s)); render(); };
+  chs.forEach((c, j) => c.addEventListener("click", () => { started = true; big.hidden = true; t = starts[j] + .001; skip = true; render(); if (!playing) play(); }));
+  const syncMute = () => { const on = !SND.isMuted(); mute.innerHTML = SPK(on); mute.setAttribute("aria-pressed", on); mute.setAttribute("aria-label", on ? "Sound on: mute" : "Sound off: unmute"); };
+  mute.addEventListener("click", () => { SND.init(); SND.setMuted(!SND.isMuted()); });
+  document.addEventListener("mx-mute", () => { if (box.isConnected) syncMute(); }); syncMute();
+  box._seek = s => { started = true; big.hidden = true; t = Math.max(0, Math.min(total - .001, s)); skip = true; render(); };
   render();
 }
-window.MXV = { title: id => V[id] ? V[id].title : "", has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length,
+window.MXV = { sound: SND, title: id => V[id] ? V[id].title : "", has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length,
   /* films in films/<id>.js call MXV.define(id, kit => ({ title, poster, scenes })) */
   define: (id, make) => { V[id] = make(KIT); },
 };

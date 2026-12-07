@@ -27,5 +27,9 @@ film_ids = {i.replace("_", "-") for i in film_ids}
 film_src = open("videos.js").read() + "".join(open(f).read() for f in glob.glob("films/*.js"))
 used = set(re.findall(r'([\w-]+-\d)\.jpg', film_src))
 video = [c for c in video if c["entry"] in film_ids and os.path.basename(c["file"])[:-4] in used]
-json.dump(main + video, open("credits.json", "w"), ensure_ascii=False, indent=1)
+audio = []
+for f in ("audio/credits-audio.json", "audio/credits-music.json"):
+    if os.path.exists(f):
+        audio += [c for c in json.load(open(f)) if os.path.exists(c["file"])]
+json.dump(main + video + audio, open("credits.json", "w"), ensure_ascii=False, indent=1)
 print(sum(1 for e in data if "photo" in e), "entries with photos;", len(main) + len(video), "credits")

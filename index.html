@@ -195,6 +195,9 @@ ol.src a{overflow-wrap:anywhere}
 .vch{display:flex;gap:4px;flex:1}
 .vch button{height:44px;border:0;padding:0;cursor:pointer;display:flex;align-items:center;min-width:10px;background:linear-gradient(#3a4148,#3a4148) center/100% 4px no-repeat}
 .vch i{display:block;height:4px;background:#ff7a3d;width:0}
+.vmute{width:44px;height:44px;border:1px solid #3a4148;border-radius:2px;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.vmute[aria-pressed=false]{color:#a3a9b0}
+.snd{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:2px 0;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}
 .vtime{color:#a3a9b0;font-family:var(--mono);font-size:13px;white-space:nowrap}
 footer{background:#121619;color:#b9bfc5;font-size:15px}
 footer .w{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:40px}
@@ -207,7 +210,7 @@ footer a{color:#d6dade;display:block;padding:3px 0}
 </style>
 </head>
 <body>
-<div class="util"><div class="w"><span><span id="count">25</span> objects in the collection</span><span>Materials Explorer · by NanPan</span></div></div>
+<div class="util"><div class="w"><span><span id="count">25</span> objects in the collection</span><span><button type="button" class="snd" id="snd" aria-pressed="true"><i class="ph ph-speaker-high" aria-hidden="true"></i><span>Sound on</span></button> · Materials Explorer · by NanPan</span></div></div>
 <header class="mast"><div class="w">
   <a class="logo" href="#"><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x=".5" y=".5" width="33" height="15" rx="7.5" fill="#e3d2b0" stroke="#a88a5a"/><rect x="7" y="1" width="3" height="14" fill="#7a4a1c"/><rect x="13" y="1" width="3" height="14" fill="#c0392b"/><rect x="19" y="1" width="3" height="14" fill="#e67e22"/><rect x="26" y="1" width="3" height="14" fill="#c9a43a"/></svg>Materials Explorer</a>
   <nav class="main" aria-label="Main"><a href="#metals">Metals</a><a href="#plastics">Plastics</a><a href="#electronics">Electronics</a><a href="#everyday">Everyday &amp; Construction</a><a href="#films">Films</a><a href="#about">About</a></nav>
@@ -387,7 +390,7 @@ function detail(e){
     ${rel.length?`<div class="side"><h3>Related objects</h3><div class="rows">${rel.map(r=>row(BY[r],esc(BY[r].category))).join("")}</div></div>`:""}
     ${next.length?`<div class="side"><h3>Up next</h3><div class="rows">${next.map(r=>row(r,"Film · "+fmt(MXV.length(r.id)))).join("")}</div></div>`:""}
   </aside></div></div>`;
-  if(v)MXV.mount(document.getElementById("vbox"),e.id,{no:e._no,credits:CREDITS.filter(x=>x.entry===e.id)});
+  if(v)MXV.mount(document.getElementById("vbox"),e.id,{no:e._no,credits:CREDITS.filter(x=>x.entry===e.id||/^audio\/music\//.test(x.file))});
 }
 
 /* ---------- routing ---------- */
@@ -407,19 +410,26 @@ document.addEventListener("click",ev=>{
   const a=ev.target.closest('a[href^="#"]');
   if(a){const h=a.getAttribute("href").slice(1);if(!BY[h]){q.value="";cat="All"}if(BY[h]&&!location.hash.slice(1))lastId=h;if(("#"+h)===location.hash||(!h&&!location.hash)){ev.preventDefault();route()}return}
   const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.f||b.dataset.reg||b.dataset.day||b.dataset.tab)ui("click");
+  if(b.id==="hp"||b.id==="hn")ui("slide");
+  if(b.id==="snd"){const S=window.MXV&&MXV.sound;if(S){S.init();S.setMuted(!S.isMuted());if(!S.isMuted())ui("click")}return}
   if(b.dataset.f){cat=b.dataset.f;results();return}
   if(b.dataset.q){q.value=b.dataset.q;goSearch();return}
   if(b.id==="allc"){cat="All";results();return}
   if(b.dataset.reg){reg=b.dataset.reg==="1";home();document.querySelector(`[data-reg="${b.dataset.reg}"]`).focus();return}
   if(b.dataset.day){dayTab=b.dataset.day;home();document.querySelector(`[data-day="${b.dataset.day}"]`).focus();return}
   if(b.dataset.tab){const k=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",t===b));document.querySelectorAll("[role=tabpanel][id^=p-]").forEach(p=>p.hidden=p.id!=="p-"+k);return}
-  if(b.dataset.c&&b.closest(".qa")){const box=b.closest(".qa"),e=BY[location.hash.slice(1)],x=e.quiz[+box.dataset.qi];box.querySelectorAll(".choices button").forEach((o,j)=>{o.classList.toggle("ok",j===x.answer);o.classList.toggle("no",o===b&&j!==x.answer);o.disabled=true});box.querySelector(".why").hidden=false;return}
+  if(b.dataset.c&&b.closest(".qa")){const box=b.closest(".qa"),e=BY[location.hash.slice(1)],x=e.quiz[+box.dataset.qi];box.querySelectorAll(".choices button").forEach((o,j)=>{o.classList.toggle("ok",j===x.answer);o.classList.toggle("no",o===b&&j!==x.answer);o.disabled=true});box.querySelector(".why").hidden=false;ui(+b.dataset.c===x.answer?"correct":"wrong");return}
   if(b.id==="cite"){const e=BY[location.hash.slice(1)];const t=`“${e.name}” (${e._no}). Materials Explorer, by NanPan. Accessed ${new Date().toLocaleDateString()}.`;try{navigator.clipboard.writeText(t).then(()=>{b.innerHTML='<i class="ph ph-check"></i> Copied'},()=>{b.textContent=t})}catch(x){b.textContent=t}return}
 });
 q.addEventListener("input",goSearch);
 document.getElementById("sf").addEventListener("submit",ev=>{ev.preventDefault();const r=search(q.value);if(q.value.trim()&&r.list.length&&!r.all)location.hash=r.list[0].e.id});
 document.addEventListener("keydown",ev=>{if(ev.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();q.focus()}});
 window.addEventListener("hashchange",route);
+function ui(n){try{window.MXV&&MXV.sound.ui(n)}catch(x){}}
+function syncSnd(){const S=window.MXV&&MXV.sound,b=document.getElementById("snd");if(!S||!b)return;const on=!S.isMuted();b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound on":"Sound off";b.querySelector("i").className="ph "+(on?"ph-speaker-high":"ph-speaker-x")}
+document.addEventListener("mx-mute",syncSnd);syncSnd();
+document.addEventListener("pointerdown",()=>{const S=window.MXV&&MXV.sound;if(S&&S.init())S.preload(["click","slide","correct","wrong"])},{once:true});
 
 Promise.all([fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch("credits.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,cr])=>{
   DATA=d;CREDITS=cr;
