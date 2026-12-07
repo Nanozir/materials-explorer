@@ -22,7 +22,7 @@ MXV.define("lithium-ion-battery", k => { const { PLATE, PAPER, PT, LT, CO, CHAP,
 
   /* FIG. 3: graphite shelves with ions parked between them */
   let shelves = ""; for (let i = 0; i < 4; i++) shelves += `<rect x="380" y="${102 + i * 22}" width="180" height="9" fill="${GRAPH}"/>`;
-  const parked = [[410, 122], [470, 122], [530, 122], [440, 144], [500, 144], [410, 166], [470, 166], [530, 166]].map(([x, y], i) => ionAt(x, y - 2, (2.2 + i * .08).toFixed(2), 5.5)).join("");
+  const parked = [[410, 122], [470, 122], [530, 122], [440, 144], [500, 144], [410, 166], [470, 166], [530, 166]].map(([x, y], i) => ionAt(x, y - 4.5, (2.2 + i * .08).toFixed(2), 5.5)).join("");
   const tick = (x, yr, label, t) => `<g ${IN(t, "up")}><path d="M${x} 272V284" stroke="${INKP}" stroke-width="1.5"/><text x="${x}" y="266" text-anchor="middle" fill="${ORG}" ${MONO} font-size="14" font-weight="700">${yr}</text><text x="${x}" y="300" text-anchor="middle" fill="${INKP}" ${MONO} font-size="10.5">${xml(label)}</text></g>`;
 
   /* FIG. 4: two multi-storey car parks and a ticket barrier */
@@ -102,20 +102,20 @@ MXV.define("lithium-ion-battery", k => { const { PLATE, PAPER, PT, LT, CO, CHAP,
     `<g ${IN(1.4, "grow", 'data-d=".3"')}><path d="M112 92L196 178M196 92L112 178" stroke="${ORG}" stroke-width="6"/></g>` +
     `<g ${IN(1.8, "fade")}>${shelves}</g>${parked}` +
     PT(470, 206, "Lithium ions, held in graphite", `text-anchor="middle" font-size="17" font-weight="700" ${IN(2.7)}`) +
-    `<g ${IN(3.4)} ${MONO} font-size="11" fill="${INKP}"><text x="48" y="232">Non-rechargeable 'lithium' coin and AA batteries do contain lithium metal.</text><text x="48" y="247">They are a different type.</text></g>
+    `<g ${IN(3.4)} ${MONO} font-size="11" fill="${INKP}"><text x="48" y="229">Non-rechargeable 'lithium' coin and AA batteries do contain lithium metal.</text><text x="48" y="243">They are a different type.</text></g>
     <path d="M60 278H580" stroke="${INKP}" stroke-width="1" ${IN(4, "draw", 'data-d=".6"')}/>` +
     tick(140, "1985", "Yoshino: carbon, not Li metal", 4.3) + tick(330, "1991", "Sony sells the first", 4.8) + tick(520, "2019", "Nobel Prize in Chemistry", 5.3) },
 
-  { d: 7.5, cap: "Two car parks: charging parks lithium 'cars' in the graphite one. In use they drive back, and electron passengers take the long road.", svg: PAPER("FIG. 4 · CAR-PARK ANALOGY", NO) +
+  { d: 7.5, cap: "Two car parks: charging parks lithium 'cars' in the graphite one. In use they drive back; electron passengers take the long road.", svg: PAPER("FIG. 4 · CAR-PARK ANALOGY", NO) +
     `<path d="M40 262H600" stroke="${INKP}" stroke-width="1.5"/>${park(70)}${park(430).replace(`M430 262V116H570`, `M570 262V116H430`).replace(`M570 116V262`, `M430 116V262`)}
     <rect x="316" y="226" width="8" height="36" fill="${INKP}"/><path d="M320 230L356 200" stroke="${ORG}" stroke-width="4"/>
     ${carPaths}<path id="lroad" d="M500 116V84H140V116" fill="none"/><path d="M500 116V84H140V116" fill="none" stroke="${INKP}" stroke-width="1.5" stroke-dasharray="5 4" ${IN(4.2, "draw", 'data-d=".6"')}/>` +
     cars1 + cars2 + dots("#lroad", 6, 2.6, ORG, 4, 'data-in="4.8"') +
     `<g ${IN(4.2, "fade")}><rect x="306" y="62" width="28" height="44" fill="${PAPER_C}" stroke="${INKP}" stroke-width="2"/><rect x="310" y="67" width="20" height="32" fill="none" stroke="${INKP}" stroke-width="1"/></g>
     <rect x="310" y="67" width="20" height="32" fill="${ORG}" opacity=".85" ${IN(5, "fade", 'data-d=".4"')}/>
-    <text x="350" y="78" fill="${INKP}" ${MONO} font-size="11" ${IN(4.6)}>passengers = electrons</text>
+    <text x="350" y="72" fill="${INKP}" ${MONO} font-size="11" ${IN(4.6)}>passengers = electrons</text>
     <text x="320" y="160" text-anchor="middle" fill="${INKP}" ${MONO} font-size="11" ${IN(1)}>cars = lithium ions</text>` +
     PT(140, 290, "Metal-oxide car park", `text-anchor="middle" font-size="16" ${IN(.4)}`) + PT(320, 290, "Ticket barrier = separator", `text-anchor="middle" font-size="16" ${IN(.6)}`) + PT(500, 290, "Graphite car park", `text-anchor="middle" font-size="16" ${IN(.4)}`) +
     `<g ${IN(.3, "up", 'data-out="3.9"')}><text x="48" y="44" fill="${ORG}" ${MONO} font-size="13">1</text>${PT(66, 44, "Charging: the cars drive into the graphite car park", 'font-size="18"')}</g>
-    <g ${IN(4, "up")}><text x="48" y="44" fill="${ORG}" ${MONO} font-size="13">2</text>${PT(66, 44, "In use: the cars drive back; passengers take the long road", 'font-size="18"')}</g>` }
+    <g ${IN(4.2, "up")}><text x="48" y="44" fill="${ORG}" ${MONO} font-size="13">2</text>${PT(66, 44, "In use: the cars drive back; passengers take the long road", 'font-size="18"')}</g>` }
   ] }; });

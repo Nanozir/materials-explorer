@@ -18,7 +18,7 @@ MXV.define("led", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots, cu
 
   /* FIG. 1: section through a 5 mm LED */
   const EPOXY = "M222 252V240H232V148A88 88 0 0 1 408 148V240H418V252Z";
-  const ANODE = "M258 140H280V226H270V318H262V226H258Z";
+  const ANODE = "M258 140H280V226H270V340H262V226H258Z";   /* the anode leg is the longer one */
   const CATH = "M290 160H300L328 196H352L380 160H390V226H378V318H370V226H290Z";   /* lead frame with the reflector cup */
   const WIRE = "M340 186C338 112 280 104 269 140";
 
@@ -86,7 +86,7 @@ MXV.define("led", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots, cu
     PT(40, 310, "The size of the material's energy gap sets the colour. InGaN's gives blue.", `font-size="17" ${IN(4.4, "up")}`) },
 
   { d: 6, cap: "Each colour needs its own crystal. Choosing the material chooses the colour, so no filters are needed.", svg: PLATE(P + "led-2.jpg", "1.1 1.03 8 -4",
-    CO(1, 183, 116, 230, 40, 250, "Blue: InGaN crystal", 1) + CO(2, 405, 116, 420, 300, 450, "Red: another crystal", 2.4)) },
+    CO(1, 183, 116, 230, 40, 250, "Blue: InGaN crystal", 1) + CO(2, 405, 116, 360, 300, 340, "Red: AlGaInP crystal", 2.4)) },
 
   { d: 8, cap: "There is no white semiconductor. A white LED is a blue LED under a yellow phosphor: blue plus yellow looks white.", svg: PAPER("FIG. 3 · WHITE LED", NO) +
     `<path d="M100 290V236H130L156 270H224L250 236H280V290Z" fill="${PAPER_C}"/><path d="M100 290V236H130L156 270H224L250 236H280V290Z" fill="url(#hMetal)" stroke="${INKP}" stroke-width="1.5"/>
