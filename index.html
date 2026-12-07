@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materials Explorer</title>
-<meta name="claude:search" content="A collection website about what everyday materials and objects are made of: metals, plastics, electronics parts and building materials, each with a catalogue number, real photos, a datasheet, a short documentary-style film and sources. Search for anything, such as a reflector or a resistor, or browse by category. Like a museum's online collection crossed with an electronics parts catalogue.">
+<meta name="claude:search" content="A collection website about what everyday materials and objects are made of: metals, plastics, electronics parts and building materials, each with a catalogue number, real photos, a datasheet, short documentary-style films with sound and music, and sources. Search for anything, such as a reflector or a resistor, or browse by category. Like a museum's online collection crossed with an electronics parts catalogue.">
 <meta name="author" content="NanPan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,9 +218,9 @@ footer a{color:#d6dade;display:block;padding:3px 0}
 </div></header>
 <main id="view"><div class="w sec"><p class="lab" id="status" aria-live="polite">Loading the collection…</p></div></main>
 <footer><div class="w">
-  <div><b>Materials Explorer</b><p>What everyday things are made of, and why. Facts are checked against the sources listed on every record; photos are credited under each image and on the About page.</p><p style="margin-top:10px">Made by NanPan.</p></div>
+  <div><b>Materials Explorer</b><p>What everyday things are made of, and why. Facts are checked against the sources listed on every record; photos, sounds and music are credited on the About page.</p><p style="margin-top:10px">Made by NanPan.</p></div>
   <div><b>Collection</b><a href="#metals">Metals</a><a href="#plastics">Plastics &amp; Polymers</a><a href="#electronics">Electronics</a><a href="#everyday">Everyday &amp; Construction</a></div>
-  <div><b>More</b><a href="#films">Films</a><a href="#about">About and image credits</a></div>
+  <div><b>More</b><a href="#films">Films</a><a href="#about">About and credits</a></div>
 </div></footer>
 <script src="videos.js"></script>
 <script src="films/capacitor.js"></script>
@@ -349,7 +349,7 @@ function about(){
   view.innerHTML=crumbs(["About"])+`<div class="w sec"><div class="det" style="padding-top:0"><div class="panel"><h1>About this collection</h1>
   <p>Materials Explorer is a personal project by NanPan about what everyday things are made of, and why those materials were chosen. Every record was researched from at least two sources (encyclopedias, university pages, manufacturers and industry bodies), then checked again by a separate fact-checking pass. Sources are listed on each record.</p>
   <p>Catalogue numbers follow the drawer: ME for metals, PL for plastics and polymers, EL for electronics and EC for everyday and construction materials. The little stripes beside each number spell it out in the resistor colour code.</p>
-  <h2 style="margin-top:12px">Image credits</h2><div class="scroll"><table><thead><tr><th>Image</th><th>Title and creator</th><th>Licence</th></tr></thead><tbody>${CREDITS.map(c=>`<tr><td class="mono">${esc(c.file)}</td><td><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.title||"Untitled")}</a>${c.creator?" by "+esc(c.creator):""}</td><td>${c.license_url?`<a href="${esc(c.license_url)}" target="_blank" rel="noopener">${esc(c.license)}</a>`:esc(c.license)}</td></tr>`).join("")||'<tr><td colspan="3">No photos yet.</td></tr>'}</tbody></table></div></div>
+  <h2 style="margin-top:12px">Image, sound and music credits</h2><div class="scroll"><table><thead><tr><th>File</th><th>Title and creator</th><th>Licence</th></tr></thead><tbody>${CREDITS.map(c=>`<tr><td class="mono">${esc(c.file)}</td><td><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.title||"Untitled")}</a>${c.creator?" by "+esc(c.creator):""}${c.attribution?`<br><span class="lab">${esc(c.attribution)}</span>`:""}</td><td>${c.license_url?`<a href="${esc(c.license_url)}" target="_blank" rel="noopener">${esc(c.license)}</a>`:esc(c.license)}</td></tr>`).join("")||'<tr><td colspan="3">No photos yet.</td></tr>'}</tbody></table></div></div>
   <aside class="sidebar"><div class="rec"><h3>The collection</h3><dl><dt>Records</dt><dd class="mono">${DATA.length}</dd><dt>Films</dt><dd class="mono">${films().length}</dd><dt>Photos</dt><dd class="mono">${CREDITS.length}</dd><dt>Made by</dt><dd>NanPan</dd></dl></div></aside></div></div>`;
 }
 function results(){
@@ -429,7 +429,7 @@ window.addEventListener("hashchange",route);
 function ui(n){try{window.MXV&&MXV.sound.ui(n)}catch(x){}}
 function syncSnd(){const S=window.MXV&&MXV.sound,b=document.getElementById("snd");if(!S||!b)return;const on=!S.isMuted();b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound on":"Sound off";b.querySelector("i").className="ph "+(on?"ph-speaker-high":"ph-speaker-x")}
 document.addEventListener("mx-mute",syncSnd);syncSnd();
-document.addEventListener("pointerdown",()=>{const S=window.MXV&&MXV.sound;if(S&&S.init())S.preload(["click","slide","correct","wrong"])},{once:true});
+document.addEventListener("pointerdown",()=>{const S=window.MXV&&MXV.sound;if(S&&S.init())S.preload(["click","slide","correct","wrong","wipe","marker","draw","type","flash","chapter"])},{once:true});
 
 Promise.all([fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch("credits.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,cr])=>{
   DATA=d;CREDITS=cr;

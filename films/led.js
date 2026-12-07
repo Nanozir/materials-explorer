@@ -24,7 +24,7 @@ MXV.define("led", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots, cu
 
   /* FIG. 2: chip layers, electrons up from below, holes down from above */
   let carriers = "";
-  [200, 240, 280, 320].forEach((x, i) => { carriers += `<path id="le${i}" d="M${x} 222V166" fill="none"/>` + dots(`#le${i}`, 2, 1.5, INKP, 5, `data-in="${(.5 + i * .1).toFixed(1)}"`); });
+  [200, 240, 280, 320].forEach((x, i) => { carriers += `<path id="le${i}" d="M${x} 222V166" fill="none"/>` + dots(`#le${i}`, 2, 1.5, INKP, 5, `data-in="${(.5 + i * .1).toFixed(1)}"`).replace("<circle ", i ? "<circle " : '<circle data-sfx="hum" data-sfx-d="4" '); });
   [220, 260, 300].forEach((x, i) => { carriers += `<path id="lh${i}" d="M${x} 104V154" fill="none"/>` + dots(`#lh${i}`, 2, 1.5, PAPER_C, 5, `stroke="${INKP}" stroke-width="1.6" data-in="${(1.3 + i * .1).toFixed(1)}"`); });
   const glows = [230, 270, 310].map((x, i) => `<circle cx="${x}" cy="160" r="10" fill="${LB}" opacity=".7" ${IN((2.3 + i * .2).toFixed(1), "grow", `data-d=".3" data-blink="${(.7 + i * .2).toFixed(1)}"`)}/>`).join("");
   const photons = [236, 276, 316].map((x, i) => wave(x, 150, 62, 3.5, 10, LB, +(2.6 + i * .25).toFixed(2))).join("");

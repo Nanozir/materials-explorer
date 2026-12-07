@@ -107,7 +107,7 @@ V.reflector = { title: "How a reflector works", poster: 4, scenes: [
  { d: 7.5, cap: "Inside one prism the light bounces off the walls and leaves heading back the way it came.", svg: PAPER("FIG. 2 · ONE PRISM, DRAWN FLAT", "EC-20") +
    `<path d="M340 80L440 180L340 280Z" fill="url(#hGlass)" stroke="${INKP}" stroke-width="2"/>
    <path d="M40 130H390V230H40" fill="none" stroke="${ORG}" stroke-width="3" stroke-linejoin="round" ${IN(.6, "draw", 'data-d="3.4"')}/>` + flash(390, 130, 2.1) + flash(390, 230, 2.55) +
-   CO(1, 390, 130, 470, 90, 500, "Bounce 1", 2.2, "", true) + CO(2, 390, 230, 470, 270, 500, "Bounce 2", 2.7, "", true) +
+   (CO(1, 390, 130, 470, 90, 500, "Bounce 1", 2.2, "", true) + CO(2, 390, 230, 470, 270, 500, "Bounce 2", 2.7, "", true)).replaceAll(' data-sfx="marker"', "") +
    PT(160, 118, "light in", `text-anchor="middle" font-size="17" ${IN(.7, "up")}`) + PT(160, 258, "light back out", `text-anchor="middle" font-size="17" ${IN(4, "up")}`) +
    `<text x="40" y="312" fill="${INKP}" ${MONO} font-size="11" ${IN(4.8)}>A real prism has 3 walls at right angles, so it works from any angle.</text>` },
  { d: 6.5, cap: "Road markings use the same trick: tiny glass beads in the paint send headlight beams back to the driver.", svg: PLATE(P + "reflector-3.jpg", "1.1 1 -16 8",

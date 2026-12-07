@@ -372,7 +372,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://freesound.org/people/xkeril/sounds/701104/",
-  "notes": "From the Freesound HQ preview. Leading silence cut at the swell onset, kept 0.55 s, 80 Hz high-pass, 10 ms fade-in, 220 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "From the Freesound HQ preview. Leading silence cut at the swell onset, kept 0.55 s, 80 Hz high-pass, 10 ms fade-in, 220 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: lowered 3 dB (peak -5.8 dBFS) because it plays at every scene change and was the loudest effect."
  },
  {
   "file": "audio/sfx/marker.mp3",
@@ -382,7 +382,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://kenney.nl/assets/interface-sounds",
-  "notes": "Short tonal tick (~40 ms). Trimmed leading and trailing silence, 10 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "Short tonal tick (~40 ms). Trimmed leading and trailing silence, 10 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: the 40 ms tick was too thin to sit above the music, so a 140 ms soft noise-reverb tail (wet 0.6, about 80 ms decay) and 4 dB soft limiting were added; peak -3 dBFS, about 0.18 s long."
  },
  {
   "file": "audio/sfx/draw.mp3",
@@ -432,7 +432,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://freesound.org/people/chungus43A/sounds/733736/",
-  "notes": "From the Freesound HQ preview. Seamless 2.000 s loop (88200 samples, exactly 100 cycles of 50 Hz) cut from 1.0 s in, with a 250 ms equal-power crossfade folded across the loop point. Mono. Peak set to -12 dBFS (about -20 LUFS) rather than -3 dBFS, because it is a continuous bed and would otherwise be about 10 LU louder than the other effects. MP3 encoder delay is stored in the LAME header; if a browser leaves a gap, loop it with Web Audio (AudioBufferSourceNode.loop)."
+  "notes": "From the Freesound HQ preview. Seamless 2.000 s loop (88200 samples, exactly 100 cycles of 50 Hz) cut from 1.0 s in, with a 250 ms equal-power crossfade folded across the loop point. Mono. Peak set to -12 dBFS (about -20 LUFS) rather than -3 dBFS, because it is a continuous bed and would otherwise be about 10 LU louder than the other effects. MP3 encoder delay is stored in the LAME header; if a browser leaves a gap, loop it with Web Audio (AudioBufferSourceNode.loop). Review: lowered a further 3 dB (peak -15 dBFS, about -23 LUFS) so it sits just above the music bed rather than 4-5 LU over it. Loop length unchanged (88200 samples)."
  },
  {
   "file": "audio/sfx/chapter.mp3",
@@ -442,7 +442,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://kenney.nl/assets/impact-sounds",
-  "notes": "Soft low thud (energy mostly below 120 Hz). Trimmed to 0.51 s, 30 Hz high-pass, 200 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "Soft low thud (energy mostly below 120 Hz). Trimmed to 0.51 s, 30 Hz high-pass, 200 ms fade-out, downmixed to mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: the thud was a near-pure 97 Hz tone that phone and small laptop speakers cannot reproduce, so 1-octave and 2-octave sped-up copies of the same sound were layered in (0 dB and -3 dB); peak -3 dBFS."
  },
  {
   "file": "audio/sfx/click.mp3",
@@ -452,7 +452,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://kenney.nl/assets/interface-sounds",
-  "notes": "Tiny soft tick (~12 ms). Trimmed leading and trailing silence, 4 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "Tiny soft tick (~12 ms). Trimmed leading and trailing silence, 4 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: the 12 ms tick was very thin next to the other UI sounds, so a 140 ms soft noise-reverb tail (wet 0.5) and 3 dB soft limiting were added; peak -3 dBFS, about 0.15 s long."
  },
  {
   "file": "audio/sfx/correct.mp3",
@@ -462,7 +462,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://kenney.nl/assets/interface-sounds",
-  "notes": "Quick mellow rising four-note arpeggio (about 390, 580, 780, 1160 Hz), 0.29 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "Quick mellow rising four-note arpeggio (about 390, 580, 780, 1160 Hz), 0.29 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: lowered about 5 dB (peak about -8.4 dBFS) so quiz feedback stays subtle next to the other UI sounds."
  },
  {
   "file": "audio/sfx/wrong.mp3",
@@ -472,7 +472,7 @@
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "source_url": "https://kenney.nl/assets/interface-sounds",
-  "notes": "Soft two-note falling figure (about 495 Hz down to 322 Hz), 0.33 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3."
+  "notes": "Soft two-note falling figure (about 495 Hz down to 322 Hz), 0.33 s. Trimmed, 30 ms fade-out, mono, peak normalised to -3 dBFS, 96 kbps mono MP3. Review: lowered about 9 dB (peak -12 dBFS) so it is a little quieter than 'correct' and subtle next to the other UI sounds."
  },
  {
   "file": "audio/sfx/slide.mp3",

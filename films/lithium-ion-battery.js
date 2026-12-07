@@ -78,7 +78,7 @@ MXV.define("lithium-ion-battery", k => { const { PLATE, PAPER, PT, LT, CO, CHAP,
     <rect x="185" y="120" width="270" height="130" fill="none" stroke="${INKP}" stroke-width="1.5"/><path d="M295 120V250M345 120V250" stroke="${INKP}" stroke-width="1"/>
     <g ${MONO} font-size="10" fill="${INKP}" text-anchor="middle"><text x="247" y="114">CATHODE</text><text x="320" y="114">SEPARATOR</text><text x="393" y="114">ANODE</text></g>
     <g ${MONO} font-size="12" fill="${INKP}"><text x="178" y="190" text-anchor="end">+ Al</text><text x="462" y="190">Cu −</text></g>` +
-    dots("#lwc", 6, 2.4, ORG, 4.5, 'data-in=".8" data-out="4.7"') + dots("#lwd", 6, 2.4, ORG, 4.5, 'data-in="5.4"') + ionsC + ionsD +
+    dots("#lwc", 6, 2.4, ORG, 4.5, 'data-in=".8" data-out="4.7"').replace("<circle ", '<circle data-sfx="hum" data-sfx-d="3.9" ') + dots("#lwd", 6, 2.4, ORG, 4.5, 'data-in="5.4"') + ionsC + ionsD +
     /* phase 1: charger */
     `<g ${IN(.3, "fade", 'data-out="4.7"')}><path d="M310 64V54M330 64V54" stroke="${INKP}" stroke-width="3"/><rect x="298" y="64" width="44" height="26" fill="${PAPER_C}" stroke="${INKP}" stroke-width="2"/><rect x="298" y="64" width="44" height="26" fill="url(#hPlast)" opacity=".5"/>
       <text x="320" y="46" text-anchor="middle" fill="${INKP}" ${MONO} font-size="10">CHARGER</text>

@@ -36,7 +36,7 @@ MXV.define("capacitor", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
     `<rect x="200" y="126" width="240" height="108" fill="url(#hPlast)" opacity=".35"/>
     <rect x="200" y="112" width="240" height="14" fill="${PAPER_C}" stroke="${INKP}" stroke-width="1.5"/><rect x="200" y="112" width="240" height="14" fill="url(#hMetal)"/>
     <rect x="200" y="234" width="240" height="14" fill="${PAPER_C}" stroke="${INKP}" stroke-width="1.5"/><rect x="200" y="234" width="240" height="14" fill="url(#hMetal)"/>` +
-    dots("#cw1", 5, 1.6, ORG, 4, 'data-in=".6" data-out="3.6"') + dots("#cw2", 5, 1.6, ORG, 4, 'data-in=".6" data-out="3.6"') +
+    dots("#cw1", 5, 1.6, ORG, 4, 'data-in=".6" data-out="3.6"').replace("<circle ", '<circle data-sfx="hum" data-sfx-d="3" ') + dots("#cw2", 5, 1.6, ORG, 4, 'data-in=".6" data-out="3.6"') +
     plus + minus + field +
     CO(1, 431, 119, 470, 72, 490, "Conductor (plate)", 1.4, "", true) + CO(2, 430, 180, 470, 180, 490, "Thin insulator", 2.6, "", true) +
     PT(40, 304, "Energy is held in the electric field between the plates.", `font-size="17" ${IN(4.4, "up")}`) },
@@ -74,7 +74,7 @@ MXV.define("capacitor", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, do
     ${bands}<rect x="92" y="76" width="96" height="66" fill="none" stroke="${INKP}" stroke-width="2"/>` +
     house(330) + house(420) + house(510) +
     dots("#win", 3, 1.2, BLUE, 4, 'data-in=".3" data-out="2.4"') + dots("#wout", 9, 2.2, BLUE, 4, 'data-in="3.6"') +
-    flash(360, 262, 3.8) + flash(450, 262, 4.1) + flash(540, 262, 4.4) +
+    flash(360, 262, 3.8) + flash(450, 262, 4.1).replace(' data-sfx="flash"', "") + flash(540, 262, 4.4) +
     PT(212, 104, "Fills up when there's spare supply", `font-size="17" ${IN(.8, "up")}`) +
     PT(450, 206, "Everyone opens their taps at once", `text-anchor="middle" font-size="17" ${IN(3.4, "up")}`) +
     PT(40, 42, "Water tower = capacitor   ·   houses = chips needing a quick burst", `font-size="17" font-weight="700" ${IN(5.2, "up")}`) }
