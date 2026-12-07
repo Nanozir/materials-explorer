@@ -4,186 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materials Explorer</title>
-<meta name="claude:search" content="An encyclopedia of everyday materials and objects: metals, plastics, electronics parts and building materials, shown as a tray of drawn sample swatches. Search for anything, such as a reflector or a resistor, to see what it is made of, why that material is used, analogies, property meters, sources and short animated explainer videos. Like a materials sample library or a museum specimen drawer.">
+<meta name="claude:search" content="A collection website about what everyday materials and objects are made of: metals, plastics, electronics parts and building materials, each with a catalogue number, real photos, a datasheet, a short documentary-style film and sources. Search for anything, such as a reflector or a resistor, or browse by category. Like a museum's online collection crossed with an electronics parts catalogue.">
 <meta name="author" content="NanPan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <style>
-/* VOICE everyday learning: curious, clear, a little crafted
-   IDEA a materials sample library: a drawer of labelled specimen chips you can pull out and read the tag of
-   PICTURE the tray itself: every entry drawn as its own sample (brushed metal, see-through plastic, a resistor with bands)
-   COLOUR white ground (night: graphite), near-black ink, copper as the one accent, category tints on the tags
-   TYPE Archivo wide 800 for titles (stamped-tag feel) + Public Sans text
-   LAYOUT title and big search across the top, chips under it, the tray fills the rest; detail = big sample + tag, text beside facts */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141517);--ink:light-dark(#16181b,#eef0f2);--mut:light-dark(#5b6168,#a3a9b0);--line:light-dark(#dfe2e5,#2c2f33);--tray:light-dark(#f1f2f3,#1c1e21);--card:light-dark(#ffffff,#212428);--cu:light-dark(#a84c1c,#ef9560);--cu-bg:light-dark(#fbeee6,#3a2418)}
+/* VOICE everyday learning, told like a museum collection record
+   IDEA a collection register crossed with a parts datasheet: catalogue numbers, colour-code bands, hatches, record cards
+   PICTURE real photographs of each object (hero carousel, cards) and the documentary films
+   COLOUR white ground (night graphite), ink, drafting blue for links, signal orange only for "look here"; categories as resistor-code stripes
+   TYPE IBM Plex Sans Condensed 700 for titles and labels, Plex Sans text, Plex Mono for numbers and catalogue codes
+   LAYOUT nav masthead; home = carousel, three ways in, object of the day + sidebar, dark film band, collection; detail = film + tabs left, record card sidebar right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--sf:light-dark(#f4f5f6,#1a1f23);--ink:light-dark(#16181b,#e9ecef);--mut:light-dark(#575d64,#a3a9b0);--rule:light-dark(#d3d8dc,#343c42);--blue:light-dark(#1f4e8c,#8db6ea);--org:light-dark(#c6461a,#ff7a3d);--hat:light-dark(#b9c0c6,#3c454c);--cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5.4vw,52px)}
-h2{font-size:clamp(24px,3vw,32px)}
-h3{font-size:19px;margin-bottom:8px}
-a{color:var(--cu)}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,50px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:20px}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{padding-bottom:20px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:end}
-.lede{color:var(--mut);margin:12px 0 0;max-width:46ch}
-.sbox{position:relative}
-.sbox label{display:block;font-weight:700;margin-bottom:6px}
-#q{width:100%;font:inherit;font-size:clamp(17px,2vw,20px);padding:16px 18px 16px 50px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink)}
-#q:focus{outline:none;border-color:var(--cu);box-shadow:0 0 0 4px color-mix(in srgb,var(--cu) 25%,transparent)}
-.inp{position:relative}
-.inp svg{position:absolute;left:17px;top:50%;margin-top:-11px;width:22px;height:22px;pointer-events:none}
-.try{margin:10px 0 0;color:var(--mut);font-size:15px}
-.try button{border:0;background:none;padding:4px 2px;color:var(--cu);text-decoration:underline;cursor:pointer;min-height:32px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-.trayband{background:var(--tray);border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-height:60vh}
-.status{margin:0 0 16px;color:var(--mut);min-height:1.5em}
-.status b{color:var(--ink)}
-.status button{border:0;background:none;color:var(--cu);text-decoration:underline;cursor:pointer;font-weight:700;padding:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.tile{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0 0 14px;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
-.tile svg{display:block;width:100%;height:auto;background:var(--tray)}
-.tag{padding:12px 14px 0;display:grid;gap:3px}
-.tag b{font-family:Archivo,sans-serif;font-stretch:108%;font-size:17px;line-height:1.15}
-.tag small{color:var(--mut);font-size:13.5px;line-height:1.35}
-.cat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
-.why{margin:8px 14px 0;font-size:13.5px;padding:6px 9px;border-radius:8px;background:var(--cu-bg);line-height:1.35}
-.empty{padding:40px 0;max-width:56ch}
-/* detail */
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;margin-bottom:8px}
-.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 44px;align-items:center}
-.dpic{background:var(--tray);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.dpic svg{display:block;width:100%;height:auto}
-.tagline{font-size:clamp(18px,2.2vw,21px);margin:12px 0 0;font-weight:600}
-.aka{color:var(--mut);font-size:15px;margin:10px 0 0}
-.summary{margin:14px 0 0;max-width:62ch}
-.analogy{margin:20px 0 0;padding:16px 18px;border-radius:14px;background:var(--cu-bg);border-left:0}
-.analogy b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px;color:var(--cu)}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px 48px;margin-top:36px}
-.sec{margin-bottom:32px}
-.sec p{margin:0;max-width:66ch}
-ul.list{margin:0;padding-left:20px;display:grid;gap:8px}
-.uses{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.uses li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;background:var(--card)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:clamp(32px,4.5vw,56px) 0}
+.eyebrow,.lab{font-family:var(--cond);font-weight:500;font-size:14px;color:var(--mut)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.no{font-family:var(--mono);font-size:13.5px;display:inline-flex;align-items:center;gap:7px;color:var(--mut);white-space:nowrap}
+.bands{display:inline-flex;gap:2px;padding:2px 4px;border:1px solid var(--rule);background:#e3d2b0}
+.bands i{width:4px;height:12px;display:block}
+/* masthead */
+.util{background:#121619;color:#c9ced3;font-size:13.5px}
+.util .w{display:flex;justify-content:space-between;gap:12px;padding-block:6px;flex-wrap:wrap}
+.mast{border-bottom:1px solid var(--rule);background:var(--bg)}
+.mast .w{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,340px);align-items:center;gap:8px 28px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--cond);font-weight:700;font-size:22px;white-space:nowrap}
+.logo svg{flex:none}
+nav.main{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav.main a{font-family:var(--cond);font-weight:500;font-size:16.5px;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+nav.main a[aria-current=page]{border-color:var(--org)}
+nav.main a:hover{color:var(--blue)}
+.sform{position:relative}
+.sform i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--mut);pointer-events:none}
+#q{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 40px;border:1px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:2px solid var(--org);outline-offset:0}
+.crumbs{font-family:var(--cond);font-size:15px;color:var(--mut);padding-top:18px}
+.crumbs a{color:var(--mut)}
+/* photos */
+.ph{position:relative;background:var(--sf);overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.none{display:grid;place-items:center}
+.ph.none span{font-family:var(--mono);font-size:15px;background:var(--bg);padding:4px 10px;border:1px solid var(--rule)}
+.credit{font-family:var(--cond);font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}
+.credit a{color:var(--mut)}
+/* hero carousel */
+.hero{position:relative;background:#121619}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/7;min-height:340px;max-height:560px;overflow:hidden;color:#fff}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.kb img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.cap{position:absolute;left:max(4vw,16px);bottom:44px;max-width:min(520px,calc(100% - 32px));background:rgba(18,22,25,.9);padding:18px 22px 20px;border-left:4px solid var(--c,#d9531e)}
+.cap .no{color:#c9ced3}.cap .bands{border-color:#444}
+.cap h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px;color:#fff}
+.cap p{color:#d6dade;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:9px 16px;background:var(--org);color:#fff;font-family:var(--cond);font-weight:700;font-size:16px;text-decoration:none;border:0;border-radius:2px;cursor:pointer}
+.btn.ghost{background:none;color:var(--blue);padding:9px 0}
+.hcredit{position:absolute;right:12px;bottom:10px;font-family:var(--cond);font-size:12.5px;color:#e4e7ea;background:rgba(18,22,25,.7);padding:2px 8px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcredit a{color:inherit}
+.hnav{position:absolute;right:max(4vw,16px);top:20px;display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--mono);font-size:14px;background:rgba(18,22,25,.85);padding:4px 4px 4px 12px}
+.hnav button{width:44px;height:40px;border:0;background:none;color:#fff;cursor:pointer;font-size:20px;display:grid;place-items:center}
+.hnav .bar{width:70px;height:2px;background:#555;position:relative}.hnav .bar i{position:absolute;inset:0 auto 0 0;background:#ff7a3d}
+/* cards */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-top:4px solid var(--c,var(--ink));background:var(--bg);color:var(--ink);text-decoration:none;text-align:left;padding:0;cursor:pointer}
+.card .body{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:20px}
+.card p{font-size:15px;color:var(--mut);line-height:1.45}
+.card:hover h3{color:var(--blue)}
+.go{font-family:var(--cond);font-weight:700;color:var(--blue);font-size:15.5px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.grid .card h3{font-size:18px}
+.cathead{display:flex;align-items:center;gap:12px;margin:34px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.cathead:first-child{margin-top:0}
+.stripe{width:28px;height:10px;flex:none}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.toggle{display:flex;border:1px solid var(--rule)}
+.toggle button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-family:var(--cond);font-size:15px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* object of the day */
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+.tabs{display:flex;gap:4px 22px;border-bottom:1px solid var(--rule);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 0;cursor:pointer;font-family:var(--cond);font-size:16px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut)}
+.tabs button[aria-selected=true]{border-color:var(--org);color:var(--ink);font-weight:700}
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.feat h3{font-size:clamp(26px,3vw,34px);margin:8px 0 10px}
+.side h3{font-size:18px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.rows a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.rows a:hover b{color:var(--blue)}
+.rows b{font-family:var(--cond);font-size:16.5px;display:block;line-height:1.2}
+.rows .ph{aspect-ratio:4/3}
+/* film band */
+.dark{background:#121619;color:#e9ecef}
+.dark .lab,.dark p{color:#b9bfc5}
+.films{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px;align-items:start}
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.film{display:block;color:#e9ecef;text-decoration:none;border:1px solid #343c42}
+.film .ph{aspect-ratio:16/9}
+.film .play{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;background:#d9531e;color:#fff;font-family:var(--mono);font-size:13.5px;padding:4px 10px}
+.film .body{padding:12px 14px 14px}
+.film b{font-family:var(--cond);font-size:18px;display:block}
+.film .no{color:#a3a9b0}
+/* register table */
+.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
-th{font-size:13.5px;color:var(--mut);font-weight:600}
-td:first-child{font-weight:700;white-space:nowrap}
-.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);margin-bottom:24px}
-.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:10px 0;font-size:15px}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--cu);border-radius:5px}
-.meter span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}
-dl.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:14px 0 0;font-size:15px}
-dl.facts dt{color:var(--mut)}
-dl.facts dd{margin:0;font-weight:600}
-.fun{background:var(--ink);color:var(--bg);border:0}
-.fun h3{color:inherit}
-.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.rel .tile .tag b{font-size:15px}
-.src{font-size:14.5px;padding-left:18px;margin:0;display:grid;gap:6px}
-.src a{overflow-wrap:anywhere}
-.note{color:var(--mut);font-size:14px}
-.vid{border-radius:20px;overflow:hidden;background:#17191d;border:1px solid var(--line);color:#eef0f2}
-.stage{position:relative;aspect-ratio:16/9}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:"Public Sans",system-ui,sans-serif}
-.stage svg text{fill:#eef0f2;font-size:19px;paint-order:stroke;stroke:#17191d;stroke-width:4px;stroke-linejoin:round}
-.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px 12px 16px;min-height:52px;background:#ef9560;color:#16181b;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--cond);font-weight:500;color:var(--mut);font-size:14px;border-bottom:2px solid var(--ink)}
+td.num{font-family:var(--mono);white-space:nowrap;text-align:right}
+th.num{text-align:right}
+/* search + category */
+.results{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:36px}
+.res a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.res a:hover b{color:var(--blue)}
+.res b{font-family:var(--cond);font-size:21px;display:block;margin:2px 0 4px}
+.res .ph{aspect-ratio:4/3}
+.hit{font-size:14.5px;color:var(--mut);margin-top:4px}
+.hit mark{background:none;color:var(--org);font-weight:600}
+.filt button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:11px 0;cursor:pointer;text-align:left;font-size:15.5px}
+.filt button[aria-pressed=true]{font-weight:700;color:var(--org)}
+.filt .mono{color:var(--mut)}
+.band{border-bottom:1px solid var(--rule);background:var(--sf)}
+.band .w{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding-block:26px 32px;align-items:center}
+.hatch{min-height:120px;border:1px solid var(--rule)}
+/* detail */
+.title{padding:14px 0 22px;border-bottom:1px solid var(--rule)}
+.title h1{margin:8px 0 6px}
+.title .tl{font-size:19px;max-width:60ch}
+.title .aka{color:var(--mut);font-size:15px;margin-top:6px}
+.det{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:36px;padding-top:26px}
+.panel{display:grid;gap:18px}
+.panel p,.panel li{max-width:68ch}
+.quote{border-left:4px solid var(--org);padding:4px 0 4px 18px;font-size:19px;line-height:1.5}
+.quote b{display:block;font-family:var(--cond);font-size:15px;color:var(--org);font-weight:700}
+.dyk{background:var(--sf);border:1px solid var(--rule);padding:16px 18px}
+.dyk b{font-family:var(--cond)}
+ul.ticks{margin:0;padding-left:20px;display:grid;gap:8px}
+.uses{columns:2;gap:24px;margin:0;padding-left:20px}
+.uses li{margin-bottom:4px}
+.spec{display:grid;gap:20px;margin-top:6px}
+.scale{position:relative;height:58px}
+.scale .ax{position:absolute;left:0;right:0;top:24px;height:10px;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 25%) left bottom/calc(100% + 1px) 10px no-repeat}
+.scale .mk{position:absolute;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:13px;color:var(--org);white-space:nowrap;text-align:center;line-height:1.1}
+.scale .mk::after{content:"";display:block;margin:2px auto 0;border:6px solid transparent;border-top:8px solid var(--org);width:0}
+.scale .ref{position:absolute;top:36px;transform:translateX(-50%);font-family:var(--cond);font-size:13px;color:var(--mut);white-space:nowrap}
+.scale .ref::before{content:"";display:block;width:1px;height:6px;background:var(--mut);margin:0 auto}
+.scale .ends{position:absolute;top:36px;left:0;right:0;display:flex;justify-content:space-between;font-family:var(--cond);font-size:13px;color:var(--mut);pointer-events:none}
+.scale .ends span{background:var(--bg)}
+.ds td:first-child{color:var(--mut);font-family:var(--cond);width:44%}
+.ds td:last-child{font-family:var(--mono)}
+.rec{border:1px solid var(--ink);padding:16px 18px}
+.rec h3{font-size:17px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px}
+.rec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
+.rec dt{font-family:var(--cond);color:var(--mut)}
+.rec dd{margin:0}
+.copy{margin-top:12px;border:1px solid var(--rule);background:none;padding:8px 12px;min-height:40px;cursor:pointer;font-family:var(--cond);font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.qa{border-top:1px solid var(--rule);padding:16px 0}
+.qa b{font-family:var(--cond);font-size:18px;display:block;margin-bottom:10px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{border:1px solid var(--rule);background:var(--bg);padding:8px 14px;min-height:44px;cursor:pointer;border-radius:2px;text-align:left}
+.choices button.ok{border-color:#2f8a52;background:light-dark(#e6f4ea,#173222);font-weight:600}
+.choices button.no{border-color:var(--org);text-decoration:line-through}
+.why{margin-top:10px;font-size:15.5px;color:var(--mut)}
+ol.src{padding-left:22px;margin:0;display:grid;gap:8px;font-size:15.5px}
+ol.src a{overflow-wrap:anywhere}
+.sidebar{display:grid;gap:28px;align-content:start}
+/* video player */
+.vid{background:#16181b;color:#e9ecef}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bigplay{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;border:0;border-radius:2px;padding:10px 18px 10px 14px;min-height:48px;background:#d9531e;color:#fff;font-family:var(--cond);font-weight:700;font-size:17px;cursor:pointer}
 .bigplay[hidden]{display:none}
-.vcap{margin:0;padding:12px 16px 2px;font-size:17px;font-weight:600;line-height:1.4;min-height:3.4em}
-.vctl{display:flex;align-items:center;gap:12px;padding:6px 12px 12px}
-.vpp{width:44px;height:44px;border-radius:50%;border:0;background:#ef9560;color:#16181b;display:grid;place-items:center;cursor:pointer;flex:none}
-.vch{display:flex;gap:5px;flex:1}
-.vch button{height:44px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;min-width:12px}
-.vch button{position:relative;background:linear-gradient(#3a3d42,#3a3d42) center/100% 6px no-repeat;border-radius:3px}
-.vch i{display:block;height:6px;border-radius:3px;background:#ef9560;width:0}
-.vtime{color:#a3a9b0;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.vb{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;background:#17191d;color:#fff;border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;font-weight:700}
-.tile{position:relative}
-.dhead.hasv{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
-@media(max-width:860px){.dhead.hasv{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.vcap{font-size:16px}.vtime{display:none}}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-@media(max-width:860px){.top,.dhead,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tag{padding:10px 10px 0}.tag b{font-size:15px}.tag small{display:none}.why{margin:8px 10px 0}table{font-size:14px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mut);font-weight:600}}
-@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.vcap{margin:0;padding:12px 16px 2px;font-size:16.5px;line-height:1.45;min-height:3.3em;color:#e9ecef}
+.vctl{display:flex;align-items:center;gap:12px;padding:4px 12px 10px}
+.vpp{width:44px;height:44px;border:1px solid #3a4148;border-radius:2px;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.vch{display:flex;gap:4px;flex:1}
+.vch button{height:44px;border:0;padding:0;cursor:pointer;display:flex;align-items:center;min-width:10px;background:linear-gradient(#3a4148,#3a4148) center/100% 4px no-repeat}
+.vch i{display:block;height:4px;background:#ff7a3d;width:0}
+.vtime{color:#a3a9b0;font-family:var(--mono);font-size:13px;white-space:nowrap}
+footer{background:#121619;color:#b9bfc5;font-size:15px}
+footer .w{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:40px}
+footer b{color:#fff;font-family:var(--cond);font-size:17px;display:block;margin-bottom:8px}
+footer a{color:#d6dade;display:block;padding:3px 0}
+.empty{padding:24px 0;max-width:60ch}
+@media(max-width:980px){.mast .w{grid-template-columns:auto minmax(0,1fr)}nav.main{grid-column:1/-1;order:3;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.main a{flex:none}.split,.films,.results,.det,.band .w{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}.slide{aspect-ratio:auto;min-height:480px}.cap{bottom:56px}.hnav{top:auto;bottom:10px;right:auto;left:16px}.hcredit{top:10px;bottom:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card p{display:none}.res a{grid-template-columns:96px minmax(0,1fr);gap:12px}.res b{font-size:18px}.uses{columns:1}footer .w{grid-template-columns:minmax(0,1fr)}.mast .w{grid-template-columns:minmax(0,1fr)}.vtime{display:none}}
+@media(prefers-reduced-motion:reduce){.slide.kb img{animation:none}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>What's it made of?</h1>
-      <p class="lede">A drawer of everyday materials: metals, plastics, electronics parts and building stuff. Pick a sample or search for any object to find out what's inside it and why.</p>
-    </div>
-    <form class="sbox" id="sf" role="search">
-      <label for="q">Search materials and objects</label>
-      <div class="inp"><input id="q" type="search" autocomplete="off" placeholder="Try “bike reflector” or “resistor”" aria-describedby="status">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
-      <p class="try">Try: <button type="button" data-q="what are reflectors made of">reflectors</button> · <button type="button" data-q="resistor">resistor</button> · <button type="button" data-q="soda can">soda can</button> · <button type="button" data-q="phone">phone</button> · <button type="button" data-q="pipes">pipes</button></p>
-    </form>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+<div class="util"><div class="w"><span><span id="count">25</span> objects in the collection</span><span>Materials Explorer · by NanPan</span></div></div>
+<header class="mast"><div class="w">
+  <a class="logo" href="#"><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x=".5" y=".5" width="33" height="15" rx="7.5" fill="#e3d2b0" stroke="#a88a5a"/><rect x="7" y="1" width="3" height="14" fill="#7a4a1c"/><rect x="13" y="1" width="3" height="14" fill="#c0392b"/><rect x="19" y="1" width="3" height="14" fill="#e67e22"/><rect x="26" y="1" width="3" height="14" fill="#c9a43a"/></svg>Materials Explorer</a>
+  <nav class="main" aria-label="Main"><a href="#metals">Metals</a><a href="#plastics">Plastics</a><a href="#electronics">Electronics</a><a href="#everyday">Everyday &amp; Construction</a><a href="#films">Films</a><a href="#about">About</a></nav>
+  <form class="sform" id="sf" role="search"><label for="q" class="lab" hidden>Search the collection</label><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="q" type="search" autocomplete="off" placeholder="Search: “bike reflector”, “resistor”…" aria-label="Search the collection"></form>
 </div></header>
-<main class="band trayband" id="main"><div class="wrap"><p class="status" id="status" aria-live="polite">Loading the sample drawer…</p><div id="view"></div></div></main>
-<footer class="band"><div class="wrap">Materials Explorer by NanPan. Facts are checked against the sources listed on each page. Samples marked Video have an animated explainer; more are on the way, then a take-it-apart explorer, quizzes and a compare tool.</div></footer>
+<main id="view"><div class="w sec"><p class="lab" id="status" aria-live="polite">Loading the collection…</p></div></main>
+<footer><div class="w">
+  <div><b>Materials Explorer</b><p>What everyday things are made of, and why. Facts are checked against the sources listed on every record; photos are credited under each image and on the About page.</p><p style="margin-top:10px">Made by NanPan.</p></div>
+  <div><b>Collection</b><a href="#metals">Metals</a><a href="#plastics">Plastics &amp; Polymers</a><a href="#electronics">Electronics</a><a href="#everyday">Everyday &amp; Construction</a></div>
+  <div><b>More</b><a href="#films">Films</a><a href="#about">About and image credits</a></div>
+</div></footer>
 <script src="videos.js"></script>
 <script>
 {
-const CATS=[["Metals","#8b96a1"],["Plastics & Polymers","#27a3c4"],["Electronics","#2f8a52"],["Everyday & Construction","#c9934e"]];
-const catColor=c=>(CATS.find(x=>x[0]===c)||["","#999"])[1];
+const CATS=[
+ {key:"metals",name:"Metals",code:"ME",col:"#7a4a1c",icon:"ph-hammer",intro:"Iron, aluminium, copper and their alloys: strong, conductive and almost endlessly recyclable."},
+ {key:"plastics",name:"Plastics & Polymers",code:"PL",col:"#c0392b",icon:"ph-flask",intro:"Long chains of molecules, mostly made from oil and gas, shaped into bottles, pipes, lenses and rope."},
+ {key:"electronics",name:"Electronics",code:"EL",col:"#e67e22",icon:"ph-cpu",intro:"Small parts built from many materials at once: ceramics, metals, silicon and plastics working together."},
+ {key:"everyday",name:"Everyday & Construction",code:"EC",col:"#e8b923",icon:"ph-buildings",intro:"Glass, ceramics, concrete, pencils, reflectors and carbon fibre: things you touch every day."}];
+const CAT=n=>CATS.find(c=>c.name===n)||CATS[0];
+const KEYCAT=k=>CATS.find(c=>c.key===k);
+const CODE=["#111","#7a4a1c","#c0392b","#e67e22","#f1c40f","#2e8b57","#2c5aa6","#7d3c98","#8b939b","#f4f4f4"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-let DATA=[],BY={},cat="All",uid=0;
+let DATA=[],BY=Object.create(null),CREDITS=[],cat="All",reg=false,dayTab="All",lastId="";
+const HERO=["resistor","reflector","copper","carbon-fiber","glass"],POPULAR=["reflector","resistor","lithium-ion-battery","stainless-steel","pencil"];
+const hasV=id=>!!(window.MXV&&MXV.has(id));
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
 
-/* ---------- sample drawings ---------- */
-const LOOK={
- "carbon-steel":["metal","#4d545b","#a3aab1"],"stainless-steel":["brushed","#8d969e","#eef1f3"],"aluminium":["metal","#aeb5bb","#f6f7f8"],
- "copper":["metal","#8f4220","#f3a679"],"brass":["metal","#8d6a22","#f0d888"],"titanium":["metal","#5e5f6b","#c2bfd0"],
- "acrylic":["clear","#bfe9f5"],"polycarbonate":["clear","#d4dcf2"],"pet":["clear","#b7e3d6"],"polyethylene":["solid","#efeee6","#d9d7cb"],
- "pvc":["solid","#d7dadd","#b8bcc0"],"nylon":["fiber","#ece4d0"],"rubber":["rubber","#2b2b2e"],
- "resistor":["resistor"],"capacitor":["capacitor"],"microchip":["chip"],"led":["led"],"lithium-ion-battery":["battery"],"pcb":["pcb"],
- "reflector":["reflector"],"glass":["clear","#d6f1ea"],"ceramic":["ceramic"],"concrete":["speckle","#a7a39b"],"pencil":["pencil"],"carbon-fiber":["weave"]
-};
-function rnd(seed){let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647}
-function chip(id,fill,extra=""){ // a sample chip with a hanging hole
-  return `<ellipse cx="80" cy="92" rx="58" ry="5" fill="#000" opacity=".12"/><path d="M20 14h120a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="${fill}" stroke="rgba(0,0,0,.25)"/>${extra}<circle cx="27" cy="27" r="4.5" fill="var(--tray)" stroke="rgba(0,0,0,.3)"/>`;
-}
-function draw(id){
-  const L=LOOK[id]||["solid","#ccc","#aaa"],k="g"+(uid++),t=L[0];let d="",defs="";
-  if(t==="metal"||t==="brushed"){
-    defs=`<linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L[2]}"/><stop offset=".45" stop-color="${L[1]}"/><stop offset=".6" stop-color="${L[2]}"/><stop offset="1" stop-color="${L[1]}"/></linearGradient>`;
-    let lines="";if(t==="brushed")for(let y=18;y<82;y+=3)lines+=`<path d="M16 ${y}h128" stroke="#fff" stroke-opacity=".18" stroke-width=".7"/>`;
-    d=chip(id,`url(#${k})`,lines+`<path d="M16 16h124" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>`);
-  }else if(t==="clear"){
-    d=`<rect x="34" y="8" width="16" height="86" fill="var(--mut)" opacity=".55"/><rect x="74" y="8" width="16" height="86" fill="var(--mut)" opacity=".55"/><rect x="114" y="8" width="16" height="86" fill="var(--mut)" opacity=".55"/>`+chip(id,L[1],`<path d="M40 18l22 0-30 62H14z" fill="#fff" opacity=".45"/>`).replace(`fill="${L[1]}"`,`fill="${L[1]}" fill-opacity=".62"`);
-  }else if(t==="solid"){d=chip(id,L[1],`<path d="M14 72h132v6a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="${L[2]}"/><path d="M20 16h120" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>`)}
-  else if(t==="fiber"){let f="";for(let x=22;x<142;x+=4)f+=`<path d="M${x} 16c3 20-3 45 1 66" stroke="#c9bd9e" stroke-width="1.2" fill="none"/>`;d=chip(id,L[1],f)}
-  else if(t==="rubber"){let f="";for(let x=24;x<146;x+=14)f+=`<path d="M${x} 16l8 34-8 34" stroke="#444" stroke-width="5" fill="none"/>`;d=chip(id,L[1],f)}
-  else if(t==="speckle"){const r=rnd(7);let f="";for(let i=0;i<90;i++)f+=`<circle cx="${18+r()*124}" cy="${18+r()*62}" r="${.6+r()*2.4}" fill="${r()>.5?"#7d786f":"#c9c5bc"}"/>`;d=chip(id,L[1],f)}
-  else if(t==="weave"){defs=`<pattern id="${k}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#1d1d20"/><rect width="6" height="6" fill="#3d3e44"/><rect x="6" y="6" width="6" height="6" fill="#3d3e44"/><path d="M0 1h6M6 7h6" stroke="#6a6c74" stroke-width=".8"/></pattern>`;d=chip(id,`url(#${k})`)}
-  else if(t==="ceramic"){defs=`<radialGradient id="${k}" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd8cf"/></radialGradient>`;d=chip(id,`url(#${k})`,`<path d="M20 70c30-10 90 8 120-4" stroke="#2f5da8" stroke-width="2.5" fill="none"/><path d="M20 76c30-10 90 8 120-4" stroke="#2f5da8" stroke-width="1" fill="none"/>`)}
-  else if(t==="resistor"){d=`<path d="M6 50h40M114 50h40" stroke="#9aa0a6" stroke-width="3"/><ellipse cx="80" cy="74" rx="44" ry="4" fill="#000" opacity=".12"/><path d="M48 34c8 0 10 4 16 4h32c6 0 8-4 16-4 6 0 8 6 8 16s-2 16-8 16c-8 0-10-4-16-4H64c-6 0-8 4-16 4-6 0-8-6-8-16s2-16 8-16z" fill="#dcbf8f" stroke="#a88a5a"/><rect x="52" y="35" width="6" height="30" fill="#7a4a1c"/><rect x="68" y="38" width="6" height="24" fill="#111"/><rect x="80" y="38" width="6" height="24" fill="#d52b1e"/><rect x="100" y="35" width="6" height="30" fill="#c9a43a"/><path d="M50 38h60" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`}
-  else if(t==="capacitor"){d=`<path d="M70 78v16M90 78v16" stroke="#9aa0a6" stroke-width="3"/><rect x="52" y="10" width="56" height="70" rx="8" fill="#2c5aa6"/><rect x="92" y="10" width="10" height="70" fill="#d6dde8" opacity=".85"/><path d="M95 30v4m-2-2h4M95 50v4m-2-2h4" stroke="#2c5aa6" stroke-width="1.4"/><rect x="52" y="10" width="56" height="7" rx="3" fill="#c2c8cf"/><path d="M58 22v52" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>`}
-  else if(t==="chip"){let p="";for(let i=0;i<7;i++){p+=`<rect x="${49+i*10}" y="14" width="4" height="10" fill="#c3c8cd"/><rect x="${49+i*10}" y="76" width="4" height="10" fill="#c3c8cd"/>`}d=`<ellipse cx="80" cy="92" rx="40" ry="4" fill="#000" opacity=".12"/>${p}<rect x="42" y="22" width="76" height="56" rx="4" fill="#232327"/><circle cx="52" cy="32" r="3" fill="#3b3b41"/><rect x="62" y="38" width="36" height="24" fill="#3a3c44"/><path d="M62 38h36" stroke="#d0a04a" stroke-width="1.5"/>`}
-  else if(t==="led"){d=`<path d="M72 64v32M88 64v24" stroke="#9aa0a6" stroke-width="3"/><circle cx="80" cy="40" r="34" fill="#ff4a3a" opacity=".12"/><path d="M62 64V36a18 18 0 0 1 36 0v28z" fill="#e8372a" fill-opacity=".85"/><rect x="58" y="60" width="44" height="6" rx="2" fill="#c42a1f"/><path d="M70 30a10 10 0 0 1 8-10" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M76 46h8l-4-8z" fill="#9aa0a6"/>`}
-  else if(t==="battery"){d=`<ellipse cx="80" cy="84" rx="54" ry="4" fill="#000" opacity=".12"/><rect x="24" y="30" width="108" height="44" rx="8" fill="#2d6bc4"/><rect x="132" y="42" width="8" height="20" rx="2" fill="#c3c8cd"/><rect x="24" y="30" width="16" height="44" rx="6" fill="#c3c8cd"/><path d="M44 36h84" stroke="#fff" stroke-opacity=".35" stroke-width="4"/><path d="M100 46v12m-6-6h12" stroke="#fff" stroke-width="2.4"/>`}
-  else if(t==="pcb"){d=chip(id,"#1d6a3a",`<path d="M30 40h30l10 10h40M40 66h50l12-12h28M60 24v16" stroke="#d8a24a" stroke-width="2.4" fill="none"/><circle cx="110" cy="50" r="4" fill="#e9c27b"/><circle cx="130" cy="54" r="4" fill="#e9c27b"/><circle cx="40" cy="66" r="4" fill="#e9c27b"/><rect x="70" y="58" width="16" height="10" fill="#111"/><text x="112" y="78" font-size="7" fill="#fff" font-family="sans-serif">R12</text>`)}
-  else if(t==="reflector"){let h="";for(let r=0;r<5;r++)for(let c=0;c<6;c++){const x=48+c*12+(r%2)*6,y=26+r*10;h+=`<path d="M${x} ${y-6}l5 3v6l-5 3-5-3v-6z" fill="${(r+c)%2?"#e3342a":"#ff6a55"}" stroke="#a51d16" stroke-width=".6"/>`}d=`<ellipse cx="80" cy="92" rx="44" ry="4" fill="#000" opacity=".12"/><circle cx="80" cy="50" r="40" fill="#c4241b"/><clipPath id="${k}"><circle cx="80" cy="50" r="34"/></clipPath><g clip-path="url(#${k})">${h}<rect x="40" y="10" width="80" height="80" fill="none"/></g><circle cx="80" cy="50" r="34" fill="none" stroke="#8e1a13" stroke-width="2"/><path d="M58 30a30 30 0 0 1 22-10" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`}
-  else if(t==="pencil"){d=`<ellipse cx="80" cy="76" rx="66" ry="4" fill="#000" opacity=".12"/><path d="M28 40h96v22H28z" fill="#f5c400"/><path d="M28 51h96" stroke="#d9a900" stroke-width="2"/><path d="M28 40h96" stroke="#fff3a0" stroke-width="2"/><path d="M124 40l22 11-22 11z" fill="#e8c69a"/><path d="M139 47.5l7 3.5-7 3.5z" fill="#333"/><rect x="16" y="40" width="12" height="22" fill="#b9bec4"/><rect x="6" y="40" width="10" height="22" rx="3" fill="#f08aa0"/><path d="M19 40v22M23 40v22" stroke="#8d939a"/>`}
-  return `<svg viewBox="0 0 160 100" role="img" aria-label="Drawn sample of ${esc((BY[id]||{}).name||id)}"><defs>${defs}</defs>${d}</svg>`;
-}
-
-/* ---------- search ---------- */
 const STOP=new Set("what whats is are a an the made make of from out in into used use uses for do does how why my inside thing things stuff material materials kind type types it its they them which".split(" "));
 const norm=s=>String(s||"").toLowerCase().replace(/['‘’`]/g,"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/aluminum/g,"aluminium").replace(/fibre/g,"fiber").replace(/[^a-z0-9#+ ]+/g," ");
 const stem=w=>w.length<=3||/(ss|us|is)$/.test(w)?w:w.replace(/ies$/,"y").replace(/(ch|sh|x|ss)es$/,"$1").replace(/s$/,"");
@@ -224,74 +276,154 @@ function search(q){
 }
 const pool=()=>DATA.filter(e=>cat==="All"||e.category===cat);
 
-/* ---------- views ---------- */
-const view=document.getElementById("view"),q=document.getElementById("q"),status=document.getElementById("status");let fromHome=false,lastId="";
-const hasV=id=>!!(window.MXV&&MXV.has(id));
-function tile(e,why){return `<button class="tile" data-id="${esc(e.id)}">${hasV(e.id)?`<span class="vb"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Video</span>`:""}${draw(e.id).replace("<svg ",'<svg aria-hidden="true" ')}<span class="tag"><span class="cat"><span class="dot" style="background:${catColor(e.category)}"></span>${esc(e.category)}</span><b>${esc(e.name)}</b><small>${esc(e.tagline)}</small></span>${why?`<span class="why">${esc(why)}</span>`:""}</button>`}
+/* ---------- pieces ---------- */
+const view=document.getElementById("view"),q=document.getElementById("q");
+function bands(n){const d=String(n).padStart(2,"0");return `<span class="bands" aria-hidden="true"><i style="background:${CODE[+d[0]]}"></i><i style="background:${CODE[+d[1]]}"></i><i style="background:#111"></i><i style="background:#c9a43a"></i></span>`}
+const no=e=>`<span class="no">${bands(e._n)}${esc(e._no)}</span>`;
+function photo(e,cls="",lazy=true,full=false){
+  if(e.photo)return `<div class="ph ${cls}"><img src="${esc(full?e.photo.file:e.photo.thumb||e.photo.file)}" alt="${esc(e.photo.alt||e.name)}" ${lazy?'loading="lazy"':""}></div>`;
+  return `<div class="ph none ${cls}" style="background-image:${hatch(CAT(e.category).key)}"><span>${esc(e._no)}</span></div>`;
+}
+function hatch(k){
+  const g=k==="metals"?'<path d="M0 12L12 0" stroke="#8b939b" stroke-width="1.2"/>':k==="plastics"?'<path d="M0 12L12 0" stroke="#8b939b" stroke-width="1.2"/><path d="M0 6L6 0M6 12L12 6" stroke="#8b939b" stroke-width=".6" stroke-dasharray="2 2"/>':k==="electronics"?'<path d="M0 12L12 0M0 0L12 12" stroke="#8b939b" stroke-width=".9"/>':'<circle cx="3" cy="3" r="1.1" fill="#8b939b"/><circle cx="9" cy="8" r=".8" fill="#8b939b"/><circle cx="6" cy="10.5" r=".6" fill="#8b939b"/>';
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'>${g.replace(/"/g,"'")}</svg>`)}")`;
+}
+function credit(p){if(!p)return "";const host=(()=>{try{return new URL(p.source_url).hostname.replace(/^www\./,"")}catch(x){return ""}})();
+  return `<p class="credit">Photo: ${esc(p.title||"")}${p.creator?" by "+esc(p.creator):""}${host?` / <a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(host)}</a>`:""} / ${p.license_url?`<a href="${esc(p.license_url)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license||"")}</p>`}
+function card(e,go){const c=CAT(e.category);return `<a class="card" href="#${esc(e.id)}" style="--c:${c.col}">${photo(e)}<span class="body">${no(e)}<h3>${esc(e.name)}</h3><p>${esc(e.tagline)}</p>${go?`<span class="go">${go}</span>`:""}</span></a>`}
+function row(e,sub){return `<a href="#${esc(e.id)}">${photo(e)}<span><span class="no">${esc(e._no)}</span><b>${esc(e.name)}</b>${sub?`<span class="lab">${sub}</span>`:""}</span></a>`}
+function filmCard(e){const t=MXV.length(e.id);return `<a class="film" href="#${esc(e.id)}">${photo(e).replace("</div>",`<span class="play"><i class="ph ph-play" aria-hidden="true"></i>${fmt(t)}</span></div>`)}<span class="body">${no(e)}<b>${esc(MXV.title(e.id))}</b></span></a>`}
+const films=()=>DATA.filter(e=>hasV(e.id));
+function crumbs(parts){return `<div class="w crumbs"><a href="#">Home</a>${parts.map(p=>` › ${p}`).join("")}</div>`}
+function setNav(k){document.querySelectorAll("nav.main a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+k)&&a.setAttribute("aria-current","page"))}
+function dayPick(list){const d=new Date(),n=d.getFullYear()*372+d.getMonth()*31+d.getDate();return list[n%list.length]}
+
+/* ---------- pages ---------- */
 function home(){
-  const r=search(q.value),v=r.all?"":q.value.trim();let st;const allc=cat!=="All"?` in ${esc(cat)} · <button type="button" id="allc">search all categories</button>`:"";
-  if(!v)st=`<b>${r.list.length}</b> samples${cat==="All"?"":" in "+esc(cat)}. Tap one to read its tag.`;
-  else if(!r.list.length)st=`Nothing matches “${esc(v)}”`+(allc||" yet.");
-  else st=`<b>${r.list.length}</b> match${r.list.length>1?"es":""} for “${esc(v)}”`+(r.fixed?` (showing results for <b>${esc(r.fixed.join(" "))}</b>)`:"")+(r.partial?" (matching some of your words)":"")+allc;
-  status.innerHTML=st;status.hidden=false;
-  view.innerHTML=(r.list.length?`<div class="grid">${r.list.map(x=>tile(x.e,x.f?snippet(x.f,r.toks):"")).join("")}</div>`:`<div class="empty"><h2>Not in the drawer yet</h2><p>The drawer has ${DATA.length} samples so far and more are coming. Try a material name (copper, glass), an object (battery, pencil) or a use (pipes, wires).</p></div>`);
+  const hero=HERO.map(id=>BY[id]).filter(Boolean);
+  const day=dayTab==="All"?DATA:DATA.filter(e=>CAT(e.category).key===dayTab),pick=dayPick(day);
+  view.innerHTML=`<section class="hero" aria-roledescription="carousel" aria-label="Featured objects"><div class="slides" id="slides" tabindex="0">${hero.map((e,i)=>`<div class="slide kb" role="group" aria-roledescription="slide" aria-label="${i+1} of ${hero.length}">${e.photo?`<img src="${esc(e.photo.file)}" alt="${esc(e.photo.alt||e.name)}" ${i?'loading="lazy"':""}>`:`<div style="position:absolute;inset:0;background:#1a1f23 ${hatch(CAT(e.category).key)}"></div>`}
+    <div class="cap" style="--c:${CAT(e.category).col}">${no(e)}<h2>${esc(e.name)}</h2><p>${esc(e.tagline)}</p><a class="btn" href="#${esc(e.id)}"><i class="ph ph-${hasV(e.id)?"play":"book-open"}" aria-hidden="true"></i>${hasV(e.id)?`Watch the film (${fmt(MXV.length(e.id))})`:"Read the record"}</a></div>
+    ${e.photo?`<span class="hcredit">Photo: ${esc(e.photo.creator||e.photo.title||"")} / ${esc(e.photo.license||"")}</span>`:""}</div>`).join("")}</div>
+    <div class="hnav"><span class="mono" id="hc">01 / ${String(hero.length).padStart(2,"0")}</span><span class="bar"><i id="hb" style="width:${100/hero.length}%"></i></span><button type="button" id="hp" aria-label="Previous slide"><i class="ph ph-caret-left"></i></button><button type="button" id="hn" aria-label="Next slide"><i class="ph ph-caret-right"></i></button></div></section>
+  <div class="w sec"><div class="ways">
+    <button class="card" type="button" id="w1" style="--c:#e67e22">${photo(BY.pcb||DATA[0])}<span class="body"><h3>Search by object</h3><p>Type anything: a soda can, a phone, “what are reflectors made of”. Typos are fine.</p><span class="go">Start searching →</span></span></button>
+    <a class="card" href="#metals" style="--c:#7a4a1c">${photo(BY.brass||DATA[1])}<span class="body"><h3>Browse by material</h3><p>Four drawers: metals, plastics, electronics and everyday building materials.</p><span class="go">Open the drawers →</span></span></a>
+    <a class="card" href="#films" style="--c:#c0392b">${photo(BY.reflector||DATA[2])}<span class="body"><h3>Watch the films</h3><p>Short documentary films that take an object apart, layer by layer.</p><span class="go">See all films →</span></span></a>
+  </div></div>
+  <div class="w sec" style="padding-top:0"><div class="split"><div>
+    <div class="sechead" style="margin-bottom:8px"><h2>Object of the day</h2></div>
+    <div class="tabs" role="tablist">${[{key:"All",name:"All"},...CATS].map(c=>`<button role="tab" type="button" data-day="${c.key}" aria-selected="${c.key===dayTab}">${esc(c.name)}</button>`).join("")}</div>
+    <div class="feat" role="tabpanel"><a href="#${esc(pick.id)}">${photo(pick,"",true,true)}</a><div>${no(pick)}<h3>${esc(pick.name)}</h3><p>${esc(pick.summary)}</p><a class="btn ghost" href="#${esc(pick.id)}">Read the full record →</a></div></div>
+  </div><aside class="side"><h3>Most looked-up</h3><div class="rows">${POPULAR.map(id=>BY[id]&&row(BY[id],esc(BY[id].category))).join("")}</div></aside></div></div>
+  <section class="dark sec"><div class="w films"><div><h2>Films</h2><p style="margin-top:10px">Short documentary films, about 40 seconds each: real photos, cutaway drawings and the science in plain words.</p><a class="btn" href="#films" style="margin-top:18px">All films</a></div><div class="reel">${films().map(filmCard).join("")}</div></div></section>
+  <div class="w sec"><div class="sechead"><h2>The collection</h2><div class="toggle" role="group" aria-label="View"><button type="button" data-reg="0" aria-pressed="${!reg}"><i class="ph ph-squares-four"></i> Grid</button><button type="button" data-reg="1" aria-pressed="${reg}"><i class="ph ph-list-bullets"></i> Register</button></div></div>
+  ${reg?register(DATA):CATS.map(c=>`<div class="cathead"><span class="stripe" style="background:${c.col}"></span><h3><a href="#${c.key}" style="color:inherit;text-decoration:none">${esc(c.name)}</a></h3></div><div class="grid">${DATA.filter(e=>e.category===c.name).map(e=>card(e)).join("")}</div>`).join("")}</div>`;
+  const sl=document.getElementById("slides"),n=hero.length;
+  const cur=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+  const upd=()=>{const i=cur();document.getElementById("hc").textContent=`${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`;document.getElementById("hb").style.width=`${(i+1)/n*100}%`};
+  const goS=i=>sl.scrollTo({left:((i+n)%n)*sl.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  sl.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+  document.getElementById("hp").onclick=()=>goS(cur()-1);document.getElementById("hn").onclick=()=>goS(cur()+1);
+  sl.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){ev.preventDefault();goS(cur()+1)}if(ev.key==="ArrowLeft"){ev.preventDefault();goS(cur()-1)}});
+  document.getElementById("w1").onclick=()=>{q.focus();window.scrollTo({top:0})};
 }
-function meter(label,v,lo,hi){return v==null?"":`<div class="meter"><span>${label}</span><span class="bar"><i style="width:${v*20}%"></i></span><span>${v<=2?lo:v>=4?hi:"medium"}</span></div>`}
+function register(list){return `<div class="scroll"><table><thead><tr><th>No.</th><th>Name</th><th>Category</th><th>Type</th><th class="num">Density g/cm³</th><th class="num">Melts / softens °C</th><th>Film</th></tr></thead><tbody>${list.map(e=>`<tr><td class="mono">${esc(e._no)}</td><td><a href="#${esc(e.id)}">${esc(e.name)}</a></td><td>${esc(e.category)}</td><td>${esc(e.kind)}</td><td class="num">${e.props.density_g_cm3??"–"}</td><td class="num">${e.props.meltingPoint_C??"–"}</td><td>${hasV(e.id)?`<i class="ph ph-play" aria-label="has a film"></i> ${fmt(MXV.length(e.id))}`:""}</td></tr>`).join("")}</tbody></table></div>`}
+function category(c){
+  const list=DATA.filter(e=>e.category===c.name),fl=list.filter(e=>hasV(e.id));
+  const share=[["conduct electricity",e=>e.props.conductsElectricity==="yes"],["are magnetic",e=>e.props.magnetic==="yes"],["recycle easily",e=>e.props.recyclable==="easily"]];
+  view.innerHTML=crumbs([esc(c.name)])+`<div class="band" style="margin-top:14px;border-top:1px solid var(--rule)"><div class="w"><div><span class="lab">${c.code} · ${list.length} records</span><h1 style="margin:6px 0 10px">${esc(c.name)}</h1><p style="max-width:56ch">${esc(c.intro)}</p></div><div class="hatch" style="background-image:${hatch(c.key)};border-top:6px solid ${c.col}"></div></div></div>
+  <div class="w sec"><div class="results"><div class="grid">${list.map(e=>card(e)).join("")}</div><aside class="sidebar side"><div><h3>Shared properties</h3><div class="rows">${share.map(([t,f])=>`<p style="padding:10px 0;border-bottom:1px solid var(--rule)"><span class="mono">${list.filter(f).length} of ${list.length}</span> ${t}</p>`).join("")}</div></div>
+  ${fl.length?`<div><h3>Films in this category</h3><div class="rows">${fl.map(e=>row(e,"Film · "+fmt(MXV.length(e.id)))).join("")}</div></div>`:""}
+  <div><h3>Other drawers</h3><div class="rows">${CATS.filter(x=>x!==c).map(x=>`<p style="padding:10px 0;border-bottom:1px solid var(--rule)"><a href="#${x.key}">${esc(x.name)}</a></p>`).join("")}</div></div></aside></div></div>`;
+}
+function filmsPage(){view.innerHTML=crumbs(["Films"])+`<div class="w sec"><h1>Films</h1><p style="margin:10px 0 26px;max-width:60ch">Short documentary films that take everyday objects apart. More are added as each one is researched and checked.</p><div class="reel" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${films().map(filmCard).join("").replace(/class="film"/g,'class="film" style="color:var(--ink);border-color:var(--rule)"')}</div></div>`}
+function about(){
+  view.innerHTML=crumbs(["About"])+`<div class="w sec"><div class="det" style="padding-top:0"><div class="panel"><h1>About this collection</h1>
+  <p>Materials Explorer is a personal project by NanPan about what everyday things are made of, and why those materials were chosen. Every record was researched from at least two sources (encyclopedias, university pages, manufacturers and industry bodies), then checked again by a separate fact-checking pass. Sources are listed on each record.</p>
+  <p>Catalogue numbers follow the drawer: ME for metals, PL for plastics and polymers, EL for electronics and EC for everyday and construction materials. The little stripes beside each number spell it out in the resistor colour code.</p>
+  <h2 style="margin-top:12px">Image credits</h2><div class="scroll"><table><thead><tr><th>Image</th><th>Title and creator</th><th>Licence</th></tr></thead><tbody>${CREDITS.map(c=>`<tr><td class="mono">${esc(c.file)}</td><td><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.title||"Untitled")}</a>${c.creator?" by "+esc(c.creator):""}</td><td>${c.license_url?`<a href="${esc(c.license_url)}" target="_blank" rel="noopener">${esc(c.license)}</a>`:esc(c.license)}</td></tr>`).join("")||'<tr><td colspan="3">No photos yet.</td></tr>'}</tbody></table></div></div>
+  <aside class="sidebar"><div class="rec"><h3>The collection</h3><dl><dt>Records</dt><dd class="mono">${DATA.length}</dd><dt>Films</dt><dd class="mono">${films().length}</dd><dt>Photos</dt><dd class="mono">${CREDITS.length}</dd><dt>Made by</dt><dd>NanPan</dd></dl></div></aside></div></div>`;
+}
+function results(){
+  const r=search(q.value),v=q.value.trim(),counts=Object.fromEntries(CATS.map(c=>[c.name,0]));
+  const saved=cat;cat="All";const all=search(q.value);cat=saved;all.list.forEach(x=>counts[x.e.category]++);
+  const hl=s=>{let h=esc(s);for(const t of r.toks)if(t.length>2)h=h.replace(new RegExp(`(${t.replace(/[^a-z0-9]/g,"")}[a-z]*)`,"gi"),"<mark>$1</mark>");return h};
+  view.innerHTML=crumbs(["Search"])+`<div class="w sec" style="padding-top:20px"><div class="results"><div>
+  <h1 style="font-size:clamp(28px,3.4vw,38px)">${r.list.length&&!r.all?`${r.list.length} result${r.list.length>1?"s":""} for “${esc(v)}”`:r.all?"Search the collection":`Nothing found for “${esc(v)}”`}</h1>
+  <p class="lab" id="status" aria-live="polite" style="margin-top:6px">${r.fixed?`Showing results for <b>${esc(r.fixed.join(" "))}</b>. `:""}${r.partial?"Matching some of your words. ":""}${cat!=="All"?`Filtered to ${esc(cat)}. <button type="button" id="allc" class="copy" style="margin:0 0 0 6px;min-height:32px;padding:2px 10px">Show all</button>`:""}</p>
+  <div class="res">${r.list.length?r.list.map(x=>{const s=x.f?snippet(x.f,r.toks):"";return `<a href="#${esc(x.e.id)}" data-id="${esc(x.e.id)}">${photo(x.e)}<span><span class="no">${esc(x.e._no)} · ${esc(x.e.category)}</span><b>${esc(x.e.name)}</b><span style="font-size:15.5px">${esc(x.e.tagline)}</span>${s?`<p class="hit">Matched ${hl(s.charAt(0).toLowerCase()+s.slice(1))}</p>`:""}</span></a>`}).join(""):`<div class="empty"><p>The collection has ${DATA.length} records so far. Try a material (copper, glass), an object (battery, pencil) or a use (pipes, wires).</p></div>`}</div></div>
+  <aside class="sidebar side"><div><h3>Filter by drawer</h3><div class="filt">${[{name:"All"},...CATS].map(c=>`<button type="button" data-f="${esc(c.name)}" aria-pressed="${c.name===cat}"><span>${esc(c.name)}</span><span class="mono">${c.name==="All"?all.list.length:counts[c.name]}</span></button>`).join("")}</div></div>
+  <div><h3>Popular searches</h3><div class="filt">${["what are reflectors made of","resistor","soda can","phone","pipes","tin foil"].map(s=>`<button type="button" data-q="${esc(s)}"><span>${esc(s)}</span><i class="ph ph-arrow-right"></i></button>`).join("")}</div></div></aside></div></div>`;
+}
+function scale(label,v,lo,hi,key,e){
+  if(v==null)return "";const pos=x=>`${(x-1)/4*100}%`;
+  const refs=[["carbon-steel","steel"],["polyethylene","PE plastic"]].filter(([id])=>id!==e.id&&BY[id]&&BY[id].props[key]!=null&&BY[id].props[key]!==v);
+  return `<div><span class="lab">${label}</span><div class="scale"><span class="mk" style="left:${pos(v)}">${v}/5</span><div class="ax"></div><div class="ends"><span>${lo}</span><span>${hi}</span></div>${refs.map(([id,n])=>`<span class="ref" style="left:${pos(BY[id].props[key])}">${n}</span>`).join("")}</div></div>`;
+}
 function detail(e){
-  const p=e.props||{},isObj=e.kind==="object";
-  const facts=[["Density",p.density_g_cm3!=null?p.density_g_cm3+" g/cm³":null],["Melts at",p.meltingPoint_C!=null?"about "+p.meltingPoint_C+" °C":null],["Conducts electricity",p.conductsElectricity],["Magnetic",p.magnetic],["Recyclable",p.recyclable]].filter(f=>f[1]!=null);
-  status.hidden=true;
-  view.innerHTML=`<a class="back" href="#">← All samples</a>
-  <div class="dhead${hasV(e.id)?" hasv":""}">${hasV(e.id)?`<div id="vbox"></div>`:`<div class="dpic">${draw(e.id).replace('viewBox="0 0 160 100"','viewBox="0 -4 160 108"')}</div>`}<div>
-    <span class="cat"><span class="dot" style="background:${catColor(e.category)}"></span>${esc(e.category)} · ${isObj?"object":"material"}</span>
-    <h1 tabindex="-1" style="margin-top:8px;outline:none">${esc(e.name)}</h1><p class="tagline">${esc(e.tagline)}</p>
-    ${(e.aka||[]).length?`<p class="aka">Also called: ${esc(e.aka.join(", "))}</p>`:""}
-    <p class="summary">${esc(e.summary)}</p>
-    ${e.analogy?`<div class="analogy"><b>Think of it like…</b>${esc(e.analogy)}</div>`:""}</div></div>
-  <div class="cols"><div>
-    <section class="sec"><h2>What it's made of</h2><p style="margin-top:10px">${esc(e.madeOf)}</p>
-    ${(e.parts||[]).length?`<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Part</th><th>Material</th><th>Why that material</th></tr></thead><tbody>${e.parts.map(x=>`<tr><td data-l="Part">${esc(x.part)}</td><td data-l="Material">${esc(x.material)}</td><td data-l="Why">${esc(x.why)}</td></tr>`).join("")}</tbody></table></div>`:""}</section>
-    <section class="sec"><h2>Why it's used</h2><ul class="list" style="margin-top:12px">${(e.whyUsed||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
-    <section class="sec"><h2>Where you'll find it</h2><ul class="uses" style="margin-top:12px">${(e.usedIn||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
-    <section class="sec"><h2>How it's made</h2><p style="margin-top:10px">${esc(e.howMade)}</p></section>
-  </div><aside>
-    <div class="panel"><h3>At a glance</h3>${meter("Strength",p.strength,"low","high")}${meter("Weight",p.weight,"light","heavy")}${meter("Cost",p.relativeCost,"cheap","pricey")}
-    ${facts.length?`<dl class="facts">${facts.map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>`:""}
-    ${p.notes?`<p class="note" style="margin:12px 0 0">${esc(p.notes)}</p>`:""}<p class="note" style="margin:10px 0 0">Meters are rough comparisons with other everyday materials.</p></div>
-    ${e.funFact?`<div class="panel fun"><h3>Fun fact</h3><p style="margin:0">${esc(e.funFact)}</p></div>`:""}
-    ${(e.related||[]).filter(r=>BY[r]).length?`<h3>Related samples</h3><div class="rel" style="margin-bottom:24px">${e.related.filter(r=>BY[r]).slice(0,4).map(r=>tile(BY[r])).join("")}</div>`:""}
-    <h3>Sources</h3><ol class="src">${(e.sources||[]).map(s=>`<li><a href="${/^https?:\/\//.test(s.url)?esc(s.url):"#"}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol>
-  </aside></div>`;
-  if(hasV(e.id))MXV.mount(document.getElementById("vbox"),e.id);
+  const c=CAT(e.category),p=e.props||{},isO=e.kind==="object",v=hasV(e.id);
+  const ds=[["Density",p.density_g_cm3!=null?p.density_g_cm3.toFixed(2)+" g/cm³":null],["Melts / softens at",p.meltingPoint_C!=null?"≈ "+p.meltingPoint_C+" °C":null],["Conducts electricity",p.conductsElectricity],["Magnetic",p.magnetic],["Recyclable",p.recyclable],["Relative cost",p.relativeCost!=null?p.relativeCost+" / 5":null]].filter(x=>x[1]!=null);
+  const rel=(e.related||[]).filter(r=>BY[r]).slice(0,4),next=films().filter(x=>x.id!==e.id).slice(0,3);
+  const tabs=[["overview","Overview"],["made","Made of"],["props","Properties"],["how","How it's made"],["src","Sources"]];
+  view.innerHTML=crumbs([`<a href="#${c.key}">${esc(c.name)}</a>`,esc(e.name)])+`<div class="w"><div class="title">${no(e)}<h1 tabindex="-1" style="outline:none">${esc(e.name)}</h1><p class="tl">${esc(e.tagline)}</p>${(e.aka||[]).length?`<p class="aka">Also known as: ${esc(e.aka.join(", "))}</p>`:""}</div>
+  <div class="det"><div>
+    ${v?`<div id="vbox"></div>`:`<figure style="margin:0">${photo(e,"",false,true)}${credit(e.photo)}</figure>`}
+    <div class="tabs" role="tablist" style="margin-top:26px">${tabs.map(([k,n],i)=>`<button role="tab" type="button" id="t-${k}" aria-controls="p-${k}" aria-selected="${!i}" data-tab="${k}">${n}</button>`).join("")}</div>
+    <div class="panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview"><p>${esc(e.summary)}</p>${e.analogy?`<p class="quote"><b>Think of it like this</b>${esc(e.analogy)}</p>`:""}<h3>Why it's used</h3><ul class="ticks">${(e.whyUsed||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Where you'll find it</h3><ul class="uses">${(e.usedIn||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${e.funFact?`<div class="dyk"><b>Did you know?</b> ${esc(e.funFact)}</div>`:""}</div>
+    <div class="panel" role="tabpanel" id="p-made" aria-labelledby="t-made" hidden><p>${esc(e.madeOf)}</p>${(e.parts||[]).length?`<div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Why that material</th></tr></thead><tbody>${e.parts.map(x=>`<tr><td><b>${esc(x.part)}</b></td><td>${esc(x.material)}</td><td>${esc(x.why)}</td></tr>`).join("")}</tbody></table></div>`:""}</div>
+    <div class="panel" role="tabpanel" id="p-props" aria-labelledby="t-props" hidden>${ds.length?`<table class="ds"><tbody>${ds.map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1])}</td></tr>`).join("")}</tbody></table>`:""}<div class="spec">${scale("Strength",p.strength,"weak","strong","strength",e)}${scale("Weight",p.weight,"light","heavy","weight",e)}${scale("Cost",p.relativeCost,"cheap","pricey","relativeCost",e)}</div>${p.notes?`<p class="lab">${esc(p.notes)}</p>`:""}<p class="lab">Scales are rough comparisons with other everyday materials; grey marks show steel and polyethylene for reference.</p></div>
+    <div class="panel" role="tabpanel" id="p-how" aria-labelledby="t-how" hidden><p>${esc(e.howMade)}</p></div>
+    <div class="panel" role="tabpanel" id="p-src" aria-labelledby="t-src" hidden><ol class="src">${(e.sources||[]).map(s=>`<li><a href="${/^https?:\/\//.test(s.url)?esc(s.url):"#"}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol></div>
+    ${(e.quiz||[]).length?`<h2 style="margin:40px 0 6px">Questions people ask</h2>${e.quiz.map((x,i)=>`<div class="qa" data-qi="${i}"><b>${esc(x.q)}</b><div class="choices">${x.choices.map((c2,j)=>`<button type="button" data-c="${j}">${esc(c2)}</button>`).join("")}</div><p class="why" hidden>${esc(x.explain)}</p></div>`).join("")}`:""}
+  </div><aside class="sidebar">
+    <div class="rec"><h3>Object details</h3><dl><dt>Object no.</dt><dd class="mono">${esc(e._no)}</dd><dt>Category</dt><dd><a href="#${c.key}">${esc(c.name)}</a></dd><dt>Type</dt><dd>${isO?"Object (several materials)":"Material"}</dd>${isO?`<dt>Made of</dt><dd>${esc([...new Set(e.parts.map(x=>x.material.split(/[,(;]/)[0].trim()))].slice(0,4).join("; "))}</dd>`:""}<dt>Recyclable</dt><dd>${esc(p.recyclable||"–")}</dd>${v?`<dt>Film</dt><dd class="mono">${fmt(MXV.length(e.id))}</dd>`:""}</dl>
+    <button class="copy" type="button" id="cite"><i class="ph ph-quotes"></i> Cite this page</button></div>
+    ${v&&e.photo?`<figure style="margin:0">${photo(e,"",true,true)}${credit(e.photo)}</figure>`:""}
+    ${rel.length?`<div class="side"><h3>Related objects</h3><div class="rows">${rel.map(r=>row(BY[r],esc(BY[r].category))).join("")}</div></div>`:""}
+    ${next.length?`<div class="side"><h3>Up next</h3><div class="rows">${next.map(r=>row(r,"Film · "+fmt(MXV.length(r.id)))).join("")}</div></div>`:""}
+  </aside></div></div>`;
+  if(v)MXV.mount(document.getElementById("vbox"),e.id,{no:e._no,credits:CREDITS.filter(x=>x.entry===e.id)});
 }
+
+/* ---------- routing ---------- */
 function route(){
   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(x){id=""}
-  if(Object.prototype.hasOwnProperty.call(BY,id)){detail(BY[id]);document.title=BY[id].name+" · Materials Explorer";window.scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true})}
-  else{document.title="Materials Explorer";home();if(lastId){const t=view.querySelector(`.tile[data-id="${CSS.escape(lastId)}"]`);if(t){t.focus({preventScroll:true});t.scrollIntoView({block:"center"})}lastId=""}}
+  const c=KEYCAT(id);
+  if(BY[id]){setNav(CAT(BY[id].category).key);detail(BY[id]);document.title=BY[id].name+" · Materials Explorer";window.scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true});return}
+  if(q.value.trim()){setNav("");results();document.title="Search · Materials Explorer";return}
+  setNav(id);document.title=(c?c.name:id==="films"?"Films":id==="about"?"About":"Home")+" · Materials Explorer";
+  if(c)category(c);else if(id==="films")filmsPage();else if(id==="about")about();else home();
+  if(id)window.scrollTo(0,0);
+  if(!id&&lastId){const t=view.querySelector(`a.card[href="#${CSS.escape(lastId)}"]`);if(t)t.focus({preventScroll:true});lastId=""}
 }
-function chips(){
-  const box=document.getElementById("chips");if(box.children.length){box.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));return}
-  box.innerHTML=[["All",""],...CATS].map(([c,col])=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${col?`<span class="dot" style="background:${col}"></span>`:""}${esc(c)}</button>`).join("");
-}
-function goHome(){if(location.hash.length>1)history.pushState(null,"",location.pathname+location.search);route()}
+function goSearch(){if(location.hash.length>1)history.pushState(null,"",location.pathname+location.search);route()}
 
 document.addEventListener("click",ev=>{
-  const t=ev.target.closest(".tile");if(t){if(!location.hash.slice(1)){fromHome=true;lastId=t.dataset.id}location.hash=t.dataset.id;return}
-  const c=ev.target.closest(".chip");if(c){cat=c.dataset.c;chips();goHome();return}
-  const tr=ev.target.closest("[data-q]");if(tr){q.value=tr.dataset.q;goHome();q.focus();return}
-  if(ev.target.id==="allc"){cat="All";chips();home();return}
-  const b=ev.target.closest(".back");if(b){ev.preventDefault();if(fromHome){fromHome=false;history.back()}else goHome()}
+  const a=ev.target.closest('a[href^="#"]');
+  if(a){const h=a.getAttribute("href").slice(1);if(!BY[h]){q.value="";cat="All"}if(BY[h]&&!location.hash.slice(1))lastId=h;if(("#"+h)===location.hash||(!h&&!location.hash)){ev.preventDefault();route()}return}
+  const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.f){cat=b.dataset.f;results();return}
+  if(b.dataset.q){q.value=b.dataset.q;goSearch();return}
+  if(b.id==="allc"){cat="All";results();return}
+  if(b.dataset.reg){reg=b.dataset.reg==="1";home();document.querySelector(`[data-reg="${b.dataset.reg}"]`).focus();return}
+  if(b.dataset.day){dayTab=b.dataset.day;home();document.querySelector(`[data-day="${b.dataset.day}"]`).focus();return}
+  if(b.dataset.tab){const k=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",t===b));document.querySelectorAll("[role=tabpanel][id^=p-]").forEach(p=>p.hidden=p.id!=="p-"+k);return}
+  if(b.dataset.c&&b.closest(".qa")){const box=b.closest(".qa"),e=BY[location.hash.slice(1)],x=e.quiz[+box.dataset.qi];box.querySelectorAll(".choices button").forEach((o,j)=>{o.classList.toggle("ok",j===x.answer);o.classList.toggle("no",o===b&&j!==x.answer);o.disabled=true});box.querySelector(".why").hidden=false;return}
+  if(b.id==="cite"){const e=BY[location.hash.slice(1)];const t=`“${e.name}” (${e._no}). Materials Explorer, by NanPan. Accessed ${new Date().toLocaleDateString()}.`;try{navigator.clipboard.writeText(t).then(()=>{b.innerHTML='<i class="ph ph-check"></i> Copied'},()=>{b.textContent=t})}catch(x){b.textContent=t}return}
 });
-q.addEventListener("input",goHome);
-document.getElementById("sf").addEventListener("submit",ev=>{ev.preventDefault();const r=search(q.value);if(q.value.trim()&&r.list.length)location.hash=r.list[0].e.id});
-document.addEventListener("keydown",ev=>{if(ev.key==="/"&&document.activeElement!==q){ev.preventDefault();q.focus()}});
+q.addEventListener("input",goSearch);
+document.getElementById("sf").addEventListener("submit",ev=>{ev.preventDefault();const r=search(q.value);if(q.value.trim()&&r.list.length&&!r.all)location.hash=r.list[0].e.id});
+document.addEventListener("keydown",ev=>{if(ev.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();q.focus()}});
 window.addEventListener("hashchange",route);
 
-fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  DATA=d;d.forEach(e=>{BY[e.id]=e;index(e)});
+Promise.all([fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch("credits.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,cr])=>{
+  DATA=d;CREDITS=cr;
+  const order=[];CATS.forEach(c=>d.filter(e=>e.category===c.name).forEach(e=>order.push(e)));
+  order.forEach((e,i)=>{e._n=i+1;e._no=`${CAT(e.category).code}-${String(i+1).padStart(2,"0")}`;BY[e.id]=e;index(e)});DATA=order;
   d.forEach(e=>[e.name,...(e.aka||[])].forEach(s=>norm(s).split(/\s+/).forEach(w=>{if(w.length>2&&!VOCAB.has(stem(w)))VOCAB.set(stem(w),w)})));
-  chips();route();
-}).catch(err=>{status.innerHTML=`The sample drawer couldn't load (${esc(err.message)}). Reload the page to try again.`});
+  document.getElementById("count").textContent=d.length;route();
+}).catch(err=>{view.innerHTML=`<div class="w sec"><p>The collection couldn't load (${esc(err.message)}). Reload the page to try again.</p></div>`});
 }
 </script>
 </body>

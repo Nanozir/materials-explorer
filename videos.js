@@ -1,173 +1,169 @@
-/* Materials Explorer: animated explainer videos. By NanPan.
-   Each video is a list of scenes {d: seconds, cap: caption, svg: markup in a 640x360 box}.
-   Elements animate through data attributes:
-     data-in="s"      start time in the scene (seconds)
-     data-fx="fade|up|drop|grow|left|right|draw"  how it enters (draw = stroke draws on)
-     data-d="s"       entry duration (default .6)
-     data-out="s"     fades out at this time
-     data-blink="s"   gentle pulse with this period
-     data-move="#id"  travels along that path (drawn around 0,0); data-period, data-off (0-1), data-from, data-once
+/* Materials Explorer: documentary-style explainer films. By NanPan.
+   A film is a list of scenes {d: seconds, cap: subtitle, svg: markup in a 640x360 frame}.
+   The player adds an ident (catalogue number + ruler) before and an end slate (photo credits) after.
+   Animation is driven by data attributes:
+     data-in / data-fx (fade|up|left|right|grow|draw|wipe) / data-d   entry time, effect, duration
+     data-out      fade out at this time
+     data-blink    gentle pulse period
+     data-move="#path" data-period data-off data-from data-once   travel along a path (shape drawn around 0,0)
+     data-kb="s0 s1 dx dy"   Ken Burns: scale s0->s1 and drift dx,dy across the whole scene
 */
 (() => {
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const ease = p => 1 - (1 - p) ** 3;
-const back = p => { const c = 1.6; return 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2; };
-const T = (x, y, s, a = "") => `<text x="${x}" y="${y}" ${a}>${s}</text>`;
-const lines = (x, y, arr, a = "", gap = 23) => `<text x="${x}" y="${y}" ${a}>${arr.map((s, i) => `<tspan x="${x}" dy="${i ? gap : 0}"${i === 0 && arr.length > 1 ? ' font-weight="700"' : ""}>${s}</tspan>`).join("")}</text>`;
+const sine = p => -(Math.cos(Math.PI * p) - 1) / 2;
+const INK = "#16181b", PAPER_C = "#f3f0e8", ORG = "#ff7a3d", BLUE = "#1f4e8c", INKP = "#1b1c1e";
+const COND = `font-family="IBM Plex Sans Condensed, Arial Narrow, sans-serif"`, MONO = `font-family="IBM Plex Mono, monospace"`;
 const IN = (t, fx = "fade", more = "") => `data-in="${t}" data-fx="${fx}" ${more}`;
+const xml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/* ---------- shared drawings ---------- */
-const BG = `<rect width="640" height="360" fill="#17191d"/>`;
-const resistorBody = (x, y, w, h) => { // centred at x,y
-  const l = x - w / 2, b = w / 6;
-  return `<rect x="${l}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#dcbf8f" stroke="#a88a5a" stroke-width="1.5"/>
-  <rect x="${l + b * .8}" y="${y - h / 2}" width="${b * .45}" height="${h}" fill="#7a4a1c"/><rect x="${l + b * 1.9}" y="${y - h / 2}" width="${b * .45}" height="${h}" fill="#111"/>
-  <rect x="${l + b * 2.8}" y="${y - h / 2}" width="${b * .45}" height="${h}" fill="#d52b1e"/><rect x="${l + b * 4.6}" y="${y - h / 2}" width="${b * .45}" height="${h}" fill="#c9a43a"/>
-  <path d="M${l + h / 2} ${y - h / 2 + 4}H${l + w - h / 2}" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>`;
-};
-const circuit = () => `<path id="loop" d="M120 90H520V270H120Z" fill="none" stroke="#8b939b" stroke-width="4"/>
-  <rect x="96" y="158" width="48" height="44" fill="#17191d"/><path d="M94 168H146" stroke="#eef0f2" stroke-width="4"/><path d="M106 192H134" stroke="#eef0f2" stroke-width="9"/>
-  ${T(62, 186, "Battery", 'text-anchor="middle" font-size="16" fill="#a3a9b0"')}
-  <rect x="298" y="66" width="44" height="44" fill="#17191d"/><path d="M312 110V124M328 110V124" stroke="#8b939b" stroke-width="3"/>`;
-const ledOn = `<path d="M304 108V84a16 16 0 0 1 32 0V108z" fill="#ff3b30"/><path d="M312 84a8 8 0 0 1 6-7" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;
-const ledDead = `<path d="M304 108V84a16 16 0 0 1 32 0V108z" fill="#4a4d52"/>`;
-const dots = (path, n, per, col = "#ffd166", r = 5, extra = "") => Array.from({length: n}, (_, i) => `<circle r="${r}" fill="${col}" data-move="${path}" data-period="${per}" data-off="${(i / n).toFixed(3)}" ${extra}/>`).join("");
-const car = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 40V22Q2 12 14 10L44 6 70-12Q78-18 92-18H120Q132-18 140-8L156 10Q170 12 172 24V40Z" fill="#3d6fb8"/>
-  <path d="M78-8 92-12H118Q126-12 132-4L142 8H72Z" fill="#a9c6ec" opacity=".85"/><circle cx="36" cy="42" r="16" fill="#111"/><circle cx="36" cy="42" r="7" fill="#8b939b"/><circle cx="132" cy="42" r="16" fill="#111"/><circle cx="132" cy="42" r="7" fill="#8b939b"/>
-  <rect x="164" y="16" width="10" height="10" rx="3" fill="#fff6c9"/><circle cx="104" cy="2" r="5" fill="#f2c9a0"/></g>`;
-const night = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1428"/><stop offset="1" stop-color="#1d2230"/></linearGradient>
-  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
-  <radialGradient id="rglow"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient></defs>
-  <rect width="640" height="360" fill="url(#sky)"/>${[[60, 40], [180, 70], [300, 30], [420, 60], [560, 35], [610, 110], [250, 120], [90, 140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".7"/>`).join("")}
-  <rect y="290" width="640" height="70" fill="#2a2c31"/><path d="M0 328H640" stroke="#e9ecef" stroke-width="4" stroke-dasharray="30 26" opacity=".5"/>`;
-const bike = `<g fill="none" stroke="#c3c8cd" stroke-width="4"><circle cx="480" cy="262" r="32"/><circle cx="586" cy="262" r="32"/><path d="M480 262 512 214H566L586 262M512 214 532 262H480M566 214 556 196H540M532 262 524 206"/></g>
-  <rect x="452" y="214" width="12" height="18" rx="3" fill="#e3342a" stroke="#8e1a13"/>`;
-const cube = (cx, cy, s, cols = ["#ff7a66", "#d7301f", "#8e1a13"], extra = "") => { const h = .866 * s;
-  return `<g ${extra}><path d="M${cx} ${cy - s}L${cx + h} ${cy - s / 2}L${cx} ${cy}L${cx - h} ${cy - s / 2}Z" fill="${cols[0]}"/><path d="M${cx - h} ${cy - s / 2}L${cx} ${cy}L${cx} ${cy + s}L${cx - h} ${cy + s / 2}Z" fill="${cols[1]}"/><path d="M${cx} ${cy}L${cx + h} ${cy - s / 2}L${cx + h} ${cy + s / 2}L${cx} ${cy + s}Z" fill="${cols[2]}"/></g>`; };
-const flash = (x, y, t, r = 22, col = "#fff6c9") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity=".9" ${IN(t, "grow", `data-d=".25" data-out="${t + .45}"`)}/>`;
+/* ---------- building blocks ---------- */
+const PLATE = (src, kb, inner = "") => `<rect width="640" height="360" fill="${INK}"/><g data-kb="${kb}"><image href="${src}" width="640" height="360" preserveAspectRatio="xMidYMid slice"/>${inner}</g>
+  <rect width="640" height="360" fill="url(#vig)" pointer-events="none"/>`;
+const DEFS = `<defs><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <pattern id="grid16" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e2dccd" stroke-width="1"/></pattern>
+  <pattern id="hMetal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="${INKP}" stroke-width="1"/></pattern>
+  <pattern id="hCeram" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8M0 0H8" stroke="${INKP}" stroke-width=".8"/></pattern>
+  <pattern id="hPlast" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V10" stroke="${INKP}" stroke-width=".9"/><path d="M5 0V10" stroke="${INKP}" stroke-width=".6" stroke-dasharray="2 2"/></pattern>
+  <pattern id="hGlass" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="${BLUE}" stroke-width=".7"/></pattern></defs>`;
+const PAPER = (fig, no) => `<rect width="640" height="360" fill="${PAPER_C}"/><rect width="640" height="360" fill="url(#grid16)"/>
+  <g ${MONO} font-size="10" fill="${INKP}">${(() => { const tb = `${fig} · NOT TO SCALE · ${no}`, w = Math.round(tb.length * 6.05 + 16); return `<rect x="${624 - w}" y="326" width="${w}" height="22" fill="${PAPER_C}" stroke="${INKP}"/><text x="${632 - w}" y="341">${xml(tb)}</text>`; })()}</g>`;
+const PT = (x, y, s, a = "") => `<text x="${x}" y="${y}" fill="${INKP}" ${COND} ${a}>${xml(s)}</text>`;
+const W = (s, px) => Math.round(s.length * px + 18);
+/* lower third: name + datasheet line */
+const LT = (name, sub, t = .8, out = "") => { const w = Math.max(W(name.toUpperCase(), 11.2), W(sub, 7.1));
+  return `<g ${IN(t, "wipe", `data-d=".4" ${out ? `data-out="${out}"` : ""}`)}><rect x="32" y="282" width="3" height="46" fill="${ORG}"/><rect x="35" y="282" width="${w}" height="46" fill="${INK}" opacity=".88"/>
+  <text x="47" y="303" fill="#fff" ${COND} font-weight="700" font-size="19" letter-spacing=".04em">${xml(name.toUpperCase())}</text><text x="47" y="320" fill="#c9ced3" ${MONO} font-size="11.5">${xml(sub)}</text></g>`; };
+/* numbered callout: marker at (x,y), elbow to (ex,ey), then horizontal to lx, label chip beyond lx */
+const CO = (n, x, y, ex, ey, lx, label, t, out = "", paper = false) => {
+  const left = lx < ex, w = W(label, 7.9);
+  if (!left && lx + w + 4 > 628) lx = 628 - w - 4; if (left && lx - w - 4 < 12) lx = 12 + w + 4;
+  const cx = left ? lx - w : lx, ang = Math.atan2(ey - y, ex - x);
+  const sx = x + Math.cos(ang) * 11, sy = y + Math.sin(ang) * 11, o = out ? `data-out="${out}"` : "";
+  return `<g ${IN(t, "grow", `data-d=".3" ${o}`)}><circle cx="${x}" cy="${y}" r="11" fill="${INK}" fill-opacity=".6" stroke="${ORG}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="#fff" ${MONO} font-size="12.5">${n}</text></g>
+  <path d="M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex} ${ey}H${lx}" fill="none" stroke="${paper ? INKP : "#fff"}" stroke-width="1.5" ${IN(t + .2, "draw", `data-d=".4" ${o}`)}/>
+  <g ${IN(t + .55, "fade", `data-d=".25" ${o}`)}><circle cx="${lx}" cy="${ey}" r="2.5" fill="${paper ? INKP : "#fff"}"/><rect x="${cx + (left ? -4 : 4)}" y="${ey - 13}" width="${w}" height="26" fill="${INK}"/><text x="${cx + (left ? 5 : 13)}" y="${ey + 5}" fill="#fff" ${COND} font-size="15.5">${xml(label)}</text></g>`; };
+const CHAP = (n, title) => `<rect width="640" height="360" fill="${INK}"/><text x="48" y="150" fill="${ORG}" ${MONO} font-size="14" ${IN(.1)}>${n}</text>
+  <text x="48" y="194" fill="#fff" ${COND} font-weight="700" font-size="38" ${IN(.25, "up")}>${xml(title)}</text><path d="M48 214H592" stroke="#5a6168" stroke-width="1" ${IN(.4, "draw", 'data-d=".5"')}/>`;
+const flash = (x, y, t, r = 16) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ORG}" opacity=".55" ${IN(t, "grow", `data-d=".2" data-out="${t + .5}"`)}/>`;
+const dots = (path, n, per, col, r = 4.5, extra = "") => Array.from({ length: n }, (_, i) => `<circle r="${r}" fill="${col}" data-move="${path}" data-period="${per}" data-off="${(i / n).toFixed(3)}" ${extra}/>`).join("");
+const cubes = (x0, y0, cols, rows, s) => { let o = ""; const h = .866 * s; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const cx = x0 + c * 2 * h + (r % 2) * h, cy = y0 + r * 1.5 * s;
+  o += `<path d="M${cx} ${cy - s}L${cx + h} ${cy - s / 2}L${cx} ${cy}L${cx - h} ${cy - s / 2}Z" fill="#ff8a70"/><path d="M${cx - h} ${cy - s / 2}L${cx} ${cy}L${cx} ${cy + s}L${cx - h} ${cy + s / 2}Z" fill="#c8301f"/><path d="M${cx} ${cy}L${cx + h} ${cy - s / 2}L${cx + h} ${cy + s / 2}L${cx} ${cy + s}Z" fill="#7d150d"/>`; } return o; };
 
-/* ---------- the videos ---------- */
+/* ---------- the films ---------- */
 const V = {};
+const P = "img/v/";
 
-V.resistor = { title: "How a resistor works", poster: 2.2, scenes: [
- { d: 6, cap: "Too much current can destroy delicate parts, like this LED.", svg: BG + circuit() +
-   `<g data-out="3.4">${ledOn}</g><circle cx="320" cy="92" r="46" fill="#ff3b30" opacity=".25" data-out="3.2" data-blink=".5"/>` +
-   dots("#loop", 16, 1.3, "#ffd166", 5, 'data-out="3.5"') + ledDead.replace("<path", '<path data-in="3.4"') + flash(320, 90, 3.0, 60) +
-   `<g ${IN(3.4, "grow", 'data-out="5"')}><circle cx="300" cy="62" r="16" fill="#8b939b"/><circle cx="322" cy="50" r="20" fill="#a3a9b0"/><circle cx="346" cy="64" r="14" fill="#8b939b"/></g>` +
-   T(320, 210, "Too much current!", `font-size="26" font-weight="700" text-anchor="middle" fill="#ff8a7a" ${IN(3.8, "up")}`) },
- { d: 6, cap: "A resistor limits the flow, so the LED glows calmly.", svg: BG + circuit() + ledOn +
-   `<circle cx="320" cy="92" r="40" fill="#ff3b30" opacity=".3" ${IN(1.4, "fade", 'data-blink="2.4"')}/>` +
-   `<g ${IN(.2, "drop", 'data-d=".9"')}><rect x="262" y="256" width="116" height="28" fill="#17191d"/>${resistorBody(320, 270, 104, 28)}</g>` +
-   dots("#loop", 10, 7, "#ffd166", 5, 'data-in="1.1"') +
-   T(320, 318, "Resistor", `font-size="20" font-weight="700" text-anchor="middle" ${IN(1, "up")}`) +
-   T(320, 190, "Calm, steady flow", `font-size="22" text-anchor="middle" fill="#a3a9b0" ${IN(2.2, "up")}`) },
- { d: 8, cap: "Inside: paint bands, a lacquer coat, a thin resistive film and a ceramic core.", svg: BG +
-   `<g data-out="1.3">${resistorBody(320, 180, 300, 70)}<path d="M60 180H170M470 180H580" stroke="#b8bec4" stroke-width="5"/></g>` +
-   `<g ${IN(1.5, "up")}><rect x="150" y="44" width="16" height="40" fill="#7a4a1c"/><rect x="200" y="44" width="16" height="40" fill="#111" stroke="#555"/><rect x="240" y="44" width="16" height="40" fill="#d52b1e"/><rect x="340" y="44" width="16" height="40" fill="#c9a43a"/>${lines(420, 60, ["Colour bands", "paint: shows the value"])}</g>` +
-   `<g ${IN(2.9, "up")}><rect x="120" y="116" width="280" height="40" rx="20" fill="#dcbf8f" opacity=".9" stroke="#a88a5a"/>${lines(420, 132, ["Lacquer coat", "keeps out water"])}</g>` +
-   `<g ${IN(4.3, "up")}><rect x="136" y="196" width="248" height="28" rx="6" fill="#4a4d52" stroke="#8b939b"/><path d="M144 202H376" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>${lines(420, 206, ["Resistive film", "carbon or metal alloy"])}</g>` +
-   `<g ${IN(5.7, "up")}><rect x="150" y="270" width="220" height="24" rx="12" fill="#f4f1ea"/>${lines(420, 278, ["Ceramic core", "insulates, takes heat"])}</g>` },
- { d: 7.5, cap: "A laser cuts a spiral groove in the film. The current must take the long road, which sets the exact value.", svg: BG +
-   `<path id="lz" d="M160 128H480" fill="none"/><rect x="132" y="158" width="376" height="60" rx="12" fill="#4a4d52" stroke="#8b939b"/><path d="M140 166H500" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>` +
-   Array.from({length: 21}, (_, i) => { const x = 160 + i * 16; return `<path d="M${x} 160L${x + 12} 216" stroke="#d9dde1" stroke-width="2.5" ${IN((.5 + i * .19).toFixed(2), "fade", 'data-d=".2"')}/>`; }).join("") +
-   `<g data-move="#lz" data-period="4" data-from=".4" data-once data-out="4.6"><rect x="-16" y="-44" width="32" height="28" rx="5" fill="#9aa3ab"/><path d="M0-16V30" stroke="#ff3b30" stroke-width="3"/><circle cy="30" r="6" fill="#ff8a80"/></g>` +
-   T(320, 70, "Laser cutting a spiral", `font-size="22" text-anchor="middle" font-weight="700" ${IN(.3, "up")}`) +
-   `<path id="zz" d="M140 188${Array.from({length: 22}, (_, i) => `L${154 + i * 16} ${i % 2 ? 170 : 206}`).join("")}L500 188" fill="none" stroke="#ef9560" stroke-width="2" stroke-dasharray="4 5" ${IN(4.7)}/>` +
-   dots("#zz", 7, 5, "#ffd166", 5, 'data-in="4.9"') +
-   T(320, 268, "Current takes the long road", `font-size="22" text-anchor="middle" fill="#ef9560" ${IN(5.1, "up")}`) },
- { d: 8, cap: "Metal caps and tin-coated copper leads finish it. Phones use chip resistors smaller than a grain of rice.", svg: BG +
-   `<path d="M392 40V320" stroke="#3a3d42" stroke-width="2"/><rect x="128" y="152" width="144" height="40" rx="8" fill="#dcbf8f" stroke="#a88a5a"/>` +
-   `<rect x="108" y="146" width="26" height="52" rx="5" fill="#c3c8cd" ${IN(.4, "left")}/><rect x="266" y="146" width="26" height="52" rx="5" fill="#c3c8cd" ${IN(.4, "right")}/>` +
-   `<path d="M108 172H24M292 172H376" stroke="#b8bec4" stroke-width="5" ${IN(1.4, "draw", 'data-d=".7"')}/>` + flash(108, 172, 1.5, 16, "#ffd166") + flash(292, 172, 1.6, 16, "#ffd166") +
-   T(200, 120, "Metal end caps", `font-size="20" text-anchor="middle" font-weight="700" ${IN(.7, "up")}`) +
-   lines(200, 238, ["Tin-coated", "copper leads"], `text-anchor="middle" font-size="19" ${IN(1.9, "up")}`) +
-   T(516, 80, "In phones:", `font-size="20" text-anchor="middle" font-weight="700" ${IN(2.9, "up")}`) +
-   `<g ${IN(3.4, "grow")}><ellipse cx="470" cy="160" rx="38" ry="15" fill="#f3ecd8"/><path d="M444 154Q470 146 498 154" stroke="#fff" stroke-width="3" fill="none"/></g>` +
-   `<g ${IN(3.9, "grow")}><rect x="560" y="151" width="32" height="18" rx="2" fill="#2e3035" stroke="#8b939b"/><rect x="556" y="151" width="8" height="18" fill="#c3c8cd"/><rect x="588" y="151" width="8" height="18" fill="#c3c8cd"/></g>` +
-   T(470, 200, "rice grain", `font-size="16" text-anchor="middle" fill="#a3a9b0" ${IN(3.5)}`) + T(576, 200, "chip resistor", `font-size="16" text-anchor="middle" fill="#a3a9b0" ${IN(4)}`) +
-   lines(516, 246, ["alumina base", "ruthenium oxide film", "glass coat", "nickel + tin ends"], `text-anchor="middle" font-size="17" ${IN(4.8, "up")}`, 22).replace('font-weight="700"', "") },
- { d: 7, cap: "Think of a narrow section of pipe: the pinch limits how much water gets through.", svg: BG +
-   `<path d="M40 128H228L272 164H368L412 128H600V232H412L368 196H272L228 232H40Z" fill="#2b6cb0" opacity=".35"/>` +
-   `<path d="M40 128H228L272 164H368L412 128H600M40 232H228L272 196H368L412 232H600" fill="none" stroke="#c3c8cd" stroke-width="5"/>` +
-   `<path id="pa" d="M40 180H260" fill="none"/><path id="pb" d="M260 180H380" fill="none"/><path id="pc" d="M380 180H600" fill="none"/><path id="pa2" d="M40 150H226" fill="none"/><path id="pa3" d="M40 210H226" fill="none"/><path id="pc2" d="M414 150H600" fill="none"/><path id="pc3" d="M414 210H600" fill="none"/>` +
-   dots("#pa", 5, 2.4, "#8ecdf7", 6) + dots("#pa2", 5, 2.4, "#8ecdf7", 6) + dots("#pa3", 5, 2.4, "#8ecdf7", 6) + dots("#pb", 4, 3.2, "#8ecdf7", 6) + dots("#pc", 3, 2.4, "#8ecdf7", 6) + dots("#pc2", 2, 2.4, "#8ecdf7", 6) + dots("#pc3", 2, 2.4, "#8ecdf7", 6) +
-   lines(134, 82, ["Wire", "= wide pipe"], `text-anchor="middle" ${IN(.5, "up")}`) +
-   lines(320, 250, ["Resistor", "= the narrow pinch"], `text-anchor="middle" fill="#ef9560" ${IN(1.6, "up")}`) +
-   lines(506, 82, ["Voltage", "= water pressure"], `text-anchor="middle" ${IN(3, "up")}`) +
-   lines(134, 284, ["Current", "= how much flows"], `text-anchor="middle" ${IN(4, "up")}`) }
+V.resistor = { title: "How a resistor works", poster: 4.5, scenes: [
+ { d: 6.5, cap: "A resistor is a tiny part that holds back electric current. This one has a carbon film inside.", svg: PLATE(P + "resistor-1.jpg", "1 1.1 -30 18",
+   CO(1, 360, 84, 400, 30, 450, "Colour bands give the value", 1.6) + CO(2, 529, 236, 470, 290, 400, "Tin-coated copper lead", 3.2)) + LT("Resistor", "EL-14 · film on a ceramic rod", .5, "5.6") },
+ { d: 6, cap: "Without one, too much current would flow through this LED and burn it out.", svg: PLATE(P + "resistor-2.jpg", "1.06 1 12 -6",
+   CO(1, 178, 192, 250, 262, 330, "LED: needs a resistor in its path", 1)) },
+ { d: 1.8, cap: "Inside the resistor.", svg: CHAP("01", "Inside the resistor") },
+ { d: 9, cap: "Cut it in half: a lacquer coat, a resistive film thinner than a hair, a ceramic core and metal end caps.", svg: PAPER("FIG. 1 · SECTION A–A", "EL-14") +
+   `<path d="M40 170H134M506 170H600" stroke="${INKP}" stroke-width="4" ${IN(.2, "draw", 'data-d=".6"')}/>
+   <path d="M190 120H450A50 50 0 0 1 450 220H190A50 50 0 0 1 190 120Z" fill="none" stroke="${INKP}" stroke-width="1.5" ${IN(.3, "draw", 'data-d="1"')}/>
+   <g ${IN(1.3, "wipe", 'data-d="1.6"')}>
+     <path d="M190 120H450A50 50 0 0 1 450 220H190A50 50 0 0 1 190 120Z" fill="url(#hPlast)" stroke="${INKP}" stroke-width="1.5"/>
+     <rect x="160" y="130" width="320" height="80" rx="4" fill="${INKP}"/>
+     <rect x="160" y="136" width="320" height="68" fill="${PAPER_C}"/><rect x="160" y="136" width="320" height="68" fill="url(#hCeram)" stroke="${INKP}"/>
+     <rect x="134" y="112" width="34" height="116" rx="3" fill="${PAPER_C}"/><rect x="134" y="112" width="34" height="116" rx="3" fill="url(#hMetal)" stroke="${INKP}" stroke-width="1.5"/>
+     <rect x="472" y="112" width="34" height="116" rx="3" fill="${PAPER_C}"/><rect x="472" y="112" width="34" height="116" rx="3" fill="url(#hMetal)" stroke="${INKP}" stroke-width="1.5"/></g>
+   <path id="sec" d="M130 100H510" fill="none"/><path d="M0 0V140" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="6 4" data-move="#sec" data-period="1.6" data-from="1.3" data-once data-in="1.3" data-out="3"/>
+   <g ${IN(3, "fade")}><path d="M140 252H500M140 246V258M500 246V258" stroke="${BLUE}" stroke-width="1"/><text x="320" y="246" text-anchor="middle" fill="${BLUE}" ${MONO} font-size="11">≈ 6 mm</text></g>` +
+   CO(1, 300, 125, 260, 70, 200, "Lacquer coat", 3.4, "7.4", true) + CO(2, 380, 208, 420, 284, 470, "Resistive film", 4.4, "", true) + CO(3, 250, 170, 200, 284, 160, "Ceramic core", 5.4, "", true) + CO(4, 489, 140, 452, 70, 420, "Metal end cap", 7.5, "", true) },
+ { d: 8, cap: "A laser cuts a spiral groove through the film. The current has to wind around it, and the longer path sets the exact value.", svg: PAPER("FIG. 2 · LASER TRIMMING", "EL-14") +
+   `<path id="lz" d="M150 70H490" fill="none"/><rect x="120" y="140" width="400" height="70" rx="6" fill="#d9dcdf" stroke="${INKP}" stroke-width="1.5"/>` +
+   Array.from({ length: 22 }, (_, i) => { const x = 146 + i * 16; return `<path d="M${x} 141L${x + 14} 209" stroke="${INKP}" stroke-width="2" ${IN((.5 + i * .17).toFixed(2), "fade", 'data-d=".15"')}/>`; }).join("") +
+   `<g data-move="#lz" data-period="3.8" data-from=".4" data-once data-in=".3" data-out="4.4"><rect x="-15" y="-42" width="30" height="26" fill="${INKP}"/><path d="M0-16V70" stroke="${ORG}" stroke-width="2.5"/></g>` +
+   `<path id="zz" d="M120 175${Array.from({ length: 23 }, (_, i) => `L${138 + i * 16} ${i % 2 ? 150 : 200}`).join("")}L520 175" fill="none" stroke="${ORG}" stroke-width="1.5" stroke-dasharray="3 4" ${IN(4.5)}/>` + dots("#zz", 7, 5, ORG, 4.5, 'data-in="4.6"') +
+   CO(1, 230, 70, 200, 40, 160, "Laser cuts a spiral", .9, "4.4", true) + CO(2, 410, 205, 440, 270, 480, "Current takes the long way", 5, "", true) },
+ { d: 6.5, cap: "Phones use chip resistors smaller than a grain of rice: a ceramic base, a printed film and nickel-and-tin ends.", svg: PLATE(P + "resistor-3.jpg", "1 1.12 -20 10",
+   CO(1, 312, 168, 352, 228, 420, "Chip resistor, about 1 mm long", 1.2)) + LT("Chip resistor", "alumina · ruthenium oxide · glass · Ni + Sn", 2.6) },
+ { d: 7, cap: "Think of a narrow section of pipe: the squeeze limits how much water gets through.", svg: PAPER("FIG. 3 · WATER ANALOGY", "EL-14") +
+   `<path d="M40 128H228L272 164H368L412 128H600V232H412L368 196H272L228 232H40Z" fill="${BLUE}" opacity=".16"/><path d="M40 128H228L272 164H368L412 128H600M40 232H228L272 196H368L412 232H600" fill="none" stroke="${INKP}" stroke-width="2"/>
+   <path id="pa" d="M40 180H262" fill="none"/><path id="pb" d="M262 180H378" fill="none"/><path id="pc" d="M378 180H600" fill="none"/><path id="pa2" d="M40 150H228" fill="none"/><path id="pa3" d="M40 210H228" fill="none"/><path id="pc2" d="M412 150H600" fill="none"/><path id="pc3" d="M412 210H600" fill="none"/>` +
+   dots("#pa", 5, 2.4, BLUE, 5) + dots("#pa2", 5, 2.4, BLUE, 5) + dots("#pa3", 5, 2.4, BLUE, 5) + dots("#pb", 4, 3.2, BLUE, 5) + dots("#pc", 3, 2.4, BLUE, 5) + dots("#pc2", 2, 2.4, BLUE, 5) + dots("#pc3", 2, 2.4, BLUE, 5) +
+   PT(134, 100, "Wire = wide pipe", `text-anchor="middle" font-size="18" ${IN(.5, "up")}`) + PT(320, 262, "Resistor = the squeeze", `text-anchor="middle" font-size="18" font-weight="700" ${IN(1.5, "up")}`) +
+   PT(506, 100, "Voltage = water pressure", `text-anchor="middle" font-size="18" ${IN(2.7, "up")}`) + PT(134, 286, "Current = how much flows", `text-anchor="middle" font-size="18" ${IN(3.8, "up")}`) }
 ]};
 
-V.reflector = { title: "How a reflector works", poster: 3.2, scenes: [
- { d: 7, cap: "No battery, no bulb, yet it glows in your headlights.", svg: night + bike + car(20, 238) +
-   `<path d="M194 258L460 196V320Z" fill="url(#beam)" ${IN(.3)}/>` +
-   `<path d="M194 259L456 224" stroke="#ffd166" stroke-width="3" ${IN(1, "draw", 'data-d="1.1"')}/>` +
-   `<circle cx="458" cy="223" r="34" fill="url(#rglow)" ${IN(2.1, "fade", 'data-blink="1.4"')}/>` +
-   `<path d="M456 226L130 240" stroke="#ff6b5b" stroke-width="3" ${IN(2.2, "draw", 'data-d="1.1"')}/>` +
-   lines(470, 70, ["No battery, no bulb", "it sends your light back"], `text-anchor="middle" ${IN(3.4, "up")}`) },
- { d: 6.5, cap: "A flat mirror bounces light away at an angle, so it misses the driver.", svg: night + car(20, 238) +
-   `<path d="M470 140L530 260" stroke="#e9ecef" stroke-width="7" stroke-linecap="round" ${IN(.2)}/>` + T(500, 116, "Flat mirror", `font-size="20" font-weight="700" text-anchor="middle" ${IN(.3)}`) +
-   `<path d="M194 259L500 200" stroke="#ffd166" stroke-width="3" ${IN(.8, "draw", 'data-d="1"')}/>` +
-   `<path d="M500 200L370 320" stroke="#ffd166" stroke-width="3" ${IN(1.9, "draw", 'data-d=".9"')}/>` +
-   `<g ${IN(3, "grow")}><path d="M110 180l28 28M138 180l-28 28" stroke="#ff5a4a" stroke-width="7" stroke-linecap="round"/></g>` +
-   T(124, 160, "Misses the driver", `font-size="20" text-anchor="middle" fill="#ff8a7a" ${IN(3.2, "up")}`) },
- { d: 7.5, cap: "The back of a reflector is covered in tiny corner-cube prisms.", svg: BG +
-   `<defs><clipPath id="disc"><circle cx="190" cy="180" r="128"/></clipPath></defs><circle cx="190" cy="180" r="140" fill="#8e1a13"/>` +
-   `<g clip-path="url(#disc)" ${IN(.5, "grow", 'data-d=".8"')}>${(() => { let s = ""; for (let r = 0; r < 12; r++) for (let c = 0; c < 10; c++) s += cube(40 + c * 31.2 + (r % 2) * 15.6, 40 + r * 27, 18); return s; })()}</g>` +
-   `<circle cx="190" cy="180" r="128" fill="none" stroke="#5a0f0a" stroke-width="4"/>` +
-   `<path d="M230 142L392 112" stroke="#eef0f2" stroke-width="2" stroke-dasharray="5 5" ${IN(2)}/>` +
-   `<circle cx="227" cy="148" r="22" fill="none" stroke="#fff" stroke-width="3" ${IN(1.9, "grow")}/>` +
-   cube(500, 160, 84, ["#ff7a66", "#d7301f", "#8e1a13"], IN(2.3, "grow", 'data-d=".7"')) +
-   T(470, 100, "1", `font-size="22" font-weight="700" text-anchor="middle" ${IN(3.4, "grow")}`) + T(462, 210, "2", `font-size="22" font-weight="700" text-anchor="middle" ${IN(3.8, "grow")}`) + T(540, 210, "3", `font-size="22" font-weight="700" text-anchor="middle" ${IN(4.2, "grow")}`) +
-   lines(500, 290, ["Three walls at right angles,", "like the inside corner of a box"], `text-anchor="middle" font-size="18" ${IN(4.8, "up")}`) },
- { d: 7.5, cap: "Each bounce turns the light, and the corner sends it straight back where it came from.", svg: BG +
-   `<path d="M340 80L440 180L340 280Z" fill="#9fe3f2" opacity=".18"/><path d="M340 80L440 180L340 280" fill="none" stroke="#eef0f2" stroke-width="5" stroke-linejoin="round"/>` +
-   `<path d="M40 130H390V230H40" fill="none" stroke="#ffd166" stroke-width="4" stroke-linejoin="round" ${IN(.6, "draw", 'data-d="3.6"')}/>` +
-   flash(390, 130, 2.15) + flash(390, 230, 2.6) +
-   T(150, 116, "Light comes in", `font-size="19" text-anchor="middle" ${IN(.7, "up")}`) +
-   T(456, 128, "bounce 1", `font-size="19" fill="#ffd166" ${IN(2.2)}`) + T(456, 240, "bounce 2", `font-size="19" fill="#ffd166" ${IN(2.7)}`) +
-   T(150, 260, "...and goes straight back", `font-size="19" text-anchor="middle" fill="#ffd166" ${IN(4, "up")}`) +
-   T(320, 330, "Drawn flat. A real corner has 3 walls, so it works at any angle.", `font-size="15" text-anchor="middle" fill="#a3a9b0" ${IN(4.8)}`) },
- { d: 7.5, cap: "Reflective road paint does the same trick with tiny glass beads.", svg: BG +
-   `<circle cx="200" cy="180" r="80" fill="#d6f1ea" opacity=".18" stroke="#d6f1ea" stroke-width="3"/><path d="M150 140a62 62 0 0 1 40-22" stroke="#fff" stroke-width="4" fill="none" opacity=".5"/>` +
-   `<path d="M20 150H126L280 180L126 210H20" fill="none" stroke="#ffd166" stroke-width="4" stroke-linejoin="round" ${IN(.5, "draw", 'data-d="3"')}/>` + flash(280, 180, 1.9) +
-   T(200, 300, "One glass bead: bend, bounce, return", `font-size="18" text-anchor="middle" ${IN(.6, "up")}`) +
-   `<path d="M392 40V320" stroke="#3a3d42" stroke-width="2"/><rect x="420" y="190" width="200" height="110" fill="#2a2c31"/><rect x="436" y="240" width="168" height="12" fill="#e9ecef" opacity=".45"/>` +
-   `<path d="M620 120L440 230V262L620 200Z" fill="#fff3b0" opacity=".2" ${IN(3)}/>` +
-   `<rect x="436" y="240" width="168" height="12" fill="#fffbe0" ${IN(3.4, "fade", 'data-blink="1.6"')}/>` +
-   lines(520, 90, ["Road lines are", "sprinkled with beads"], `text-anchor="middle" font-size="19" ${IN(2.6, "up")}`) },
- { d: 8, cap: "Apollo astronauts left corner-cube reflectors on the Moon. Scientists still bounce lasers off them.", svg: BG +
-   [[40, 40], [130, 90], [250, 30], [380, 150], [600, 200], [470, 250], [300, 210], [620, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".7"/>`).join("") +
-   `<circle cx="100" cy="300" r="96" fill="#2b6cb0"/><path d="M40 260q30-30 60-10t50 20q-10 30-50 30t-60-40zM110 330q20-10 40 0t20 20h-60z" fill="#3f9e5a"/>` +
-   `<circle cx="540" cy="92" r="56" fill="#c9cdd1"/><circle cx="520" cy="76" r="10" fill="#b0b5bb"/><circle cx="562" cy="112" r="7" fill="#b0b5bb"/><rect x="506" y="104" width="22" height="14" fill="#6b7178" stroke="#eef0f2" ${IN(.3)}/>` +
-   `<path id="lb" d="M512 112L160 228" fill="none"/><path d="M160 228L512 112" stroke="#4ade80" stroke-width="3" ${IN(.8, "draw", 'data-d="1.2"')}/>` +
-   dots("#lb", 3, 1.6, "#bbf7d0", 6, 'data-in="2.2"') +
-   lines(330, 36, ["Apollo left corner cubes on the Moon"], `text-anchor="middle" font-size="19" ${IN(2.6, "up")}`) +
-   lines(420, 290, ["Lasers bounce off them to measure", "the distance to the Moon"], `text-anchor="middle" font-size="18" ${IN(3.6, "up")}`).replace(' font-weight="700"', "") }
+V.reflector = { title: "How a reflector works", poster: 4, scenes: [
+ { d: 6.5, cap: "No battery, no bulb, yet it lights up in your headlights.", svg: PLATE(P + "reflector-2.jpg", "1 1.1 24 -6",
+   CO(1, 214, 205, 260, 92, 320, "Moulded red acrylic", 1.6)) + LT("Bike reflector", "EC-20 · acrylic (PMMA) · no power", .5) },
+ { d: 1.8, cap: "Why it shines back.", svg: CHAP("01", "Why it shines back") },
+ { d: 8, cap: "A flat mirror bounces light away at an angle. A corner sends it straight back to where it came from.", svg: PAPER("FIG. 1 · MIRROR VS CORNER", "EC-20") +
+   `<path d="M310 60V300" stroke="${INKP}" stroke-dasharray="4 5"/>` + PT(150, 66, "Flat mirror", `text-anchor="middle" font-size="19" font-weight="700"`) + PT(470, 66, "Corner", `text-anchor="middle" font-size="19" font-weight="700"`) +
+   `<path d="M160 90L220 250" stroke="${INKP}" stroke-width="4"/>
+   <path d="M30 170H190L77 269" fill="none" stroke="${ORG}" stroke-width="3" stroke-linejoin="round" ${IN(.6, "draw", 'data-d="1.6"')}/>` + flash(190, 170, 1.5) +
+   `<g ${IN(2.3, "grow")}><path d="M58 284l16 16M74 284l-16 16" stroke="${ORG}" stroke-width="4"/></g>` + PT(96, 300, "misses", `font-size="16" ${IN(2.4)}`) +
+   `<path d="M480 100L560 180L480 260" fill="none" stroke="${INKP}" stroke-width="4" stroke-linejoin="miter"/>
+   <path d="M330 140H520V220H330" fill="none" stroke="${ORG}" stroke-width="3" stroke-linejoin="round" ${IN(3.2, "draw", 'data-d="2.2"')}/>` + flash(520, 140, 3.95) + flash(520, 220, 4.35) +
+   PT(400, 274, "comes straight back", `text-anchor="middle" font-size="16" ${IN(5.4, "up")}`) },
+ { d: 7, cap: "Up close, the back of the reflector is covered in hundreds of tiny corner-shaped prisms.", svg: PLATE(P + "reflector-1.jpg", "1 1.08 10 0") +
+   `<defs><clipPath id="mag"><circle cx="500" cy="176" r="96"/></clipPath></defs><path d="M352 176H404" stroke="#fff" stroke-width="1.5" ${IN(1, "draw", 'data-d=".4"')}/>
+   <g ${IN(1.3, "grow", 'data-d=".5"')}><circle cx="500" cy="176" r="98" fill="#2a0c08"/><g clip-path="url(#mag)">${cubes(400, 70, 9, 9, 15)}</g><circle cx="500" cy="176" r="97" fill="none" stroke="#fff" stroke-width="2"/></g>` +
+   CO(1, 446, 222, 420, 300, 360, "Corner-cube prisms", 2.6) },
+ { d: 7.5, cap: "Inside one prism the light bounces off the walls and leaves heading back the way it came.", svg: PAPER("FIG. 2 · ONE PRISM, DRAWN FLAT", "EC-20") +
+   `<path d="M340 80L440 180L340 280Z" fill="url(#hGlass)" stroke="${INKP}" stroke-width="2"/>
+   <path d="M40 130H390V230H40" fill="none" stroke="${ORG}" stroke-width="3" stroke-linejoin="round" ${IN(.6, "draw", 'data-d="3.4"')}/>` + flash(390, 130, 2.1) + flash(390, 230, 2.55) +
+   CO(1, 390, 130, 470, 90, 500, "Bounce 1", 2.2, "", true) + CO(2, 390, 230, 470, 270, 500, "Bounce 2", 2.7, "", true) +
+   PT(160, 118, "light in", `text-anchor="middle" font-size="17" ${IN(.7, "up")}`) + PT(160, 258, "light back out", `text-anchor="middle" font-size="17" ${IN(4, "up")}`) +
+   `<text x="40" y="312" fill="${INKP}" ${MONO} font-size="11" ${IN(4.8)}>A real prism has 3 walls at right angles, so it works from any angle.</text>` },
+ { d: 6.5, cap: "Road markings use the same trick: tiny glass beads in the paint send headlight beams back to the driver.", svg: PLATE(P + "reflector-3.jpg", "1.1 1 -16 8",
+   CO(1, 332, 140, 260, 250, 180, "Glass beads in the paint", 1.2)) + LT("Road markings", "glass beads · same idea, round shape", 2.4) },
+ { d: 7, cap: "Apollo astronauts left corner-cube reflectors on the Moon. Scientists still bounce lasers off them.", svg: PAPER("FIG. 3 · LUNAR LASER RANGING", "EC-20") +
+   `<circle cx="110" cy="250" r="80" fill="${PAPER_C}" stroke="${INKP}" stroke-width="2"/><circle cx="110" cy="250" r="80" fill="url(#hGlass)"/><circle cx="540" cy="92" r="46" fill="${PAPER_C}" stroke="${INKP}" stroke-width="2"/>
+   <rect x="508" y="108" width="20" height="12" fill="${INKP}"/><path id="lb" d="M512 112L168 212" fill="none"/>
+   <path d="M168 212L512 112" stroke="${ORG}" stroke-width="2.5" ${IN(.7, "draw", 'data-d="1.1"')}/>` + dots("#lb", 3, 1.6, ORG, 5, 'data-in="2"') +
+   PT(110, 256, "Earth", `text-anchor="middle" font-size="19" font-weight="700"`) + PT(540, 162, "Moon", `text-anchor="middle" font-size="19" font-weight="700"`) +
+   CO(1, 518, 114, 470, 40, 420, "Reflector panel left by Apollo", 1.6, "", true) +
+   PT(390, 262, "The echo's travel time gives the distance", `text-anchor="middle" font-size="17" ${IN(3.4, "up")}`) }
 ]};
+
+/* ---------- ident and end slate ---------- */
+function ident(v, no) {
+  const chars = [...no].map((c, i) => `<text x="${48 + i * 10.8}" y="132" fill="${ORG}" ${MONO} font-size="18" ${IN((.15 + i * .06).toFixed(2), "fade", 'data-d=".05"')}>${xml(c)}</text>`).join("");
+  let ticks = ""; for (let x = 48; x <= 592; x += 8) ticks += `M${x} 196V${(x - 48) % 40 ? 191 : 186}`;
+  return { d: 2.4, cap: v.title, svg: `<rect width="640" height="360" fill="${INK}"/>${chars}
+    <text x="48" y="172" fill="#fff" ${COND} font-weight="700" font-size="32" ${IN(.6, "up")}>${xml(v.title)}</text>
+    <path d="M48 196H592" stroke="#c9ced3" stroke-width="1" ${IN(.5, "draw", 'data-d=".7"')}/><path d="${ticks}" stroke="#c9ced3" stroke-width="1" ${IN(.8, "fade", 'data-d=".4"')}/>
+    <g ${IN(1.1, "wipe", 'data-d=".4"')}><rect x="48" y="214" width="30" height="12" fill="#e3d2b0"/><rect x="52" y="214" width="4" height="12" fill="#7a4a1c"/><rect x="59" y="214" width="4" height="12" fill="#c0392b"/><rect x="66" y="214" width="4" height="12" fill="#e67e22"/><rect x="73" y="214" width="3" height="12" fill="#c9a43a"/>
+    <text x="88" y="224.5" fill="#c9ced3" ${COND} font-weight="700" font-size="13" letter-spacing=".14em">MATERIALS EXPLORER</text></g>` };
+}
+function slate(v, credits) {
+  const list = credits.filter(c => /img\/v\//.test(c.file)).slice(0, 6);
+  return { d: 3.2, cap: "Photo credits", svg: `<rect width="640" height="360" fill="${INK}"/><text x="48" y="74" fill="${ORG}" ${MONO} font-size="12" ${IN(.1)}>PHOTOS</text>
+    ${list.map((c, i) => `<text x="48" y="${100 + i * 20}" fill="#c9ced3" ${MONO} font-size="11" ${IN((.2 + i * .08).toFixed(2))}>${xml(((c.creator || "Unknown") + " / " + (c.license || "")).slice(0, 80))}</text>`).join("")}
+    <path d="M48 286H592" stroke="#5a6168" ${IN(.3, "draw", 'data-d=".6"')}/><text x="48" y="312" fill="#fff" ${COND} font-weight="700" font-size="18" ${IN(.6)}>Materials Explorer · NanPan</text>` };
+}
 
 /* ---------- player ---------- */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ICON = { play: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>', again: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 1.5v7l-4.5-3.5z" fill="currentColor"/></svg>' };
-const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const ICON = { play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>', again: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 1.5v7l-4.5-3.5z" fill="currentColor"/></svg>' };
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const WIPE = `<path id="wp" d="M0 0H644" fill="none"/><rect x="-2" width="3" height="360" fill="${ORG}" data-move="#wp" data-period=".4" data-once data-out=".42"/>`;
+const length = id => V[id] ? V[id].scenes.reduce((s, x) => s + x.d, 0) + 2.4 + 3.2 : 0;
 
-function mount(box, id) {
+function mount(box, id, opts = {}) {
   const v = V[id]; if (!v || !box) return;
-  const total = v.scenes.reduce((s, x) => s + x.d, 0);
-  let t = Math.min(v.poster || 1.5, total), playing = false, last = 0, si = -1, els = [], started = false;
-  box.innerHTML = `<div class="vid"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Animated explainer: ${v.title}"></svg>
-    <button class="bigplay" type="button" aria-label="Play video: ${v.title}">${ICON.play}<span>Play video · ${fmt(total)}</span></button></div>
+  const scenes = [ident(v, opts.no || ""), ...v.scenes, slate(v, opts.credits || [])];
+  const total = scenes.reduce((s, x) => s + x.d, 0), starts = scenes.map((_, i) => scenes.slice(0, i).reduce((s, x) => s + x.d, 0));
+  let t = Math.min(2.4 + (v.poster || 2), total), playing = false, last = 0, si = -1, els = [], started = false;
+  box.innerHTML = `<div class="vid"><div class="stage"><svg viewBox="0 0 640 360" role="img" aria-label="Film: ${xml(v.title)}"></svg>
+    <button class="bigplay" type="button" aria-label="Play film: ${xml(v.title)}">${ICON.play}<span>Watch the film · ${fmt(total)}</span></button></div>
     <p class="vcap" aria-live="polite"></p>
     <div class="vctl"><button class="vpp" type="button" aria-label="Play">${ICON.play}</button>
-    <div class="vch">${v.scenes.map((s, i) => `<button type="button" data-i="${i}" style="flex:${s.d}" aria-label="Scene ${i + 1} of ${v.scenes.length}"><i></i></button>`).join("")}</div>
+    <div class="vch">${scenes.map((s, i) => `<button type="button" data-i="${i}" style="flex:${s.d}" aria-label="Scene ${i + 1} of ${scenes.length}"><i></i></button>`).join("")}</div>
     <span class="vtime"></span></div></div>`;
   const svg = box.querySelector("svg"), cap = box.querySelector(".vcap"), pp = box.querySelector(".vpp"), big = box.querySelector(".bigplay"), time = box.querySelector(".vtime"), chs = [...box.querySelectorAll(".vch button")];
-  const starts = v.scenes.map((_, i) => v.scenes.slice(0, i).reduce((s, x) => s + x.d, 0));
   function setScene(i) {
-    si = i; svg.innerHTML = v.scenes[i].svg; cap.textContent = v.scenes[i].cap;
-    els = [...svg.querySelectorAll("[data-in],[data-out],[data-move],[data-blink],[data-fx]")].map(el => {
+    si = i; svg.innerHTML = DEFS + scenes[i].svg + (i ? WIPE : ""); cap.textContent = scenes[i].cap;
+    els = [...svg.querySelectorAll("[data-in],[data-out],[data-move],[data-blink],[data-fx],[data-kb]")].map(el => {
       const d = el.dataset, o = { el, d, base: el.hasAttribute("opacity") ? +el.getAttribute("opacity") : 1, inT: +(d.in || 0), D: reduce ? .001 : +(d.d || .6), fx: d.fx || "fade" };
       if (d.move) { o.path = svg.querySelector(d.move); o.len = o.path ? o.path.getTotalLength() : 0; }
       else if (o.fx === "draw" && el.getTotalLength) o.len = el.getTotalLength();
+      if (d.kb) { o.kb = d.kb.split(" ").map(Number); el.style.transformOrigin = "320px 180px"; }
       if (o.fx === "grow") { el.style.transformBox = "fill-box"; el.style.transformOrigin = "center"; }
       return o;
     });
@@ -175,11 +171,13 @@ function mount(box, id) {
   function render() {
     let i = 0; while (i < starts.length - 1 && t >= starts[i + 1]) i++;
     if (i !== si) setScene(i);
-    const lt = t - starts[i];
+    const lt = t - starts[i], sd = scenes[i].d;
     for (const o of els) {
-      const { el, d, inT, D, fx } = o, p = lt < inT ? 0 : clamp((lt - inT) / D);
-      let op = fx === "draw" ? (lt >= inT ? 1 : 0) : ease(p);
-      if (d.out != null) op *= 1 - clamp((lt - +d.out) / .35);
+      const { el, d, inT, D, fx } = o;
+      if (o.kb) { const [s0, s1, dx, dy] = o.kb, p = reduce ? 0 : sine(clamp(lt / sd)); el.style.transform = `translate(${dx * p}px,${dy * p}px) scale(${s0 + (s1 - s0) * p})`; if (!d.in) continue; }
+      const p = lt < inT ? 0 : clamp((lt - inT) / D);
+      let op = fx === "draw" || fx === "wipe" ? (lt >= inT ? 1 : 0) : ease(p);
+      if (d.out != null) op *= 1 - clamp((lt - +d.out) / .3);
       if (d.blink && !reduce) op *= .65 + .35 * Math.sin(lt * Math.PI * 2 / +d.blink);
       el.style.opacity = op * o.base;
       if (d.move) {
@@ -188,13 +186,12 @@ function mount(box, id) {
         const f = d.once != null ? clamp((lt - from) / per) : ((((lt - from) / per + +(d.off || 0)) % 1) + 1) % 1;
         const pt = o.path.getPointAtLength(f * o.len); el.style.transform = `translate(${pt.x}px,${pt.y}px)`;
       } else if (fx === "draw") { el.style.strokeDasharray = o.len; el.style.strokeDashoffset = o.len * (1 - ease(p)); }
-      else if (fx !== "fade") {
-        const k = 1 - ease(p);
-        el.style.transform = fx === "up" ? `translate(0,${k * 24}px)` : fx === "drop" ? `translate(0,${-(1 - back(p)) * 170}px)` : fx === "grow" ? `scale(${.15 + .85 * back(p)})` : fx === "left" ? `translate(${-k * 80}px,0)` : fx === "right" ? `translate(${k * 80}px,0)` : "";
-      }
+      else if (fx === "wipe") el.style.clipPath = `inset(0 ${((1 - ease(p)) * 100).toFixed(2)}% 0 0)`;
+      else if (fx !== "fade") { const k = 1 - ease(p);
+        el.style.transform = fx === "up" ? `translate(0,${k * 18}px)` : fx === "grow" ? `scale(${.3 + .7 * ease(p)})` : fx === "left" ? `translate(${-k * 60}px,0)` : fx === "right" ? `translate(${k * 60}px,0)` : ""; }
     }
     time.textContent = `${fmt(t)} / ${fmt(total)}`;
-    chs.forEach((c, j) => { c.querySelector("i").style.width = (j < i ? 100 : j > i ? 0 : clamp(lt / v.scenes[j].d) * 100) + "%"; c.toggleAttribute("aria-current", j === i); });
+    chs.forEach((c, j) => { c.querySelector("i").style.width = (j < i ? 100 : j > i ? 0 : clamp(lt / scenes[j].d) * 100) + "%"; c.toggleAttribute("aria-current", j === i); });
   }
   function loop(now) {
     if (!playing) return; if (!box.isConnected) { playing = false; return; }
@@ -207,7 +204,8 @@ function mount(box, id) {
   pp.addEventListener("click", () => playing ? stop() : (t >= total - .01 ? (t = 0, play()) : play()));
   big.addEventListener("click", () => { play(); pp.focus({ preventScroll: true }); });
   chs.forEach((c, j) => c.addEventListener("click", () => { started = true; big.hidden = true; t = starts[j] + .001; render(); if (!playing) play(); }));
+  box._seek = s => { started = true; big.hidden = true; t = Math.max(0, Math.min(total - .001, s)); render(); };
   render();
 }
-window.MXV = { has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length: id => V[id] ? V[id].scenes.reduce((s, x) => s + x.d, 0) : 0 };
+window.MXV = { title: id => V[id] ? V[id].title : "", has: id => Object.prototype.hasOwnProperty.call(V, id), mount, ids: () => Object.keys(V), length };
 })();

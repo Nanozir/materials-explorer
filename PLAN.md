@@ -19,7 +19,15 @@ Build it in phases. Each phase is reviewed by subagents before it ships.
 - Published as a private claude.ai artifact.
 
 ## Phase 2: videos
-- An animated SVG/CSS explainer of about 30 seconds per entry, built from each entry's `storyboard`, with play/pause and captions.
+- 2a (done): video player engine + resistor and reflector videos.
+- 2b-1 (now): make it look less AI-made (user feedback) and more like a real website.
+  - Real photos (Openverse CC images, Unsplash/Pexels) for every entry, credited.
+  - Layout from the user's wireframes: nav bar, hero carousel, card rows; a video-first detail page with sidebar; footer.
+  - Documentary-style videos: photo plates with Ken Burns pan/zoom, callouts, lower thirds, chapter cards.
+  - Redo the 2 existing videos in that style.
+  - Research subagents: main photos, video plates, design brief (`research/design-brief.md`).
+- 2b-2: more videos via subagents. Objects first (capacitor, microchip, LED, battery, PCB, pencil), then surprising
+  materials (carbon fiber, glass, stainless steel, aluminium, PET, concrete, PVC, titanium).
 
 ## Phase 3: extras (the user picked all four)
 - "Take it apart" explorer (click a phone, bike or pencil to see the material of each part)
