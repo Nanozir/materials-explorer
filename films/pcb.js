@@ -69,10 +69,10 @@ MXV.define("pcb", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots, cu
     step(3, 192, "Chemicals etch the rest", "uncovered copper is removed", 2.6) + step(4, 240, "Copper roads join the parts", "current flows along them", 5.6) },
 
   { d: 6, cap: "Holes are drilled and plated with copper. They link tracks on different layers, like lift shafts between floors.", svg: PLATE(P + "pcb-2.jpg", "1.06 1 12 -6",
-    CO(1, 186, 206, 228, 150, 260, "Copper-plated holes", 1) + CO(2, 420, 128, 462, 72, 490, "Copper track", 2.4)) },
+    CO(1, 186, 206, 228, 150, 260, "Plated through-holes", 1) + CO(2, 274, 112, 310, 60, 330, "Thin copper track", 2.4)) },
 
   { d: 6, cap: "White silkscreen labels such as R147 show where each part goes, which helps with assembly and repair.", svg: PLATE(P + "pcb-3.jpg", "1 1.1 -10 6",
-    CO(1, 160, 50, 205, 100, 225, "Silkscreen label", 1) + CO(2, 332, 198, 380, 286, 410, "Pads waiting for a chip", 2.4)) + LT("Silkscreen", "white ink · epoxy or acrylic based", 3.4) },
+    `<rect x="112" y="41" width="37" height="17" fill="none" stroke="${ORG}" stroke-width="2" ${IN(.8, "grow", 'data-d=".3"')}/>` + CO(1, 130, 72, 205, 100, 225, "Silkscreen label: R147", 1) + CO(2, 332, 198, 380, 286, 410, "Pads waiting for a chip", 2.4)) + LT("Silkscreen", "white ink · epoxy or acrylic based", 3.4) },
 
   { d: 7.5, cap: "Think of a city map: tracks are roads, parts are buildings, the mask is the kerb and silkscreen the street signs.", svg: PAPER("FIG. 3 · CITY-MAP ANALOGY", NO) +
     legend(48, 44, `<path d="M48 44H72" stroke="${GRN}" stroke-width="12"/><path d="M48 44H72" stroke="${CU}" stroke-width="5"/>`, "Copper tracks = roads", .3) +

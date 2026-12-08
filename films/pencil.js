@@ -22,10 +22,10 @@ MXV.define("pencil", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots,
   const sheet = `<rect width="170" height="60" fill="${PAPER_C}"/><rect width="170" height="60" fill="url(#pcHex)" stroke="${INKP}" stroke-width="1.6"/>`;
   const stack = [172, 154, 136, 118].map(y => `<g transform="translate(110 ${y}) ${SK}">${sheet}</g>`).join("");
   /* the pencil tip, drawn upright with its point at 0,0, then leaned back */
-  const tip = `<g transform="rotate(-25)"><path d="M-22 -120V-58H22V-120Z" fill="${PAINT}" stroke="${INKP}" stroke-width="1.5"/>
+  const tip = `<g transform="rotate(25)"><path d="M-22 -110V-58H22V-110Z" fill="${PAINT}" stroke="${INKP}" stroke-width="1.5"/>
     <path d="M-22 -58L-7 -18H7L22 -58Z" fill="${PAPER_C}"/><path d="M-22 -58L-7 -18H7L22 -58Z" fill="url(#pcWood)" stroke="${INKP}" stroke-width="1.5"/>
     <path d="M-7 -18L0 0L7 -18Z" fill="${GR}" stroke="${INKP}" stroke-width="1.5"/><path d="M-6 -14H6M-4.5 -10H4.5M-3 -6H3" stroke="${PAPER_C}" stroke-width=".8"/></g>`;
-  const X0 = 400, X1 = 590, T0 = 3, PER = 3;
+  const X0 = 380, X1 = 560, T0 = 3, PER = 3;
   let flakes = ""; for (let x = X0 + 4; x <= X1 - 4; x += 9) { const t = (T0 + (x - X0) / (X1 - X0) * PER + .05).toFixed(2), dy = (x * 7) % 3;
     flakes += `<path d="M${x - 5} ${247 + dy}L${x + 6} ${246 + dy}L${x + 5} ${249 + dy}L${x - 6} ${250 + dy}Z" fill="${GR}" ${IN(t, "fade", 'data-d=".2"')}/>`; }
 
@@ -40,7 +40,7 @@ MXV.define("pencil", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots,
 
   return { title: "How a pencil works", poster: 4, scenes: [
   { d: 6.5, cap: "Despite the name, there is no lead in a pencil. The grey core is graphite mixed with clay.", svg: PLATE(P + "pencil-1.jpg", "1 1.08 -24 4",
-    CO(1, 548, 118, 520, 200, 490, "Graphite + clay core, no lead", 1.4) + CO(2, 400, 100, 430, 36, 450, "Incense-cedar wood", 2.8)) + LT("Pencil", "EC-24 · graphite + clay core · cedar case", .5, "5.8") },
+    CO(1, 548, 118, 520, 200, 490, "Graphite + clay core, no lead", 1.4) + CO(2, 400, 100, 430, 36, 450, "Wood casing, usually cedar", 2.8)) + LT("Pencil", "EC-24 · graphite + clay core · cedar case", .5, "5.8") },
 
   { d: 1.8, cap: "Inside the pencil.", svg: CHAP("01", "Inside the pencil") },
 
@@ -55,7 +55,7 @@ MXV.define("pencil", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots,
     <path id="pcsec" d="M40 70H580" fill="none"/><path d="M0 0V80" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="6 4" data-move="#pcsec" data-period="1.6" data-from="1.3" data-once data-in="1.3" data-out="3"/>` +
     CO(1, 66, 110, 80, 175, 100, "Eraser", 2.8, "5.4", true) + CO(2, 120, 86, 150, 40, 170, "Aluminium ferrule", 3.5, "5.4", true) + CO(3, 430, 110, 400, 175, 380, "Graphite + clay core", 4.2, "5.4", true) +
     `<g ${IN(5.4, "fade")}><path d="M230 72V148" stroke="${BLUE}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="230" y="66" text-anchor="middle" fill="${BLUE}" ${MONO} font-size="11">B</text><text x="230" y="162" text-anchor="middle" fill="${BLUE}" ${MONO} font-size="11">B</text>
-      <text x="${HX}" y="${HY + 76}" text-anchor="middle" fill="${BLUE}" ${MONO} font-size="11">SECTION B–B</text></g>
+      <text x="${HX + HR + 10}" y="${HY + 4}" fill="${BLUE}" ${MONO} font-size="11">SECTION B–B</text></g>
     <g ${IN(5.6, "up", 'data-d=".4"')}><path d="${SLAT_B}" fill="${PAPER_C}"/><path d="${SLAT_B}" fill="url(#pcWood)" stroke="${INKP}" stroke-width="1.5"/></g>
     <g ${IN(6, "grow", 'data-d=".3"')}><circle cx="${HX}" cy="${HY}" r="12" fill="${GR}" stroke="${INKP}" stroke-width="1.5"/></g>
     <g ${IN(6.3, "fade", 'data-d=".4"')}><path d="${SLAT_T}" fill="${PAPER_C}"/><path d="${SLAT_T}" fill="url(#pcWood)" stroke="${INKP}" stroke-width="1.5"/></g>
@@ -76,7 +76,7 @@ MXV.define("pencil", k => { const { PLATE, PAPER, PT, LT, CO, CHAP, flash, dots,
     `<path id="pcmv" d="M${X0} 246H${X1}" fill="none"/><g data-move="#pcmv" data-period="${PER}" data-from="${T0}" data-once ${IN(2.6, "fade")}>${tip}</g>` +
     PT(475, 302, "Your line = layers left on the paper", `text-anchor="middle" font-size="17" font-weight="700" ${IN(6.3, "up")}`) },
 
-  { d: 6, cap: "Sharpening shaves the wood and crumbles the core. An eraser grabs those graphite flakes off the paper fibres.", svg: PLATE(P + "pencil-2.jpg", "1.08 1 12 -6",
+  { d: 6, cap: "Sharpening shaves cedar and graphite to a fresh point. Soft cedar cuts cleanly and protects the brittle core.", svg: PLATE(P + "pencil-2.jpg", "1.08 1 12 -6",
     CO(1, 248, 147, 230, 60, 210, "Graphite + clay tip", 1) + CO(2, 300, 186, 330, 252, 360, "Wood shavings", 2.4)) },
 
   { d: 8, cap: "More clay makes a harder, lighter pencil (H). More graphite makes a softer, darker one (B). A #2 pencil is HB.", svg: PAPER("FIG. 3 · HARDNESS SCALE", NO) +
