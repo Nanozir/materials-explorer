@@ -365,6 +365,66 @@
   "source_url": "https://unsplash.com/photos/ZqiH5PHGUVI"
  },
  {
+  "file": "img/v/pcb-1.jpg",
+  "entry": "pcb",
+  "shows": "Green populated circuit board running diagonally: SMD chips, curving copper traces and gold BNC connectors along the right edge; plain grey background in the bottom-left corner.",
+  "title": "Close up of Computer Chip",
+  "creator": "Markus Erichsen",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/close-up-of-computer-chip-4779887/"
+ },
+ {
+  "file": "img/v/pcb-2.jpg",
+  "entry": "pcb",
+  "shows": "Dark green bare circuit board close-up: thin copper traces running across the top, two rows of silver solder pads/plated through-holes across the lower middle, a large plated hole at the left edge.",
+  "title": "Close-Up Shot of a Chip",
+  "creator": "Tima Miroshnichenko",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-chip-6755088/"
+ },
+ {
+  "file": "img/v/pcb-3.jpg",
+  "entry": "pcb",
+  "shows": "Unpopulated green PCB filling the frame: white silkscreen labels (R147, C140...), empty pads and a square BGA footprint in the centre; no components.",
+  "title": "Printed Circuit Board",
+  "creator": "Nic Wood",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/printed-circuit-board-28136811/"
+ },
+ {
+  "file": "img/v/pencil-1.jpg",
+  "entry": "pencil",
+  "shows": "Blue wooden pencil lying horizontally from the left edge, sharpened cone of bare wood and dark graphite tip pointing right at centre-right; plain soft-grey background above and below.",
+  "title": "Pencil Lead in Shallow Poto",
+  "creator": "Torsten Dettlaff",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/pencil-lead-in-shallow-poto-56902/"
+ },
+ {
+  "file": "img/v/pencil-2.jpg",
+  "entry": "pencil",
+  "shows": "Black pencil entering from top-right with its sharpened wood and graphite tip at centre-left, resting on lined paper among curled wood shavings and graphite crumbs; empty paper in the lower half.",
+  "title": "Pencil Shavings",
+  "creator": "Stuart Pritchards",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/pencil-shavings-1237647/"
+ },
+ {
+  "file": "img/v/pencil-3.jpg",
+  "entry": "pencil",
+  "shows": "Black-and-white macro of several sharpened pencils bundled in a round wooden holder (right half), graphite tips pointing left; bright blurred background at left.",
+  "title": "Black and White Photo of Pencils",
+  "creator": "George Becker",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "source_url": "https://www.pexels.com/photo/black-and-white-photo-of-pencils-117018/"
+ },
+ {
   "file": "audio/sfx/wipe.mp3",
   "use": "wipe",
   "title": "Whoosh stereo light (transition)",
