@@ -26,7 +26,7 @@ Build it in phases. Each phase is reviewed by subagents before it ships.
   - Documentary-style videos: photo plates with Ken Burns pan/zoom, callouts, lower thirds, chapter cards.
   - Redo the 2 existing videos in that style.
   - Research subagents: main photos, video plates, design brief (`research/design-brief.md`).
-- 2b-2: more videos via subagents, two at a time (user choice). Batch 1 done: capacitor, microchip. Batch 2 done: LED, lithium-ion battery. Objects first (capacitor, microchip, LED, battery, PCB, pencil), then surprising
+- 2b-2: more videos via subagents, two at a time (user choice). Batch 1 done: capacitor, microchip. Batch 2 done: LED, lithium-ion battery. Batch 3 done: PCB, pencil. Objects first (capacitor, microchip, LED, battery, PCB, pencil), then surprising
   materials (carbon fiber, glass, stainless steel, aluminium, PET, concrete, PVC, titanium).
 
 ## Phase 2c: sound (user request) (done)

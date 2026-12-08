@@ -47,7 +47,7 @@ Last updated: 2026-12-07, after Phase 2c (sound) was published.
 
 - **Live site** (private claude.ai artifact, owner-only): https://claude.ai/artifact/52Rf7xQ1eDkZaYVtFv9Sn9
   - slug `20977e75-1400-47a6-b5c2-c1a26ac4fcce`
-  - current version **`1796677116-cf18`**; read mode `owner`, so no `shared_live` is needed
+  - current version **`1796714244-6d15`**; read mode `owner`, so no `shared_live` is needed
   - Publish with `mcp__claude-artifacts__publish_files` (patch mode keeps unlisted files).
   - Always pass `slug` + `base_version` (the last version id).
 - **GitHub:** https://github.com/Nanozir/materials-explorer, branch `main`, remote `origin`.
@@ -218,8 +218,10 @@ Extra search keywords were added later (water bottle, chip, tin can, glasses, cu
 | microchip | EL-16 | Subagent. Reviewer fixed the boron hole marker and added a gate to the transistor so it is really a switch. |
 | led | EL-17 | Subagent. Reviewer made the anode leg longer and added "Red: AlGaInP crystal". |
 | lithium-ion-battery | EL-18 | Subagent. Reviewer fixed ion placement and analogy overlaps. |
+| pcb | EL-19 | Subagent (batch 3). FIG.1 layer stack, FIG.2 etching (hum on current dots), FIG.3 city-map analogy. Reviewer moved the track callout onto a thin track, boxed R147. |
+| pencil | EC-24 | Subagent (batch 3). FIG.1 section + end view, FIG.2 graphite sheets, FIG.3 H–B scale (mix illustrative). No hum. Reviewer: "Wood casing, usually cedar", moved SECTION B–B label. |
 
-**Film brief for subagents** (in the scratchpad file):
+**Film brief for subagents** (now in the repo: `tools/film-brief.md`):
 - Write ONLY `films/<id>.js`.
 - Use only facts from that entry in `data.json`.
 - 5–7 scenes, 38–48 s in total.
@@ -286,10 +288,8 @@ Extra search keywords were added later (water bottle, chip, tin can, glasses, cu
 
 ## 9. What's next
 
-1. **Batch 3 films:** `pcb` (EL-19) and `pencil` (EC-24). The user said **yes**; start right after compaction.
-   - Plates are ready: pcb-1..3 (populated board; bare traces; silkscreen + BGA footprint), pencil-1..3 (blue pencil tip macro; black pencil with shavings; B&W pencils in a holder).
-   - Add script tags, spawn 2 writers with the film brief, mention `data-sfx` tagging (hum where current flows; kit helpers tag automatically), then review and publish.
-2. Then films for **surprising materials**: carbon-fiber, glass, stainless-steel, aluminium, pet, concrete, pvc, titanium. These need new video plates first, via a plates research subagent.
+1. ~~Batch 3 films: pcb and pencil~~ **Done and published** (version 1796714244-6d15). All 6 object films finished.
+2. Next: films for **surprising materials**: carbon-fiber, glass, stainless-steel, aluminium, pet, concrete, pvc, titanium. These need new video plates first, via a plates research subagent.
 3. **Phase 3 extras** (the user picked all four): a "take it apart" explorer (phone, bike, pencil); quiz/flashcards (from `quiz`); compare two materials (from `props`); material of the day (partly done as "Object of the day").
 
 **Each phase:** questions → research subagents → plan → subagent review; publish; commit and push.
